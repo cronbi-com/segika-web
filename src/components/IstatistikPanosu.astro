@@ -1,74 +1,93 @@
 ---
 // Ana sayfanın istatistik panosu. Bütün sayılar src/data/site.ts içindeki tek listeden gelir.
-// Oyun katmanı: Ziyaretçi her kartı gördükçe bir rozet açılır. Üstteki sayaç açılan rozetleri sayar.
+// Tasarım dili sitenin geri kalanıyla aynıdır: açık ton zemin, pastel ve beyaz kartlar,
+// sabit genişlikli sıra numarası, çizgi çizimi ve bulut vurgulu başlık.
+// Oyun katmanı: Ziyaretçi her kartı gördükçe bir rozet açılır. Rozet defteri açılan rozetleri sayar.
 // JavaScript yoksa ya da hareket azaltıldıysa bütün rozetler baştan açık görünür.
 import { istatistik, olcekKaynagi, uygulama } from '../data/site';
 import { y } from '../lib/yol';
 import Ikon from './Ikon.astro';
 import Sayac from './Sayac.astro';
+import CizgiSekil from './CizgiSekil.astro';
+import KelimeBaslik from './KelimeBaslik.astro';
 
-// "40 bin+" gibi bir değeri çubuk genişliği için sayıya çevirir.
+type Sekil = 'gunes' | 'kare' | 'cicek' | 'dalga' | 'grafik' | 'disli' | 'iplik' | 'vinc' | 'magaza' | 'kalp' | 'kalkan';
+
+// "40 bin+" gibi bir değeri çubuk boyu için sayıya çevirir.
 const sayiyaCevir = (deger: string) => {
   const m = deger.match(/^([\d.,]+)\s*(milyon|bin)?/);
   if (!m) return 0;
   const n = Number(m[1].replace(/\./g, '').replace(',', '.'));
   return n * (m[2] === 'milyon' ? 1_000_000 : m[2] === 'bin' ? 1_000 : 1);
 };
+const no = (n: number) => `${String(n).padStart(2, '0')}.`;
 
 const tesvik = istatistik('tesvikTutari');
-const genel = [
-  { i: istatistik('calisan'), rozet: 'Milyon kulübü' },
-  { i: istatistik('sicil'), rozet: 'Sicil ustası' },
-  { i: istatistik('firma'), rozet: 'Firma ağı' },
+const genel: { i: ReturnType<typeof istatistik>; rozet: string; sekil: Sekil; ton: string }[] = [
+  { i: istatistik('calisan'), rozet: 'Milyon kulübü', sekil: 'iplik', ton: 'c' },
+  { i: istatistik('sicil'), rozet: 'Sicil ustası', sekil: 'kare', ton: 'b' },
+  { i: istatistik('firma'), rozet: 'Firma ağı', sekil: 'magaza', ton: 'y' },
 ];
 
 // Çubuklar her ay işlem gören sicil ve işyeri sayısını gösterir.
-const toplamSicil = istatistik('sicil');
-const cubuklar = [
-  { i: toplamSicil, ad: 'Segika’nın her ay işlem yaptığı sicil' },
-  { i: istatistik('isKazasiSicil'), ad: 'İş kazası takibi yapılan sicil' },
-  { i: istatistik('raporSicil'), ad: 'Sağlık raporu onayı yapılan sicil' },
-  { i: istatistik('kimlikIsyeri'), ad: 'Kimlik bildirimi yapılan işyeri' },
-];
 // Çubuk boyu en büyük değere göre çizilir. Küçük değer büyütülmez.
+const cubuklar = [
+  { i: istatistik('sicil'), ad: 'Segika’nın her ay işlem yaptığı sicil', ikon: 'belge', ton: 'g' },
+  { i: istatistik('isKazasiSicil'), ad: 'İş kazası takibi yapılan sicil', ikon: 'kalkan', ton: 'r' },
+  { i: istatistik('raporSicil'), ad: 'Sağlık raporu onayı yapılan sicil', ikon: 'kalp', ton: 'm' },
+  { i: istatistik('kimlikIsyeri'), ad: 'Kimlik bildirimi yapılan işyeri', ikon: 'kimlik', ton: 'mor' },
+];
 const enBuyuk = Math.max(...cubuklar.map((c) => sayiyaCevir(c.i.deger)));
 const cubukOranlari = cubuklar.map((c) => ({ ...c, oran: Math.round((sayiyaCevir(c.i.deger) / enBuyuk) * 1000) / 10 }));
 
-const isler = [
-  { i: istatistik('raporOnay'), rozet: 'Gece nöbetçisi', metin: 'Rapor SMS kodu beklemeden onaylanır.', yol: '/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/' },
-  { i: istatistik('isKazasiTespit'), rozet: 'Kaza radarı', metin: 'Yeni kayıt çıkınca yetkiliye e-posta gider.', yol: '/program-ozellikleri/sgk-is-kazasi-takibi/' },
-  { i: istatistik('kimlikCalisan'), rozet: 'Kimlik kalkanı', metin: 'İşe giren ve çıkan her gece bildirilir.', yol: '/program-ozellikleri/otomatik-kimlik-bildirimi/' },
+const isler: { i: ReturnType<typeof istatistik>; rozet: string; metin: string; yol: string; sekil: Sekil }[] = [
+  { i: istatistik('raporOnay'), rozet: 'Gece nöbetçisi', metin: 'Rapor SMS kodu beklemeden onaylanır.', yol: '/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/', sekil: 'kalp' },
+  { i: istatistik('isKazasiTespit'), rozet: 'Kaza radarı', metin: 'Yeni kayıt çıkınca yetkiliye e-posta gider.', yol: '/program-ozellikleri/sgk-is-kazasi-takibi/', sekil: 'kalkan' },
+  { i: istatistik('kimlikCalisan'), rozet: 'Kimlik kalkanı', metin: 'İşe giren ve çıkan her gece bildirilir.', yol: '/program-ozellikleri/otomatik-kimlik-bildirimi/', sekil: 'cicek' },
 ];
 const rozetSayisi = 1 + genel.length + isler.length;
+// Rozet defterindeki parçalar kartların renk sırasını izler.
+const defterTonlari = ['nane', ...genel.map((g) => g.ton), 'r', 'm', 'mor'];
 ---
-<section class="bolum bolum--gece ip" id="islem-hacmi" aria-labelledby="ip-baslik" data-istatistik-panosu>
+<section class="bolum ip" id="islem-hacmi" aria-labelledby="ip-baslik" data-istatistik-panosu>
   <div class="kap">
     <div class="ip__ust">
       <div class="bolum-baslik">
         <p class="ust-etiket">Bu ay Segika’da</p>
-        <h2 id="ip-baslik">Rakamlar <span class="gecis-yazi">konuşuyor</span>.</h2>
+        <KelimeBaslik id="ip-baslik" metin="Rakamlar *konuşuyor*." />
         <p>Bu sayılar Segika’nın her ay yaptığı işlerdir.</p>
       </div>
-      <div class="ip__oyun" aria-hidden="true">
-        <span class="ip__oyun-ikon"><Ikon ad="tik" boyut={20} /></span>
-        <span class="ip__oyun-ipucu">Kartlara bakın. Her kart bir rozet açar.</span>
-        <span class="ip__oyun-metin"><strong><span data-rozet-sayi>{rozetSayisi}</span> / {rozetSayisi}</strong> rozet açıldı</span>
-        <span class="ip__olcer"><span data-rozet-olcer></span></span>
-        <span class="ip__tebrik">Tebrikler. Bütün rozetler açıldı.</span>
+      <div class="ip__defter" aria-hidden="true">
+        <div class="ip__defter-ust">
+          <span class="ip__defter-ad">Rozet defteri</span>
+          <span class="ip__defter-sayi"><span data-rozet-sayi>{rozetSayisi}</span> / {rozetSayisi}</span>
+        </div>
+        <ol class="ip__parcalar">
+          {defterTonlari.map((t) => <li class={`ip__parca ip__parca--${t}`} data-parca></li>)}
+        </ol>
+        <span class="ip__ipucu">Kartlara bakın. Her kart bir rozet açar.</span>
+        <span class="ip__tebrik"><Ikon ad="tik" boyut={18} />Tebrikler. Bütün rozetler açıldı.</span>
       </div>
     </div>
 
     <ul class="ip__izgara" role="list">
       <li class="ip__kart ip__kart--dev" data-rozet>
+        <div class="ip__kart-ust">
+          <CizgiSekil tur="grafik" boyut={96} />
+          <span class="ip__no" aria-hidden="true">{no(1)}</span>
+        </div>
         <span class="ip__rozet"><Ikon ad="hesap" boyut={16} />Teşvik avcısı</span>
-        <span class="ip__halka" aria-hidden="true"></span>
         <p class="ip__deger ip__deger--dev"><Sayac deger={tesvik.deger} /></p>
         <p class="ip__aciklama">{tesvik.aciklama}</p>
         <p class="ip__ek">Kaçan teşvik, fazladan ödenen primdir. Segika teşviki her çalışan için ayrı hesaplar.</p>
         <a class="dugme dugme--ana" href={y('/sgk-tesvik-programi/')}>Teşvik programını görün<Ikon ad="ok" /></a>
       </li>
-      {genel.map(({ i, rozet }) => (
-        <li class="ip__kart" data-rozet>
+      {genel.map(({ i, rozet, sekil, ton }, n) => (
+        <li class={`ip__kart ip__kart--${ton}`} data-rozet>
+          <div class="ip__kart-ust">
+            <CizgiSekil tur={sekil} boyut={64} />
+            <span class="ip__no" aria-hidden="true">{no(n + 2)}</span>
+          </div>
           <span class="ip__rozet"><Ikon ad={i.ikon} boyut={16} />{rozet}</span>
           <p class="ip__deger"><Sayac deger={i.deger} /></p>
           <p class="ip__aciklama">{i.aciklama}</p>
@@ -77,12 +96,19 @@ const rozetSayisi = 1 + genel.length + isler.length;
     </ul>
 
     <div class="ip__cubuklar">
-      <h3>Otomasyon kaç sicilde çalışıyor?</h3>
-      <p class="ip__not">Her çubuk bir aylık işi gösterir. Çubuk boyu en büyük sayıya göre çizilir.</p>
+      <div class="ip__cubuklar-ust">
+        <div>
+          <p class="ust-etiket">Bilgi grafiği</p>
+          <h3>Otomasyon kaç sicilde çalışıyor?</h3>
+          <p class="ip__not">Her çubuk bir aylık işi gösterir. Çubuk boyu en büyük sayıya göre çizilir.</p>
+        </div>
+        <CizgiSekil tur="dalga" boyut={88} />
+      </div>
       <ul role="list">
-        {cubukOranlari.map((c) => (
-          <li class="ip__cubuk" style={`--oran: ${c.oran}%`}>
-            <span class="ip__cubuk-ad">{c.ad}</span>
+        {cubukOranlari.map((c, n) => (
+          <li class={`ip__cubuk ip__cubuk--${c.ton}`} style={`--oran: ${c.oran}%`}>
+            <span class="ip__cubuk-simge" aria-hidden="true"><Ikon ad={c.ikon} boyut={20} /></span>
+            <span class="ip__cubuk-ad"><span class="ip__cubuk-no" aria-hidden="true">{String.fromCharCode(65 + n)}</span>{c.ad}</span>
             <span class="ip__cubuk-deger"><Sayac deger={c.i.deger} /></span>
             <span class="ip__cubuk-iz" aria-hidden="true"><span class="ip__cubuk-dolgu"></span></span>
           </li>
@@ -91,8 +117,12 @@ const rozetSayisi = 1 + genel.length + isler.length;
     </div>
 
     <ul class="ip__izgara ip__izgara--is" role="list">
-      {isler.map(({ i, rozet, metin, yol }) => (
+      {isler.map(({ i, rozet, metin, yol, sekil }, n) => (
         <li class="ip__kart ip__kart--is" data-rozet>
+          <div class="ip__kart-ust">
+            <span class="ip__no" aria-hidden="true">{no(n + 5)}</span>
+            <CizgiSekil tur={sekil} boyut={56} />
+          </div>
           <span class="ip__rozet"><Ikon ad={i.ikon} boyut={16} />{rozet}</span>
           <p class="ip__deger"><Sayac deger={i.deger} /></p>
           <p class="ip__aciklama">{i.aciklama}</p>
@@ -103,6 +133,7 @@ const rozetSayisi = 1 + genel.length + isler.length;
     </ul>
 
     <div class="ip__cagri">
+      <CizgiSekil tur="gunes" boyut={88} />
       <p><strong>{istatistik('firma').deger} firma</strong> her ay Segika ile çalışıyor. Sıra sizin firmanızda.</p>
       <a class="dugme dugme--ana dugme--buyuk" href={uygulama.kayit}>Ücretsiz deneyin<Ikon ad="ok" /></a>
     </div>
@@ -113,13 +144,14 @@ const rozetSayisi = 1 + genel.length + isler.length;
 <script>
   const kok = document.querySelector<HTMLElement>('[data-istatistik-panosu]');
   const kartlar = kok ? [...kok.querySelectorAll<HTMLElement>('[data-rozet]')] : [];
+  const parcalar = kok ? [...kok.querySelectorAll<HTMLElement>('[data-parca]')] : [];
   const sayiYeri = kok?.querySelector<HTMLElement>('[data-rozet-sayi]');
-  const olcer = kok?.querySelector<HTMLElement>('[data-rozet-olcer]');
   const azalt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let acik = 0;
   const guncelle = () => {
     if (sayiYeri) sayiYeri.textContent = String(acik);
-    if (olcer) olcer.style.setProperty('--oran', `${(acik / Math.max(1, kartlar.length)) * 100}%`);
+    // Defterdeki parça, açılan kartın sırasıyla dolar.
+    kartlar.forEach((k, i) => parcalar[i]?.classList.toggle('ip--dolu', k.classList.contains('ip--acik')));
     if (kok && acik === kartlar.length) kok.classList.add('ip--tamam');
   };
   const ac = (k: HTMLElement) => { if (k.classList.contains('ip--acik')) return; k.classList.add('ip--acik'); acik += 1; guncelle(); };
@@ -129,7 +161,6 @@ const rozetSayisi = 1 + genel.length + isler.length;
       kartlar.forEach(ac);
     } else {
       guncelle();
-      requestAnimationFrame(() => requestAnimationFrame(() => kok.classList.add('ip--basladi')));
       const gozcu = new IntersectionObserver((girdiler) => {
         for (const g of girdiler) if (g.isIntersecting) { ac(g.target as HTMLElement); gozcu.unobserve(g.target); }
       }, { threshold: 0.45 });
@@ -148,90 +179,111 @@ const rozetSayisi = 1 + genel.length + isler.length;
 </script>
 
 <style>
-  .ip { position: relative; overflow: hidden; scroll-margin-top: 6rem; }
-  .ip::before { content: ''; position: absolute; inset: -20% -10% auto auto; width: 70vmax; height: 70vmax; border-radius: var(--r-tam); background: radial-gradient(closest-side, color-mix(in srgb, var(--renk-yesil) 22%, transparent), transparent); pointer-events: none; }
-  .ip .kap { position: relative; }
+  .ip { background: var(--ton-serin); scroll-margin-top: 6rem; }
   .ip__ust { display: grid; gap: var(--b-5); align-items: end; margin-bottom: var(--b-6); }
   .ip__ust .bolum-baslik { margin-bottom: 0; }
 
-  /* Oyun sayacı */
-  .ip__oyun { display: grid; grid-template-columns: auto 1fr; gap: var(--b-2) var(--b-3); align-items: center; padding: var(--b-4); border-radius: var(--r-panel); background: var(--renk-gece-2); }
-  .ip__oyun-ikon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-tam); background: var(--renk-yesil); color: var(--renk-gece); }
-  .ip__oyun-ipucu { grid-column: 1 / -1; color: var(--renk-gece-soluk); }
-  .ip__oyun-metin { color: var(--renk-gece-soluk); }
-  .ip__oyun-metin strong { color: var(--renk-gece-yazi); font-size: var(--boy-buyuk); }
-  .ip__olcer { grid-column: 1 / -1; height: 0.625rem; border-radius: var(--r-tam); background: var(--renk-beyaz-20); overflow: hidden; }
-  .ip__olcer > span { display: block; height: 100%; width: var(--oran, 100%); border-radius: var(--r-tam); background: linear-gradient(90deg, var(--renk-turkuaz), var(--renk-yesil)); }
-  .ip--basladi .ip__olcer > span { transition: width var(--sure-uzun) var(--egri); }
-  .ip__tebrik { grid-column: 1 / -1; color: var(--renk-yesil-acik); font-weight: 700; }
-  .ip--oyun:not(.ip--tamam) .ip__tebrik { visibility: hidden; }
+  /* Pastel tonlar. Sektör panelleriyle aynı renk ailesi. */
+  .ip__kart--c, .ip__parca--c { --ton: var(--pastel-c); }
+  .ip__kart--b, .ip__parca--b { --ton: var(--pastel-b); }
+  .ip__kart--y, .ip__parca--y { --ton: var(--pastel-y); }
+  .ip__cubuk--g { --ton: var(--pastel-g); }
+  .ip__cubuk--r, .ip__parca--r { --ton: var(--pastel-r); }
+  .ip__cubuk--m, .ip__parca--m { --ton: var(--pastel-m); }
+  .ip__cubuk--mor, .ip__parca--mor { --ton: var(--pastel-mor); }
+  .ip__parca--nane { --ton: var(--renk-nane); }
+
+  /* Rozet defteri */
+  .ip__defter { display: grid; gap: var(--b-3); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+  .ip__defter-ust { display: flex; justify-content: space-between; align-items: baseline; gap: var(--b-3); }
+  .ip__defter-ad { font-family: var(--yazi-es); font-size: var(--boy-kucuk); text-transform: uppercase; letter-spacing: 0.08em; color: var(--renk-soluk); }
+  .ip__defter-sayi { font-family: var(--yazi-es); font-size: var(--boy-buyuk); font-weight: 700; color: var(--renk-murekkep); }
+  .ip__parcalar { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--b-1); margin: 0; padding: 0; list-style: none; }
+  .ip__parca { height: 0.75rem; border-radius: var(--r-micro); background: var(--ton); transition: background-color var(--sure-orta) var(--egri), transform var(--sure-orta) var(--egri); }
+  .ip--oyun .ip__parca:not(.ip--dolu) { background: var(--renk-yuzey-2); transform: scaleY(0.6); }
+  .ip__ipucu { color: var(--renk-soluk); }
+  .ip__tebrik { display: inline-flex; align-items: center; gap: var(--b-2); color: var(--renk-yesil-koyu); font-weight: 700; }
+  .ip--oyun:not(.ip--tamam) .ip__tebrik { display: none; }
+  .ip--tamam .ip__ipucu, .ip:not(.ip--oyun) .ip__ipucu { display: none; }
 
   /* Kart ızgarası */
   .ip__izgara { display: grid; gap: var(--b-3); margin: 0; padding: 0; list-style: none; }
-  .ip__kart { position: relative; display: flex; flex-direction: column; gap: var(--b-2); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-gece-2); overflow: hidden; transition: transform var(--sure-orta) var(--egri), box-shadow var(--sure-orta) var(--egri); }
-  .ip__kart--dev { background: linear-gradient(135deg, var(--renk-yesil-koyu), var(--renk-gece-2) 70%); }
-  .ip__deger { margin: 0; font-size: var(--boy-baslik-2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--renk-gece-yazi); }
+  .ip__kart { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--b-2); padding: var(--b-5); border-radius: var(--r-panel); background: var(--ton, var(--renk-yuzey)); color: var(--renk-gece); transition: transform var(--sure-orta) var(--egri), box-shadow var(--sure-orta) var(--egri), background-color var(--sure-orta) var(--egri); }
+  .ip__kart--dev { background: var(--renk-nane); }
+  .ip__kart-ust { display: flex; justify-content: space-between; align-items: flex-start; align-self: stretch; margin-bottom: var(--b-4); color: var(--renk-gece); }
+  .ip__no { font-family: var(--yazi-es); font-size: var(--boy-kucuk); }
+  .ip__deger { margin: 0; font-size: var(--boy-baslik-2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
   .ip__deger--dev { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.25rem); }
-  .ip__aciklama { margin: 0; color: var(--renk-gece-yazi); font-weight: 600; }
-  .ip__ek { margin: 0; color: var(--renk-gece-soluk); }
-  .ip__kart .dugme { align-self: flex-start; margin-top: var(--b-3); }
-  .ip__bag { display: inline-flex; gap: var(--b-1); align-items: center; margin-top: auto; padding-top: var(--b-2); font-weight: 700; }
+  .ip__aciklama { margin: 0; font-weight: 600; }
+  .ip__ek { margin: 0; color: var(--renk-soluk); }
+  .ip__kart .dugme { margin-top: var(--b-3); }
+  .ip__bag { display: inline-flex; gap: var(--b-1); align-items: center; margin-top: auto; padding-top: var(--b-3); font-weight: 700; color: var(--renk-yesil-koyu); }
 
   /* Rozet: kart görününce damga gibi basılır. */
-  .ip__rozet { align-self: flex-start; display: inline-flex; gap: var(--b-1); align-items: center; padding: var(--b-1) var(--b-3); border-radius: var(--r-tam); background: var(--renk-yesil); color: var(--renk-gece); font-size: var(--boy-kucuk); font-weight: 700; transition: opacity var(--sure-orta) var(--egri), transform var(--sure-orta) var(--egri); }
-  .ip--oyun [data-rozet]:not(.ip--acik) .ip__rozet { opacity: 0; transform: scale(1.5) rotate(-10deg); }
-  .ip--oyun [data-rozet]:not(.ip--acik) { box-shadow: none; }
-  .ip--oyun [data-rozet].ip--acik { box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--renk-yesil) 70%, transparent); }
+  .ip__rozet { display: inline-flex; gap: var(--b-1); align-items: center; padding: var(--b-1) var(--b-3); border-radius: var(--r-tam); background: var(--renk-yuzey); color: var(--renk-gece); font-size: var(--boy-kucuk); font-weight: 700; box-shadow: var(--golge-1); transition: opacity var(--sure-orta) var(--egri), transform var(--sure-orta) var(--egri); }
+  .ip__kart--is .ip__rozet { background: var(--renk-nane); box-shadow: none; }
+  .ip--oyun [data-rozet]:not(.ip--acik) .ip__rozet { opacity: 0; transform: scale(1.4) rotate(-8deg); }
 
-  /* Dev kartta dönen ışık halkası. Yalnız süstür. */
-  .ip__halka { position: absolute; right: -4rem; top: -4rem; width: 14rem; height: 14rem; border-radius: var(--r-tam); background: conic-gradient(from 0deg, var(--renk-yesil-acik), transparent 40%, var(--renk-turkuaz) 70%, transparent); opacity: 0.35; pointer-events: none; }
+  /* İş kartları: danışmanlık kartlarıyla aynı beyaz kart. */
+  .ip__izgara--is { margin-top: var(--b-6); }
+  .ip__kart--is { background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+  .ip__kart--is .ip__kart-ust { color: var(--renk-turkuaz); }
+  .ip__kart--is .ip__no { color: var(--renk-soluk); }
 
-  /* Çubuk infografiği */
-  .ip__cubuklar { margin-block: var(--b-6); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-gece-2); }
-  .ip__cubuklar h3 { margin: 0 0 var(--b-1); color: var(--renk-gece-yazi); }
-  .ip__not { margin: 0 0 var(--b-4); color: var(--renk-gece-soluk); }
-  .ip__cubuklar ul { display: grid; gap: var(--b-4); margin: 0; padding: 0; list-style: none; }
-  .ip__cubuk { display: grid; grid-template-columns: 1fr auto; gap: var(--b-1) var(--b-3); align-items: baseline; }
-  .ip__cubuk-ad { color: var(--renk-gece-yazi); }
-  .ip__cubuk-deger { font-size: var(--boy-buyuk); font-weight: 800; color: var(--renk-gece-yazi); }
-  .ip__cubuk-iz { grid-column: 1 / -1; height: 0.875rem; border-radius: var(--r-tam); background: var(--renk-beyaz-20); overflow: hidden; }
-  .ip__cubuk-dolgu { display: block; height: 100%; width: var(--oran); border-radius: var(--r-tam); background: linear-gradient(90deg, var(--renk-turkuaz), var(--renk-yesil)); transform-origin: left center; transition: transform var(--sure-uzun) var(--egri); }
+  /* Çubuk bilgi grafiği */
+  .ip__cubuklar { margin-top: var(--b-6); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+  .ip__cubuklar-ust { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--b-4); margin-bottom: var(--b-5); padding-bottom: var(--b-4); border-bottom: var(--cizgi); color: var(--renk-turkuaz); }
+  .ip__cubuklar-ust .ust-etiket { margin: 0 0 var(--b-1); }
+  .ip__cubuklar h3 { margin: 0 0 var(--b-1); color: var(--renk-murekkep); font-size: var(--boy-buyuk); }
+  .ip__not { margin: 0; color: var(--renk-soluk); }
+  .ip__cubuklar ul { display: grid; gap: var(--b-5); margin: 0; padding: 0; list-style: none; }
+  /* Dar ekranda değer, adın altına iner. Geniş ekranda sağa geçer. */
+  .ip__cubuk { display: grid; grid-template-columns: auto 1fr; gap: var(--b-1) var(--b-3); align-items: center; }
+  .ip__cubuk-simge { grid-row: span 2; }
+  .ip__cubuk-simge { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-control); background: var(--ton); color: var(--renk-gece); }
+  .ip__cubuk-ad { display: inline-flex; gap: var(--b-2); align-items: baseline; color: var(--renk-murekkep); }
+  .ip__cubuk-no { font-family: var(--yazi-es); font-size: var(--boy-kucuk); color: var(--renk-soluk); }
+  .ip__cubuk-deger { font-size: var(--boy-buyuk); font-weight: 800; color: var(--renk-murekkep); white-space: nowrap; }
+  .ip__cubuk-iz { grid-column: 1 / -1; height: 0.875rem; border-radius: var(--r-tam); background: var(--ton); overflow: hidden; }
+  .ip__cubuk-dolgu { display: block; height: 100%; width: var(--oran); border-radius: var(--r-tam); background: var(--renk-yesil-koyu); transform-origin: left center; transition: transform var(--sure-uzun) var(--egri); }
   .ip--oyun .ip__cubuklar:not(.ip--dolu) .ip__cubuk-dolgu { transform: scaleX(0); }
   .ip__cubuk:nth-child(2) .ip__cubuk-dolgu { transition-delay: var(--sure-sira); }
   .ip__cubuk:nth-child(3) .ip__cubuk-dolgu { transition-delay: calc(var(--sure-sira) * 2); }
   .ip__cubuk:nth-child(4) .ip__cubuk-dolgu { transition-delay: calc(var(--sure-sira) * 3); }
 
-  /* Çağrı */
-  .ip__cagri { display: grid; gap: var(--b-4); justify-items: start; margin-top: var(--b-6); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yesil); color: var(--renk-gece); }
+  /* Çağrı: adım bantlarındaki kum bant. */
+  .ip__cagri { display: grid; gap: var(--b-4); justify-items: start; margin-top: var(--b-6); padding: var(--b-6); border-radius: var(--r-panel); background: var(--renk-kum); color: var(--renk-gece); }
   .ip__cagri p { margin: 0; font-size: var(--boy-buyuk); }
-  .ip__cagri .dugme--ana { background: var(--renk-gece); color: var(--renk-gece-yazi); }
-  .ip .kaynak { margin-top: var(--b-4); color: var(--renk-gece-soluk); }
+  .ip .kaynak { margin-top: var(--b-4); }
 
   @media (hover: hover) {
-    .ip__kart:hover { transform: translateY(-4px); }
+    .ip__kart:hover { transform: translateY(-4px); box-shadow: var(--golge-2); }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .ip__halka { animation: ip-don calc(var(--sure-dongu) * 2) var(--egri) infinite; }
-    .ip__oyun-ikon { animation: ip-nabiz var(--sure-dongu) var(--egri) infinite alternate; }
-  }
-  @keyframes ip-don { to { transform: rotate(1turn); } }
-  @keyframes ip-nabiz { from { transform: scale(1); } to { transform: scale(1.12); } }
 
   @media (min-width: 40rem) {
     .ip__izgara { grid-template-columns: repeat(2, 1fr); }
     .ip__kart--dev { grid-column: 1 / -1; }
     .ip__izgara:not(.ip__izgara--is) .ip__kart:nth-child(4) { grid-column: 1 / -1; }
     .ip__izgara--is { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-    .ip__cagri { grid-template-columns: 1fr auto; align-items: center; }
+    .ip__cagri { grid-template-columns: auto 1fr auto; align-items: center; }
+    .ip__kart, .ip__cubuklar { padding: var(--b-6); }
+    .ip__cubuk { grid-template-columns: auto 1fr auto; }
+    .ip__cubuk-simge { grid-row: auto; }
   }
   @media (min-width: 64rem) {
     .ip__ust { grid-template-columns: 1.4fr 1fr; }
     .ip__izgara { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; }
     .ip__kart--dev { grid-column: 1; grid-row: 1 / span 2; }
     .ip__izgara:not(.ip__izgara--is) .ip__kart:nth-child(4) { grid-column: 2 / span 2; }
-    .ip__izgara--is { grid-template-columns: repeat(3, 1fr); }
+    /* Danışmanlık kartları gibi tek beyaz şerit, ince ayraçlarla. */
+    .ip__izgara--is { grid-template-columns: repeat(3, 1fr); gap: 0; border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+    .ip__kart--is { border-radius: 0; box-shadow: none; background: none; }
+    .ip__kart--is:first-child { border-radius: var(--r-panel) 0 0 var(--r-panel); }
+    .ip__kart--is:last-child { border-radius: 0 var(--r-panel) var(--r-panel) 0; }
+    .ip__kart--is + .ip__kart--is { border-left: var(--cizgi); }
+    .ip__kart--is:hover { transform: none; box-shadow: none; background: var(--renk-yuzey-2); }
   }
   @media (forced-colors: active) {
-    .ip__cubuk-dolgu, .ip__olcer > span { background: CanvasText; }
+    .ip__cubuk-dolgu, .ip__parca { background: CanvasText; }
   }
 </style>
