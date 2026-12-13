@@ -75,7 +75,7 @@ test('giriş bölümü 320 ve 375 px genişlikte ekrandan taşmaz', async ({ pag
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 720 });
     await page.goto('');
-    const genis = await page.evaluate(() => ['.kh__metin', '.kh__sayilar', '.kh .ust-etiket', '.kh__giris']
+    const genis = await page.evaluate(() => ['.kh__metin', '.kh .ust-etiket', '.gs__metin']
       .map((s) => [s, Math.round(document.querySelector(s)!.getBoundingClientRect().right)] as const)
       .filter(([, sag]) => sag > window.innerWidth));
     expect(genis, `${width} px`).toEqual([]);

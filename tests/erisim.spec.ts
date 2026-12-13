@@ -186,25 +186,6 @@ test('şeritteki bütün kutular aynı zemini kullanır ve marka olmayanlarda si
   for (const ad of ['Web API', 'Özel entegrasyon', 'XML, TXT ve XLS dosyası']) await expect(page.locator('.ls__oge--genel').filter({ hasText: ad }).first()).toBeVisible();
 });
 
-test('dönen kelime: ekran okuyucu tam cümleyi okur, kelime değişir, yerleşim kaymaz', async ({ page }) => {
-  await page.goto('');
-  const h1 = page.locator('h1');
-  await expect(h1).toHaveAccessibleName('Teşviki, sağlık raporunu, kimlik bildirimini ve İŞKUR çizelgesini bir daha kaçırmayın.');
-  await expect(page.locator('h1 .dk__gorsel')).toHaveAttribute('aria-hidden', 'true');
-  await expect(page.locator('h1 [aria-live]')).toHaveCount(0);
-  const ilk = await h1.boundingBox();
-  await expect(page.locator('.dk__kelime--etkin')).toHaveText('Raporu', { timeout: 6000 });
-  const sonra = await h1.boundingBox();
-  expect(Math.abs(sonra!.height - ilk!.height)).toBeLessThan(1);
-});
-
-test('dönen kelime: hareket azaltılınca tam cümle sabit görünür', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('');
-  await expect(page.locator('h1 .dk__tam')).toBeVisible();
-  await expect(page.locator('h1 .dk__gorsel')).toBeHidden();
-});
-
 test('sayı sayacı gerçek değeri ekran okuyucuya verir', async ({ page }) => {
   await page.goto('is-ortakligi/');
   await expect(page.locator('.ob__oge dd .sayac__gercek').first()).toHaveText('650 milyon TL+');

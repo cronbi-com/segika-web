@@ -1,0 +1,194 @@
+---
+// Ana sayfa giriş slaytları. Her slayt ayrı bir işi anlatır: etiket, başlık, metin ve gerçek bir sayı.
+// Slaytlar üst üste durur. Sahnenin boyu en uzun slayt kadardır. Slayt değişince yerleşim kaymaz.
+// Erişilebilirlik: Görünmeyen slayt aria-hidden ve inert taşır. Otomatik geçişte aria-live kapalıdır.
+// Ziyaretçi bir slayt seçince geçiş durur ve aria-live açılır. Durdur düğmesi her zaman vardır.
+// JavaScript yoksa ya da hareket azaltıldıysa slaytlar kendiliğinden ilerlemez.
+// Başlıktaki *yıldızlı* bölüm renkli vurgu alır.
+import { girisSlaytlari } from '../data/giris';
+
+const parcala = (metin: string) => metin.split(/(\*[^*]+\*)/).filter(Boolean).map((p) => (p.startsWith('*') ? { vurgu: true, metin: p.slice(1, -1) } : { vurgu: false, metin: p }));
+const adet = girisSlaytlari.length;
+---
+<div class="gs" role="region" aria-roledescription="slayt gösterisi" aria-label="Segika neler yapar?" data-giris-slayt data-oynuyor="false">
+  <div class="gs__sahne" aria-live="off" data-sahne>
+    {girisSlaytlari.map((s, i) => (
+      <div
+        class="gs__slayt"
+        role="group"
+        aria-roledescription="slayt"
+        aria-label={`${i + 1} / ${adet}: ${s.ad}`}
+        aria-hidden={i === 0 ? undefined : 'true'}
+        inert={i === 0 ? undefined : true}
+        data-slayt={i}
+        data-panel={s.panel}
+        data-etkin={i === 0 ? '' : undefined}
+      >
+        <p class="ust-etiket">{s.ust}</p>
+        <p class="gs__baslik">{parcala(s.baslik).map((p) => (p.vurgu ? <span class="gecis-yazi">{p.metin}</span> : p.metin))}</p>
+        <p class="gs__metin">{s.metin}</p>
+        {s.sayi && <p class="gs__sayi"><strong>{s.sayi.deger}</strong><span>{s.sayi.aciklama}</span></p>}
+      </div>
+    ))}
+  </div>
+
+  <div class="gs__denetim">
+    <button class="gs__dur" type="button" data-dur aria-label="Slaytları durdur">
+      <span class="gs__dur-simge" aria-hidden="true"></span><span data-dur-yazi>Durdur</span>
+    </button>
+    <div class="gs__noktalar" role="group" aria-label="Slayt seçin" data-noktalar>
+      {girisSlaytlari.map((s, i) => (
+        <button class="gs__nokta" type="button" data-nokta={i} aria-label={`${i + 1}. slayt: ${s.ad}`} aria-current={i === 0 ? 'true' : undefined} tabindex={i === 0 ? 0 : -1}>
+          <span class="gs__dolum" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const kok = document.querySelector<HTMLElement>('[data-giris-slayt]');
+  if (kok) {
+    const slaytlar = [...kok.querySelectorAll<HTMLElement>('[data-slayt]')];
+    const noktalar = [...kok.querySelectorAll<HTMLButtonElement>('[data-nokta]')];
+    const sahne = kok.querySelector<HTMLElement>('[data-sahne]')!;
+    const dur = kok.querySelector<HTMLButtonElement>('[data-dur]')!;
+    const durYazi = kok.querySelector<HTMLElement>('[data-dur-yazi]')!;
+    const paneller = [...document.querySelectorAll<HTMLElement>('[data-giris-panel]')];
+    const azaltSorgu = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let etkin = 0;
+    // Ziyaretçi Oynat düğmesine bastıysa odak ve fare geçişi bekletmez.
+    let zorla = false;
+
+    const oynat = (acik: boolean) => {
+      kok.dataset.oynuyor = String(acik);
+      dur.setAttribute('aria-label', acik ? 'Slaytları durdur' : 'Slaytları oynat');
+      durYazi.textContent = acik ? 'Durdur' : 'Oynat';
+      // Otomatik geçişte ekran okuyucu her slaytı okumaz. Ziyaretçi seçince okur.
+      sahne.setAttribute('aria-live', acik ? 'off' : 'polite');
+    };
+
+    const goster = (n: number) => {
+      etkin = (n + slaytlar.length) % slaytlar.length;
+      slaytlar.forEach((s, i) => {
+        const acik = i === etkin;
+        s.toggleAttribute('data-etkin', acik);
+        s.toggleAttribute('inert', !acik);
+        if (acik) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      });
+      noktalar.forEach((d, i) => {
+        if (i === etkin) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        d.tabIndex = i === etkin ? 0 : -1;
+      });
+      const panel = slaytlar[etkin].dataset.panel;
+      paneller.forEach((p) => {
+        const acik = p.dataset.girisPanel === panel;
+        p.toggleAttribute('data-etkin', acik);
+        if (acik) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
+      });
+    };
+
+    // Ziyaretçi bir slayt seçerse kontrol ondadır. Otomatik geçiş durur.
+    const sec = (n: number, odakla = false) => {
+      zorla = false;
+      oynat(false);
+      goster(n);
+      if (odakla) noktalar[etkin].focus();
+    };
+
+    noktalar.forEach((d, i) => {
+      d.addEventListener('click', () => sec(i));
+      // Dolum çizgisi bitince sonraki slayta geçilir. Süre --sure-slayt tokenındadır.
+      d.querySelector('.gs__dolum')!.addEventListener('animationend', () => { if (kok.dataset.oynuyor === 'true') goster(etkin + 1); });
+    });
+    kok.querySelector('[data-noktalar]')!.addEventListener('keydown', (o) => {
+      const e = o as KeyboardEvent;
+      const hedef = { ArrowRight: etkin + 1, ArrowDown: etkin + 1, ArrowLeft: etkin - 1, ArrowUp: etkin - 1, Home: 0, End: slaytlar.length - 1 }[e.key];
+      if (hedef === undefined) return;
+      e.preventDefault();
+      sec(hedef, true);
+    });
+    dur.addEventListener('click', () => {
+      const acilsin = kok.dataset.oynuyor !== 'true';
+      zorla = acilsin;
+      oynat(acilsin);
+      bekle();
+    });
+
+    // Fare üstündeyken, odak içerideyken ya da sekme gizliyken süre bekler.
+    const bekle = () => kok.classList.toggle('gs--bekle', document.hidden || (!zorla && (kok.matches(':hover') || kok.contains(document.activeElement))));
+    kok.addEventListener('pointerenter', bekle);
+    kok.addEventListener('pointerleave', bekle);
+    kok.addEventListener('focusin', bekle);
+    kok.addEventListener('focusout', () => requestAnimationFrame(bekle));
+    document.addEventListener('visibilitychange', bekle);
+
+    // Dokunmatik ekranda sağa ya da sola kaydırınca slayt değişir.
+    // Dikey kaydırma sayfayı kaydırır, slaytı değiştirmez.
+    let baslangic: { x: number; y: number } | null = null;
+    sahne.addEventListener('pointerdown', (e) => { baslangic = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY }; });
+    sahne.addEventListener('pointercancel', () => { baslangic = null; });
+    sahne.addEventListener('pointerup', (e) => {
+      if (!baslangic) return;
+      const fx = e.clientX - baslangic.x;
+      const fy = e.clientY - baslangic.y;
+      baslangic = null;
+      if (Math.abs(fx) > 48 && Math.abs(fx) > Math.abs(fy)) sec(etkin + (fx < 0 ? 1 : -1));
+    });
+
+    // Hareket azaltılırsa otomatik geçiş hemen durur.
+    azaltSorgu.addEventListener('change', () => { if (azaltSorgu.matches) { zorla = false; oynat(false); } });
+
+    goster(0);
+    oynat(!azaltSorgu.matches);
+  }
+</script>
+
+<style>
+  .gs { display: grid; gap: var(--b-5); }
+  .gs__sahne { display: grid; touch-action: pan-y; }
+  .gs__slayt { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--b-4); visibility: hidden; transition: visibility var(--sure-uzun) var(--egri); }
+  .gs__slayt[data-etkin] { visibility: visible; }
+  .gs__slayt .ust-etiket { margin: 0; }
+
+  /* Slayt içindeki parçalar sırayla gelir. Giden slayt hızla söner. */
+  .gs__slayt > * { opacity: 0; transform: translateY(0.75rem); transition: opacity var(--sure-kisa) var(--egri), transform var(--sure-kisa) var(--egri); }
+  .gs__slayt[data-etkin] > * { opacity: 1; transform: none; transition-duration: var(--sure-uzun); transition-delay: var(--sure-kisa); }
+  .gs__slayt[data-etkin] > :nth-child(2) { transition-delay: calc(var(--sure-kisa) + var(--sure-sira)); }
+  .gs__slayt[data-etkin] > :nth-child(3) { transition-delay: calc(var(--sure-kisa) + var(--sure-sira) * 2); }
+  .gs__slayt[data-etkin] > :nth-child(4) { transition-delay: calc(var(--sure-kisa) + var(--sure-sira) * 3); }
+
+  .gs__baslik { margin: 0; font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4.75rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; color: var(--renk-murekkep); text-wrap: balance; }
+  .gs__metin { margin: 0; max-width: 34rem; font-size: var(--boy-buyuk); color: var(--renk-soluk); }
+  /* Sayı kutusu her slaytta aynı yerde, sahnenin altında durur. */
+  .gs__sayi { margin: auto 0 0; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--b-1) var(--b-3); padding: var(--b-3) var(--b-4); border-radius: var(--r-panel); background: var(--renk-gece); color: var(--renk-gece-yazi); box-shadow: var(--golge-2); }
+  .gs__sayi strong { font-size: var(--boy-buyuk); font-weight: 800; color: var(--renk-yesil-acik); }
+  .gs__sayi span { color: var(--renk-gece-soluk); }
+
+  /* Denetim: JavaScript yoksa görünmez. */
+  .gs__denetim { display: none; align-items: center; gap: var(--b-3); flex-wrap: wrap; }
+  :global(html[data-js]) .gs__denetim { display: flex; }
+  .gs__dur { display: inline-flex; align-items: center; gap: var(--b-2); min-height: var(--dokunma); padding: 0 var(--b-3); border: 0; border-radius: var(--r-control); background: var(--renk-yuzey); color: var(--renk-murekkep); font: inherit; font-size: var(--boy-kucuk); font-weight: 700; cursor: pointer; box-shadow: var(--golge-1); }
+  .gs__dur-simge { width: 0.75rem; height: 0.75rem; background: linear-gradient(90deg, currentColor 35%, transparent 35% 65%, currentColor 65%); }
+  .gs[data-oynuyor='false'] .gs__dur-simge { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .gs__noktalar { display: flex; gap: var(--b-1); }
+  /* Görünen çizgi ince, dokunma alanı 44 px. */
+  .gs__nokta { display: grid; align-items: center; width: 2.75rem; min-height: var(--dokunma); padding: 0; border: 0; background: none; cursor: pointer; }
+  .gs__nokta::before { content: ''; grid-area: 1 / 1; height: 0.375rem; border-radius: var(--r-tam); background: var(--renk-siyah-18); }
+  .gs__dolum { grid-area: 1 / 1; height: 0.375rem; border-radius: var(--r-tam); background: var(--renk-yesil); transform: scaleX(0); transform-origin: left center; }
+  .gs__nokta[aria-current='true'] .gs__dolum { transform: scaleX(1); }
+  /* Hareket azaltıldıysa slaytlar kendiliğinden ilerlemez. Dolum çizgisi de oynamaz. */
+  @media (prefers-reduced-motion: no-preference) {
+  .gs[data-oynuyor='true'] .gs__nokta[aria-current='true'] .gs__dolum { animation: gs-dolum var(--sure-slayt) var(--egri) both; }
+  }
+  /* Bu kural dolum kuralından sonra ve daha özgül yazılır. Yoksa animation kısaltması bekletmeyi ezer. */
+  .gs.gs--bekle[data-oynuyor='true'] .gs__nokta[aria-current='true'] .gs__dolum { animation-play-state: paused; }
+  /* Hareket azaltıldıysa slaytlar kendiliğinden ilerlemez. Oynat düğmesine gerek kalmaz. */
+  @media (prefers-reduced-motion: reduce) { .gs__dur { display: none; } }
+  @keyframes gs-dolum { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (forced-colors: active) {
+    .gs__nokta::before { background: GrayText; }
+    .gs__dolum { background: CanvasText; }
+  }
+</style>

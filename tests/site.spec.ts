@@ -147,7 +147,8 @@ test('klavye odağı çevreleyen halka değil alt çizgidir', async ({ page }, i
   });
   expect(stil.mod).toBe(true);
   expect(stil.outline).toBe('none');
-  expect(stil.golge).toMatch(/0px 3px 0px 0px/);
+  // Gölge kısa bir geçişle belirir. Geçiş bitene kadar beklenir.
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.activeElement as HTMLElement).boxShadow)).toMatch(/0px 3px 0px 0px/);
   await page.mouse.click(5, 300);
   expect(await page.evaluate(() => document.documentElement.hasAttribute('data-klavye'))).toBe(false);
 });

@@ -154,6 +154,7 @@
   --sure-dongu: 6s;
   --sure-sayac: 1400ms; /* sayı sayacının süresi */
   --sure-kayan: 48s;
+  --sure-slayt: 7000ms; /* giriş slaytı ekranda bu kadar kalır */
   /* Logo dalgası: her 2,4 saniyede bir yayılır. Yazının dalgası noktanınkinden soluktur. */
   --dalga-sure: 2400ms;
   --dalga-nokta-opaklik: 0.7;

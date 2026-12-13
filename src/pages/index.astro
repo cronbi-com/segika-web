@@ -2,7 +2,7 @@
 import Taban from '../layouts/Taban.astro';
 import AdimBantlari from '../components/AdimBantlari.astro';
 import IstatistikPanosu from '../components/IstatistikPanosu.astro';
-import Sayac from '../components/Sayac.astro';
+import GirisSlayt from '../components/GirisSlayt.astro';
 import AnaSayfaTanitim from '../components/AnaSayfaTanitim.astro';
 import CanliGovde from '../components/CanliGovde.astro';
 import { canliIcerik } from '../lib/canli-icerik';
@@ -17,16 +17,24 @@ import FiyatHesabi from '../components/FiyatHesabi.astro';
 import fiyatStili from '../styles/fiyat-hesabi.css?inline';
 import Sss from '../components/Sss.astro';
 import CtaBandi from '../components/CtaBandi.astro';
-import DonenKelime from '../components/DonenKelime.astro';
 import KelimeBaslik from '../components/KelimeBaslik.astro';
 import { urunler } from '../data/urunler';
-import { uygulama, iletisim, istatistik } from '../data/site';
+import { uygulama, iletisim } from '../data/site';
 import { genelSss } from '../data/sss';
 import { rehber } from '../data/icerik';
 import { y } from '../lib/yol';
 
-const vizite = urunler.find((u) => u.kod === 'vizite')!;
-const heroSayilari = ['tesvikTutari', 'calisan', 'firma'].map(istatistik);
+// Sağdaki ürün ekranı slayta göre değişir. İlk ekran teşvik ekranıdır.
+const menuAdi: Record<string, string> = { tesvik: 'Teşvik', araclar: 'Araçlar', vizite: 'Vizite', kimlik: 'Kimlik', iskur: 'İŞKUR' };
+// Ürün ekranının köşesindeki rozet. Ekranla birlikte değişir. Yalnız süstür.
+const panelRozeti: Record<string, { ikon: string; baslik: string; alt: string }> = {
+  tesvik: { ikon: 'hesap', baslik: 'Teşvik hesabı hazır', alt: '7 teşvik, çalışan bazında' },
+  araclar: { ikon: 'rapor', baslik: 'Sicil kontrolü bitti', alt: 'Örnek veri' },
+  vizite: { ikon: 'kalp', baslik: 'Rapor onaylandı', alt: 'SMS kodu beklenmedi' },
+  kimlik: { ikon: 'kimlik', baslik: 'Bildirim gönderildi', alt: 'Emniyet ve Jandarma' },
+  iskur: { ikon: 'cizelge', baslik: 'Çizelge gönderildi', alt: 'Tek tuşla, şifresiz' },
+};
+const girisPanelleri = (['tesvik', 'araclar', 'vizite', 'kimlik', 'iskur'] as const).map((kod) => urunler.find((u) => u.kod === kod)!);
 const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler' && tur !== 'urunler');
 ---
 <Taban baslik="Segika | SGK teşvik ve otomasyon yazılımı" aciklama="Segika SGK teşvik hesabını yapar. Sağlık raporu, kimlik ve İŞKUR bildirimlerini kendiliğinden yürütür.">
@@ -36,14 +44,8 @@ const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler'
     <div class="kh__cizim kh__cizim--2" aria-hidden="true"><CizgiSekil tur="kare" boyut={140} /></div>
     <div class="kap kh__ic">
       <div class="kh__metin">
-        <p class="ust-etiket">Her ay {istatistik('firma').deger} firma Segika ile çalışıyor</p>
-        <h1><DonenKelime kelimeler={['Teşviki', 'Raporu', 'Bildirimi', 'Çizelgeyi']} sonra=" bir daha kaçırmayın." tam="Teşviki, sağlık raporunu, kimlik bildirimini ve İŞKUR çizelgesini bir daha kaçırmayın." /></h1>
-        <p class="kh__giris">Kaçan teşvik, fazladan ödenen primdir. Segika teşviki her çalışan için dakikalar içinde hesaplar. Bildirimleri sizin yerinize gönderir.</p>
-        <dl class="kh__sayilar">
-          {heroSayilari.map((i) => (
-            <div class="kh__sayi"><dt>{i.aciklama}</dt><dd><Sayac deger={i.deger} /></dd></div>
-          ))}
-        </dl>
+        <h1 class="gizli">Segika: SGK teşvik, sağlık raporu, kimlik bildirimi ve İŞKUR otomasyon yazılımı</h1>
+        <GirisSlayt />
         <div class="dugme-sira">
           <a class="dugme dugme--ana dugme--buyuk" href={uygulama.kayit}>Ücretsiz deneyin<Ikon ad="ok" /></a>
           <a class="dugme dugme--ikincil dugme--buyuk" href={y('/iletisim/#form')}>Sizi arayalım</a>
@@ -51,13 +53,18 @@ const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler'
         <p class="kh__alt"><Ikon ad="telefon" boyut={18} /><a href={iletisim.telefonHref}>{iletisim.telefon}</a><span aria-hidden="true">|</span><a href={iletisim.whatsapp}>WhatsApp</a></p>
       </div>
       <div class="kh__gorsel">
-        <div class="kh__panel kenar-canli">
-          <YoneticiPaneli baslik={vizite.panel.baslik} satirlar={vizite.panel.satirlar} etkin="Vizite" />
+        <div class="kh__paneller">
+          {girisPanelleri.map((u, i) => (
+            <div class="kh__panel kenar-canli" data-giris-panel={u.kod} data-etkin={i === 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'}>
+              <YoneticiPaneli baslik={u.panel.baslik} satirlar={u.panel.satirlar} etkin={menuAdi[u.kod]} />
+              <div class="kh__rozet" aria-hidden="true">
+                <span class="kh__rozet-ikon"><Ikon ad={panelRozeti[u.kod].ikon} /></span>
+                <span><strong>{panelRozeti[u.kod].baslik}</strong><small>{panelRozeti[u.kod].alt}</small></span>
+              </div>
+            </div>
+          ))}
         </div>
-        <div class="kh__rozet" aria-hidden="true">
-          <span class="kh__rozet-ikon"><Ikon ad="hesap" /></span>
-          <span><strong>Teşvik hesabı hazır</strong><small>7 teşvik, çalışan bazında</small></span>
-        </div>
+
       </div>
     </div>
   </section>
@@ -187,18 +194,15 @@ const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler'
   .ana-ton--sicak { --bolum-zemini: var(--ton-sicak); }
   .ana-ton--orta { --bolum-zemini: var(--ton-orta); }
   .en-cok__not { margin-top: var(--b-5); max-width: 46rem; color: var(--renk-soluk); }
-  .kh h1 { font-size: clamp(2.6rem, 1.4rem + 6vw, 6rem); line-height: 0.98; margin-bottom: var(--b-5); }
-  .kh__giris { font-size: var(--boy-buyuk); color: var(--renk-soluk); max-width: 34rem; }
   .kh__metin { min-width: 0; }
-  .kh__sayilar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: var(--b-2); margin: var(--b-5) 0 0; max-width: 36rem; }
-  .kh__sayi { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--b-1); padding: var(--b-3) var(--b-4); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
-  .kh__sayi dd { margin: 0; font-size: var(--boy-buyuk); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-  .kh__sayi dt { color: var(--renk-soluk); font-size: var(--boy-kucuk); }
   .kh__metin .dugme-sira { margin-top: var(--b-5); }
   .kh__alt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2); margin-top: var(--b-4); color: var(--renk-soluk); }
   .kh__alt a { color: var(--renk-murekkep); font-weight: 600; }
   .kh__gorsel { position: relative; }
-  .kh__panel { border-radius: var(--r-shell); }
+  .kh__paneller { display: grid; }
+  /* Ürün ekranları üst üste durur. Yalnız etkin slaytın ekranı görünür. */
+  .kh__panel { position: relative; grid-area: 1 / 1; border-radius: var(--r-shell); visibility: hidden; opacity: 0; transform: translateY(0.75rem) scale(0.98); transition: opacity var(--sure-uzun) var(--egri), transform var(--sure-uzun) var(--egri), visibility var(--sure-uzun) var(--egri); }
+  .kh__panel[data-etkin] { visibility: visible; opacity: 1; transform: none; }
   .kh__rozet { position: absolute; left: -0.5rem; bottom: -1.5rem; display: flex; gap: var(--b-3); align-items: center; padding: var(--b-3) var(--b-4); border-radius: var(--r-panel); background: var(--renk-gece); color: var(--renk-gece-yazi); box-shadow: var(--golge-3); }
   .kh__rozet small { display: block; color: var(--renk-gece-soluk); font-size: var(--boy-kucuk); }
   .kh__rozet-ikon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-control); background: var(--renk-yesil); color: var(--renk-gece); }
