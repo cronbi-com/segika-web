@@ -32,6 +32,10 @@ const gozcu = new IntersectionObserver((girdiler) => {
 }, { threshold: 0.3 });
 
 document.querySelectorAll<HTMLElement>('[data-sayac], .kelime-belir, .cizgi-vurgu').forEach((e) => {
-  if (azalt) e.classList.add('yh--gorundu');
-  else gozcu.observe(e);
+  if (azalt) { e.classList.add('yh--gorundu'); return; }
+  // Sayaç sıfırdan başlar. Böylece son değer önce görünüp sonra sıfıra düşmez.
+  // JavaScript yoksa HTML’deki son değer görünür.
+  const kopya = e.dataset.sayac !== undefined ? e.querySelector<HTMLElement>('[data-sayac-kopya]') : null;
+  if (kopya && !Number.isNaN(Number(e.dataset.sayac))) kopya.textContent = (e.dataset.ondalik ?? '0') === '1' ? (0).toLocaleString('tr-TR', { minimumFractionDigits: 1 }) : '0';
+  gozcu.observe(e);
 });

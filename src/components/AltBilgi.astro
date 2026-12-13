@@ -1,4 +1,5 @@
 ---
+import { istatistik } from '../data/site';
 import Logo from './Logo.astro';
 import Ikon from './Ikon.astro';
 import AltBilgiImzasi from './AltBilgiImzasi.astro';
@@ -17,11 +18,11 @@ const altGruplar = [
   { ad: 'Kurumsal', ogeler: [{ ad: 'Fiyatlar', yol: '/program-ozellikleri/fiyatlandirma/' }, { ad: 'İş ortaklığı', yol: '/is-ortakligi/' }, { ad: 'Hakkımızda', yol: '/hakkimizda/' }, { ad: 'Duyurular', yol: '/duyurular/' }, { ad: 'Tanıtım videoları ve broşür', yol: '/program-ozellikleri/tanitim-videolari-ve-brosur/' }, { ad: 'Kariyer', yol: '/kariyer/' }, { ad: 'İletişim', yol: '/iletisim/' }] },
 ];
 const harita = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent('İstoç Ticaret Merkezi Bağcılar İstanbul');
-// Değer önerisi karoları. Kaynak: src/data/site.ts (ölçek), segika.com teşvik, vizite ve iş kazası sayfaları.
+// Değer önerisi karoları. Sayılar src/data/site.ts içindeki istatistik listesinden gelir, segika.com teşvik, vizite ve iş kazası sayfaları.
 const degerler = [
-  { sayi: '20 bin+', baslik: 'firma için her ay işlem', metin: 'Segika bu işi her ay binlerce firma için yapar.', bag: 'Hakkımızda', yol: '/hakkimizda/', ikon: 'rapor' },
+  { sayi: istatistik('firma').deger, baslik: istatistik('firma').aciklama, metin: `Segika her ay ${istatistik('tesvikTutari').deger} teşvik hesaplar.`, bag: 'Hakkımızda', yol: '/hakkimizda/', ikon: 'rapor' },
   { sayi: '7', baslik: 'teşvik, her çalışan için ayrı', metin: 'Yürürlükteki 7 teşvik çalışan bazında kontrol edilir. Kaçan teşvik, fazladan ödenen primdir.', bag: 'Teşvik programı', yol: '/sgk-tesvik-programi/', ikon: 'hesap' },
-  { sayi: '16 bin+', baslik: 'sicil için otomatik rapor onayı', metin: 'Sağlık raporları her ay SMS kodu beklemeden onaylanır.', bag: 'Vizite programı', yol: '/sgk-vizite-programi/', ikon: 'kalp' },
+  { sayi: istatistik('raporOnay').deger, baslik: istatistik('raporOnay').aciklama, metin: 'Raporlar SMS kodu beklemeden onaylanır.', bag: 'Vizite programı', yol: '/sgk-vizite-programi/', ikon: 'kalp' },
   { sayi: '3 iş günü', baslik: 'iş kazası bildirim süresi', metin: 'Yeni iş kazası kaydı çıkınca Segika yetkiliye e-posta gönderir.', bag: 'İş kazası takibi', yol: '/program-ozellikleri/sgk-is-kazasi-takibi/', ikon: 'kalkan' },
 ];
 ---

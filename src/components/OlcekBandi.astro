@@ -1,19 +1,15 @@
 ---
 import { olcek, olcekKaynagi } from '../data/site';
+import Sayac from './Sayac.astro';
 interface Props { gece?: boolean; kaynakGoster?: boolean }
 const { gece = false, kaynakGoster = true } = Astro.props;
-// Sayının sayısal kısmı sayaçla yükselir. Örnek: "1,7 milyon+" → 1,7 ve " milyon+".
-const parcala = (d: string) => { const m = d.match(/^([\d.,]+)(.*)$/); return m ? { sayi: Number(m[1].replace(/\./g, '').replace(',', '.')), ondalik: m[1].includes(','), ek: m[2] } : null; };
 ---
 <div class:list={['ob', { 'ob--gece': gece }]}>
   <dl class="ob__liste">
     {olcek.map((o) => (
       <div class="ob__oge">
         <dt>{o.aciklama}</dt>
-        {(() => { const p = parcala(o.deger); return p ? (
-          <dd data-sayac={p.sayi} data-ondalik={p.ondalik ? '1' : '0'}><span class="sayac__gercek">{o.deger}</span><span class="gecis-yazi" aria-hidden="true"><span data-sayac-kopya>{o.deger.match(/^[\d.,]+/)![0]}</span>{p.ek}</span></dd>
-        ) : <dd><span class="gecis-yazi">{o.deger}</span></dd>; })()}
-        {'not' in o && <dd class="ob__not">{o.not}</dd>}
+        <dd><Sayac deger={o.deger} /></dd>
       </div>
     ))}
   </dl>

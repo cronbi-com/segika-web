@@ -28,25 +28,44 @@ export const uygulama = {
   giris: 'https://app.segika.com/login',
 } as const;
 
-// Kaynak: segika.com istatistik blokları ve Segika tanıtım broşürü.
-// Broşüre göre sayılar Temmuz 2025 verileridir. Sayılar Segika'nın kendi beyanıdır.
-export const olcekKaynagi = 'Segika tanıtım broşürü, Temmuz 2025 verileri. Sayılar Segika’nın kendi beyanıdır.';
+// Segika istatistikleri. Bütün sitedeki sayılar bu tek listeden gelir.
+// Kaynak: Segika yazılımının aylık işlem verileri. Kullanıcı 13 Aralık 2026 Pazar günü verdi.
+// Kısaltmalar: M milyon, B bin demektir. Örnek: "100B+" 100 bin+ sicil olarak yazılır.
+// Teşvik tutarının birimi Türk lirasıdır.
+export const olcekKaynagi = 'Segika yazılımının aylık işlem verileri, Aralık 2026.';
 
-export const olcek = [
-  { deger: '1,7 milyon+', aciklama: 'çalışan için her ay işlem' },
-  { deger: '61 bin+', aciklama: 'sicil için her ay işlem' },
-  { deger: '20 bin+', aciklama: 'firma için her ay işlem' },
-  { deger: '360 milyon TL+', aciklama: 'teşvik her ay', not: 'Yalnız 6111, 3294 ve 2828 teşviklerinin toplamıdır. 5510, 14857, 5746 ve 6322 bu tutara dahil değildir.' },
-] as const;
+export type Istatistik = {
+  kod: string;
+  deger: string; // ekranda görünen değer
+  aciklama: string; // sayının altındaki kısa açıklama
+  grup: 'genel' | 'vizite' | 'iskazasi' | 'kimlik';
+  ikon: string;
+};
 
-export const otomasyonOlcek = [
-  { deger: '21 bin+', aciklama: 'sicil için iş kazası takibi' },
-  { deger: '16 bin+', aciklama: 'sicil için otomatik rapor onayı' },
-  { deger: '8 bin+', aciklama: 'sağlık raporu otomatik onay' },
-  { deger: '4 bin+', aciklama: 'iş kazası tespiti' },
-  { deger: '5 bin+', aciklama: 'sicil için kimlik bildirimi' },
-  { deger: '6 bin+', aciklama: 'personel için kimlik bildirimi' },
-] as const;
+export const istatistikler: Istatistik[] = [
+  { kod: 'tesvikTutari', deger: '650 milyon TL+', aciklama: 'teşvik her ay hesaplanır', grup: 'genel', ikon: 'hesap' },
+  { kod: 'calisan', deger: '2,4 milyon+', aciklama: 'çalışan için her ay işlem', grup: 'genel', ikon: 'insan' },
+  { kod: 'sicil', deger: '100 bin+', aciklama: 'sicil için her ay işlem', grup: 'genel', ikon: 'belge' },
+  { kod: 'firma', deger: '34 bin+', aciklama: 'firma için her ay işlem', grup: 'genel', ikon: 'rapor' },
+  { kod: 'raporOnay', deger: '19 bin+', aciklama: 'sağlık raporu her ay otomatik onaylanır', grup: 'vizite', ikon: 'kalp' },
+  { kod: 'raporSicil', deger: '23 bin+', aciklama: 'sicilde her ay rapor onayı', grup: 'vizite', ikon: 'rapor' },
+  { kod: 'isKazasiTespit', deger: '5,5 bin+', aciklama: 'iş kazası her ay tespit edilir', grup: 'iskazasi', ikon: 'kalkan' },
+  { kod: 'isKazasiSicil', deger: '40 bin+', aciklama: 'sicilde her ay iş kazası takibi', grup: 'iskazasi', ikon: 'kalkan' },
+  { kod: 'kimlikCalisan', deger: '13 bin+', aciklama: 'çalışan için her ay kimlik bildirimi', grup: 'kimlik', ikon: 'insan' },
+  { kod: 'kimlikIsyeri', deger: '1,5 bin+', aciklama: 'işyeri için her ay kimlik bildirimi', grup: 'kimlik', ikon: 'kimlik' },
+];
+
+export const istatistik = (kod: string): Istatistik => {
+  const i = istatistikler.find((x) => x.kod === kod);
+  if (!i) throw new Error(`Bilinmeyen istatistik: ${kod}`);
+  return i;
+};
+
+// Ölçek bandının dört ana sayısı.
+export const olcek = ['tesvikTutari', 'calisan', 'sicil', 'firma'].map(istatistik);
+
+// Ürün sayfalarındaki otomasyon sayıları. Sıra: vizite (4), kimlik (2).
+export const otomasyonOlcek = ['isKazasiSicil', 'raporSicil', 'raporOnay', 'isKazasiTespit', 'kimlikIsyeri', 'kimlikCalisan'].map(istatistik);
 
 // Kaynak: segika.com/sgk-tesvik-programi ve program-ozellikleri/sgk-teşvik-hesaplama.
 export const entegrasyonlar = {

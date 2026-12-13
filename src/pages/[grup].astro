@@ -28,7 +28,7 @@ const { u } = Astro.props as { u: UrunGrubu };
 const menuAdi: Record<string, string> = { tesvik: 'Teşvik', vizite: 'Vizite', kimlik: 'Kimlik', iskur: 'İŞKUR', araclar: 'Araçlar', ik: 'İK' };
 const digerleri = urunler.filter((x) => x.kod !== u.kod);
 const otomasyonSayilari = u.kod === 'vizite' ? otomasyonOlcek.slice(0, 4) : u.kod === 'kimlik' ? otomasyonOlcek.slice(4)
-  : u.kod === 'araclar' ? [...olcek.slice(0, 3), otomasyonOlcek[0]] : [];
+  : u.kod === 'araclar' ? [...olcek.slice(1, 4), otomasyonOlcek[0]] : [];
 ---
 <Taban baslik={u.ad} aciklama={`${u.ad}. ${u.ozet}`.slice(0, 155)} seo={sayfaSeo[u.yol]}>
   <SayfaBasi baslik={u.ad} giris={u.ozet} etiket={u.slogan}>

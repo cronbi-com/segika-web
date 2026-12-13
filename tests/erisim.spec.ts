@@ -207,9 +207,9 @@ test('dönen kelime: hareket azaltılınca tam cümle sabit görünür', async (
 
 test('sayı sayacı gerçek değeri ekran okuyucuya verir', async ({ page }) => {
   await page.goto('is-ortakligi/');
-  await expect(page.locator('.ob__oge dd .sayac__gercek').first()).toHaveText('1,7 milyon+');
+  await expect(page.locator('.ob__oge dd .sayac__gercek').first()).toHaveText('650 milyon TL+');
   await page.locator('.ob__liste').scrollIntoViewIfNeeded();
-  await expect(page.locator('.ob__oge [data-sayac-kopya]').first()).toHaveText('1,7', { timeout: 4000 });
+  await expect(page.locator('.ob__oge [data-sayac-kopya]').first()).toHaveText('650', { timeout: 4000 });
 });
 
 test('telif yılı güncel yıldır ve çalışma saatleri en alt katmandadır', async ({ page }) => {

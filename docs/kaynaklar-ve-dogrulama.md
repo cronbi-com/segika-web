@@ -67,8 +67,33 @@ Bu çelişkiler eski segika.com sayfalarındadır. Sitede ilgili sayfada “Doğ
 7. İletişim sayfası İstoç, Bağcılar adresini yazar. Kullanım koşulları ve eski çerez metni Şişli adresini yazar. Sitede İstoç adresi kullanıldı.
 8. Eski çerez metninde e-posta “sgk@ex.comturksab.com” yazıyordu. Bu yazım hatası “sgk@turksab.com” olarak düzeltildi.
 9. Fiyat: segika.com 100 çalışan için 4.800, 4.150 ve 6.850 TL yazar. 19ekim belgelerindeki 100 çalışan fiyatı farklıdır: 6.250, 5.400 ve 8.900 TL. Sitede kullanıcının kararıyla segika.com fiyatı kullanıldı.
-10. Hakkımızda sayfası her ay 20.000’den fazla kimlik bildirimi der. Ana sayfa her ay 6.000’den fazla personel kimlik bildirimi der. Sitede ana sayfadaki sayı kullanıldı.
-11. Sayılar Temmuz 2025 verisidir. Sitede bu tarih her sayının altında yazar.
+10. Hakkımızda sayfası eskiden her ay 20.000’den fazla kimlik bildirimi derdi. Ana sayfa 6.000 derdi. 13 Aralık 2026 güncellemesinden sonra iki sayfa da 13.000 çalışan der.
+11. Eski sayılar Temmuz 2025 verisiydi. Bu sayılar 13 Aralık 2026 Pazar günü yenilendi.
+
+## 5.1 Segika istatistikleri
+
+Kullanıcı 13 Aralık 2026 Pazar günü Segika’nın güncel aylık verilerini verdi. Kullanıcı bu sayıların gerçek Segika verisi olduğunu söyledi. Sayıların tek kaynağı `src/data/site.ts` içindeki `istatistikler` listesidir. Sitedeki bütün sayılar bu listeden gelir.
+
+Kullanıcı sayıları kısaltmayla verdi. “M” milyon, “B” bin demektir. Eski segika.com da “B” harfini bin anlamında kullanır. Örneğin “61B+” kutusunun altında “61.000” yazar.
+
+| Kullanıcının verisi | Sitedeki yazım | Anlamı |
+| --- | --- | --- |
+| 650M+ | 650 milyon TL+ | Her ay hesaplanan teşvik tutarı |
+| 2.4M+ | 2,4 milyon+ | Her ay işlem yapılan çalışan |
+| 100B+ | 100 bin+ | Her ay işlem yapılan sicil |
+| 34B+ | 34 bin+ | Her ay işlem yapılan firma |
+| 5.5B+ | 5,5 bin+ | Her ay tespit edilen iş kazası |
+| 40B+ | 40 bin+ | Her ay iş kazası takibi yapılan sicil |
+| 19B+ | 19 bin+ | Her ay otomatik onaylanan sağlık raporu |
+| 23B+ | 23 bin+ | Her ay sağlık raporu onayı yapılan sicil |
+| 13B+ | 13 bin+ | Her ay kimlik bildirimi yapılan çalışan |
+| 1.5B+ | 1,5 bin+ | Her ay kimlik bildirimi yapılan işyeri |
+
+Teşvik tutarının birimi Türk lirası kabul edildi. Sitenin önceki sürümü de eski tutarı “360 milyon TL+” diye yazıyordu.
+
+Eski 360 milyon TL tutarının altında bir not vardı. Not, tutara yalnız 6111, 3294 ve 2828 teşviklerinin girdiğini söylüyordu. Yeni 650 milyon TL tutarı için böyle bir bilgi verilmedi. Bu yüzden not kaldırıldı.
+
+`src/icerik/canli-icerik.json` dosyası eski segika.com metnini taşır. Bu dosyadaki sayı kutuları da yeni sayılarla değiştirildi. `tests/istatistik.spec.ts` testi eski sayıların derlenmiş sitede kalmadığını denetler.
 
 ## 6. Eski adreslerin karşılığı
 

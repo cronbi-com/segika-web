@@ -4,10 +4,10 @@ import { test, expect } from '@playwright/test';
 
 test('ana sayfada en çok kullanılan üç işlem ve iş kazası açıklaması bulunur', async ({ page }) => {
   await page.goto('');
-  const olcek = page.getByRole('region', { name: 'Segika’nın ölçeği' });
-  await expect(olcek.locator('.sayac__gercek')).toHaveText(['1,7 milyon+', '61 bin+', '20 bin+', '360 milyon TL+']);
-  await expect(olcek).not.toContainText('Segika tanıtım broşürü');
-  await expect(olcek.locator('.ob__not')).toContainText('6111, 3294 ve 2828');
+  const pano = page.getByRole('region', { name: 'Rakamlar konuşuyor.' });
+  await expect(pano.locator('.ip__kart .sayac__gercek').first()).toHaveText('650 milyon TL+');
+  await expect(pano).not.toContainText('Segika tanıtım broşürü');
+  await expect(pano).not.toContainText('6111, 3294 ve 2828');
   const bolum = page.getByRole('region', { name: 'Müşterilerimiz en çok bu üç işi Segika’ya bırakıyor.' });
   await expect(bolum.locator('h3')).toHaveText([
     'Sağlık raporu onayı',

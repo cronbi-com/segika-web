@@ -1,7 +1,8 @@
 ---
 import Taban from '../layouts/Taban.astro';
 import AdimBantlari from '../components/AdimBantlari.astro';
-import OlcekBandi from '../components/OlcekBandi.astro';
+import IstatistikPanosu from '../components/IstatistikPanosu.astro';
+import Sayac from '../components/Sayac.astro';
 import AnaSayfaTanitim from '../components/AnaSayfaTanitim.astro';
 import CanliGovde from '../components/CanliGovde.astro';
 import { canliIcerik } from '../lib/canli-icerik';
@@ -19,12 +20,13 @@ import CtaBandi from '../components/CtaBandi.astro';
 import DonenKelime from '../components/DonenKelime.astro';
 import KelimeBaslik from '../components/KelimeBaslik.astro';
 import { urunler } from '../data/urunler';
-import { uygulama, iletisim } from '../data/site';
+import { uygulama, iletisim, istatistik } from '../data/site';
 import { genelSss } from '../data/sss';
 import { rehber } from '../data/icerik';
 import { y } from '../lib/yol';
 
 const vizite = urunler.find((u) => u.kod === 'vizite')!;
+const heroSayilari = ['tesvikTutari', 'calisan', 'firma'].map(istatistik);
 const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler' && tur !== 'urunler');
 ---
 <Taban baslik="Segika | SGK teşvik ve otomasyon yazılımı" aciklama="Segika SGK teşvik hesabını yapar. Sağlık raporu, kimlik ve İŞKUR bildirimlerini kendiliğinden yürütür.">
@@ -34,9 +36,14 @@ const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler'
     <div class="kh__cizim kh__cizim--2" aria-hidden="true"><CizgiSekil tur="kare" boyut={140} /></div>
     <div class="kap kh__ic">
       <div class="kh__metin">
-        <p class="ust-etiket">SGK teşvik ve otomasyon yazılımı</p>
+        <p class="ust-etiket">Her ay {istatistik('firma').deger} firma Segika ile çalışıyor</p>
         <h1><DonenKelime kelimeler={['Teşviki', 'Raporu', 'Bildirimi', 'Çizelgeyi']} sonra=" bir daha kaçırmayın." tam="Teşviki, sağlık raporunu, kimlik bildirimini ve İŞKUR çizelgesini bir daha kaçırmayın." /></h1>
         <p class="kh__giris">Kaçan teşvik, fazladan ödenen primdir. Segika teşviki her çalışan için dakikalar içinde hesaplar. Bildirimleri sizin yerinize gönderir.</p>
+        <dl class="kh__sayilar">
+          {heroSayilari.map((i) => (
+            <div class="kh__sayi"><dt>{i.aciklama}</dt><dd><Sayac deger={i.deger} /></dd></div>
+          ))}
+        </dl>
         <div class="dugme-sira">
           <a class="dugme dugme--ana dugme--buyuk" href={uygulama.kayit}>Ücretsiz deneyin<Ikon ad="ok" /></a>
           <a class="dugme dugme--ikincil dugme--buyuk" href={y('/iletisim/#form')}>Sizi arayalım</a>
@@ -56,12 +63,7 @@ const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler'
   </section>
 
   <div id="ana-sayfa-icerigi">
-    <section class="bolum bolum--sik ana-olcek" id="islem-hacmi" aria-labelledby="olcek-baslik">
-      <div class="kap">
-        <h2 id="olcek-baslik" class="gizli">Segika’nın ölçeği</h2>
-        <OlcekBandi kaynakGoster={false} />
-      </div>
-    </section>
+    <IstatistikPanosu />
     <section class="bolum ana-en-cok" id="deger-baslik" aria-labelledby="en-cok-baslik">
       <div class="kap" data-en-cok>
         <div class="bolum-baslik">
@@ -178,7 +180,6 @@ const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler'
   .kh__cizim--1 { right: -60px; bottom: -40px; }
   .kh__cizim--2 { left: -30px; top: 30%; color: var(--renk-yesil); opacity: 0.25; }
   .kh__ic { position: relative; display: grid; gap: var(--b-7); align-items: center; }
-  .ana-olcek { scroll-margin-top: 6rem; background: var(--ton-serin); }
   .ana-en-cok { background: var(--ton-sicak); }
   .ana-danismanlik { background: var(--ton-serin); }
   .ana-ton--acik { --bolum-zemini: var(--ton-acik); }
@@ -188,6 +189,11 @@ const bolumler = canliIcerik['/'].bolumler.filter(({ tur }) => tur !== 'afisler'
   .en-cok__not { margin-top: var(--b-5); max-width: 46rem; color: var(--renk-soluk); }
   .kh h1 { font-size: clamp(2.6rem, 1.4rem + 6vw, 6rem); line-height: 0.98; margin-bottom: var(--b-5); }
   .kh__giris { font-size: var(--boy-buyuk); color: var(--renk-soluk); max-width: 34rem; }
+  .kh__metin { min-width: 0; }
+  .kh__sayilar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: var(--b-2); margin: var(--b-5) 0 0; max-width: 36rem; }
+  .kh__sayi { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--b-1); padding: var(--b-3) var(--b-4); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+  .kh__sayi dd { margin: 0; font-size: var(--boy-buyuk); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .kh__sayi dt { color: var(--renk-soluk); font-size: var(--boy-kucuk); }
   .kh__metin .dugme-sira { margin-top: var(--b-5); }
   .kh__alt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2); margin-top: var(--b-4); color: var(--renk-soluk); }
   .kh__alt a { color: var(--renk-murekkep); font-weight: 600; }

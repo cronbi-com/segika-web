@@ -1,0 +1,13 @@
+---
+// Sayaçlı sayı. Gerçek değer HTML’de yazar ve ekran okuyucu onu okur.
+// Sayan kopya aria-hidden taşır. Örnek: "2,4 milyon+" → 2,4 sayılır, " milyon+" sabit kalır.
+interface Props { deger: string; class?: string }
+const { deger, class: sinif } = Astro.props;
+const m = deger.match(/^([\d.,]+)(.*)$/);
+const sayi = m ? Number(m[1].replace(/\./g, '').replace(',', '.')) : null;
+---
+{m && sayi !== null ? (
+  <span class:list={['sayac', sinif]} data-sayac={sayi} data-ondalik={m[1].includes(',') ? '1' : '0'}><span class="sayac__gercek">{deger}</span><span class="gecis-yazi" aria-hidden="true"><span data-sayac-kopya>{m[1]}</span>{m[2]}</span></span>
+) : (
+  <span class:list={['sayac', sinif]}><span class="gecis-yazi">{deger}</span></span>
+)}
