@@ -93,6 +93,15 @@ Teşvik tutarının birimi Türk lirası kabul edildi. Sitenin önceki sürümü
 
 Eski 360 milyon TL tutarının altında bir not vardı. Not, tutara yalnız 6111, 3294 ve 2828 teşviklerinin girdiğini söylüyordu. Yeni 650 milyon TL tutarı için böyle bir bilgi verilmedi. Bu yüzden not kaldırıldı.
 
+Kullanıcı 14 Aralık 2026 Pazartesi günü bir sorunu bildirdi. Okur bu sayıların Segika’ya mı, SGK’ya mı ait olduğunu ayıramıyordu. Bu yüzden şu kurallar kondu:
+
+1. Her sayının açıklamasında “Segika” geçer. Örneğin “teşviki Segika her ay hesaplar” yazılır. Birim testi bunu denetler.
+2. Ana sayfa panosunun başlığı “Bu sayılar SGK’nın değil, Segika’nın.” olur.
+3. Panoda bir kaynak notu durur. Not, sayıların SGK’nın Türkiye geneli verisi olmadığını söyler.
+4. “Bu ölçekte çalışan SGK yazılımı çok azdır.” cümlesi kullanıcının kendi beyanıdır. Bu cümle bir pazar araştırmasına dayanmaz.
+
+Panoda önce bir rozet oyunu vardı. Ziyaretçi kartlara baktıkça “7 / 7” gibi bir sayı artıyordu. “Teşvik avcısı” gibi rozet adları da vardı. Bu sayı gerçek bir veri değildi. Okur bunu uydurma bir sayı sandı. Bu yüzden oyun ve rozet adları kaldırıldı. Kartlarda artık yalnız işin adı yazar.
+
 `src/icerik/canli-icerik.json` dosyası eski segika.com metnini taşır. Bu dosyadaki sayı kutuları da yeni sayılarla değiştirildi. `tests/istatistik.spec.ts` testi eski sayıların derlenmiş sitede kalmadığını denetler.
 
 ## 6. Eski adreslerin karşılığı

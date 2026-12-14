@@ -23,6 +23,8 @@ test('on istatistik tek kaynakta ve doğru değerde', () => {
     assert.ok(i, `${kod} yok`);
     assert.equal(i.deger, deger, kod);
     assert.ok(i.aciklama.length > 5);
+    // Her açıklama işi yapanı söyler. Okur sayıyı SGK verisi sanmaz.
+    assert.match(i.aciklama, /Segika/, i.kod);
   }
 });
 

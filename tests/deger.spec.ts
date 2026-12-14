@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test('ana sayfada en çok kullanılan üç işlem ve iş kazası açıklaması bulunur', async ({ page }) => {
   await page.goto('');
-  const pano = page.getByRole('region', { name: 'Rakamlar konuşuyor.' });
+  const pano = page.getByRole('region', { name: 'Bu sayılar SGK’nın değil, Segika’nın.' });
   await expect(pano.locator('.ip__kart .sayac__gercek').first()).toHaveText('650 milyon TL+');
   await expect(pano).not.toContainText('Segika tanıtım broşürü');
   await expect(pano).not.toContainText('6111, 3294 ve 2828');

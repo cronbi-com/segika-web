@@ -2,9 +2,9 @@
 // Ana sayfanın istatistik panosu. Bütün sayılar src/data/site.ts içindeki tek listeden gelir.
 // Tasarım dili sitenin geri kalanıyla aynıdır: açık ton zemin, pastel ve beyaz kartlar,
 // sabit genişlikli sıra numarası, çizgi çizimi ve bulut vurgulu başlık.
-// Oyun katmanı: Ziyaretçi her kartı gördükçe bir rozet açılır. Rozet defteri açılan rozetleri sayar.
-// JavaScript yoksa ya da hareket azaltıldıysa bütün rozetler baştan açık görünür.
-import { istatistik, olcekKaynagi, uygulama } from '../data/site';
+// Bütün sayılar Segika'nın kendi işlem kayıtlarıdır. Pano bunu başlıkta ve kaynak notunda açıkça söyler.
+// Okur bu sayıları SGK'nın Türkiye geneli verisi sanmamalıdır.
+import { istatistik, uygulama } from '../data/site';
 import { y } from '../lib/yol';
 import Ikon from './Ikon.astro';
 import Sayac from './Sayac.astro';
@@ -23,72 +23,67 @@ const sayiyaCevir = (deger: string) => {
 const no = (n: number) => `${String(n).padStart(2, '0')}.`;
 
 const tesvik = istatistik('tesvikTutari');
-const genel: { i: ReturnType<typeof istatistik>; rozet: string; sekil: Sekil; ton: string }[] = [
-  { i: istatistik('calisan'), rozet: 'Milyon kulübü', sekil: 'iplik', ton: 'c' },
-  { i: istatistik('sicil'), rozet: 'Sicil ustası', sekil: 'kare', ton: 'b' },
-  { i: istatistik('firma'), rozet: 'Firma ağı', sekil: 'magaza', ton: 'y' },
+const genel: { i: ReturnType<typeof istatistik>; etiket: string; sekil: Sekil; ton: string }[] = [
+  { i: istatistik('calisan'), etiket: 'Çalışan', sekil: 'iplik', ton: 'c' },
+  { i: istatistik('sicil'), etiket: 'Sicil', sekil: 'kare', ton: 'b' },
+  { i: istatistik('firma'), etiket: 'Firma', sekil: 'magaza', ton: 'y' },
 ];
 
 // Çubuklar her ay işlem gören sicil ve işyeri sayısını gösterir.
 // Çubuk boyu en büyük değere göre çizilir. Küçük değer büyütülmez.
 const cubuklar = [
   { i: istatistik('sicil'), ad: 'Segika’nın her ay işlem yaptığı sicil', ikon: 'belge', ton: 'g' },
-  { i: istatistik('isKazasiSicil'), ad: 'İş kazası takibi yapılan sicil', ikon: 'kalkan', ton: 'r' },
-  { i: istatistik('raporSicil'), ad: 'Sağlık raporu onayı yapılan sicil', ikon: 'kalp', ton: 'm' },
-  { i: istatistik('kimlikIsyeri'), ad: 'Kimlik bildirimi yapılan işyeri', ikon: 'kimlik', ton: 'mor' },
+  { i: istatistik('isKazasiSicil'), ad: 'Segika’nın iş kazası takibi yaptığı sicil', ikon: 'kalkan', ton: 'r' },
+  { i: istatistik('raporSicil'), ad: 'Segika’nın sağlık raporu onayladığı sicil', ikon: 'kalp', ton: 'm' },
+  { i: istatistik('kimlikIsyeri'), ad: 'Segika’nın kimlik bildirimi yaptığı işyeri', ikon: 'kimlik', ton: 'mor' },
 ];
 const enBuyuk = Math.max(...cubuklar.map((c) => sayiyaCevir(c.i.deger)));
 const cubukOranlari = cubuklar.map((c) => ({ ...c, oran: Math.round((sayiyaCevir(c.i.deger) / enBuyuk) * 1000) / 10 }));
 
-const isler: { i: ReturnType<typeof istatistik>; rozet: string; metin: string; yol: string; sekil: Sekil }[] = [
-  { i: istatistik('raporOnay'), rozet: 'Gece nöbetçisi', metin: 'Rapor SMS kodu beklemeden onaylanır.', yol: '/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/', sekil: 'kalp' },
-  { i: istatistik('isKazasiTespit'), rozet: 'Kaza radarı', metin: 'Yeni kayıt çıkınca yetkiliye e-posta gider.', yol: '/program-ozellikleri/sgk-is-kazasi-takibi/', sekil: 'kalkan' },
-  { i: istatistik('kimlikCalisan'), rozet: 'Kimlik kalkanı', metin: 'İşe giren ve çıkan her gece bildirilir.', yol: '/program-ozellikleri/otomatik-kimlik-bildirimi/', sekil: 'cicek' },
+const isler: { i: ReturnType<typeof istatistik>; etiket: string; metin: string; yol: string; sekil: Sekil }[] = [
+  { i: istatistik('raporOnay'), etiket: 'Sağlık raporu', metin: 'Rapor SMS kodu beklemeden onaylanır.', yol: '/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/', sekil: 'kalp' },
+  { i: istatistik('isKazasiTespit'), etiket: 'İş kazası', metin: 'Yeni kayıt çıkınca yetkiliye e-posta gider.', yol: '/program-ozellikleri/sgk-is-kazasi-takibi/', sekil: 'kalkan' },
+  { i: istatistik('kimlikCalisan'), etiket: 'Kimlik bildirimi', metin: 'İşe giren ve çıkan her gece bildirilir.', yol: '/program-ozellikleri/otomatik-kimlik-bildirimi/', sekil: 'cicek' },
 ];
-const rozetSayisi = 1 + genel.length + isler.length;
-// Rozet defterindeki parçalar kartların renk sırasını izler.
-const defterTonlari = ['nane', ...genel.map((g) => g.ton), 'r', 'm', 'mor'];
 ---
 <section class="bolum ip" id="islem-hacmi" aria-labelledby="ip-baslik" data-istatistik-panosu>
   <div class="kap">
     <div class="ip__ust">
       <div class="bolum-baslik">
-        <p class="ust-etiket">Bu ay Segika’da</p>
-        <KelimeBaslik id="ip-baslik" metin="Rakamlar *konuşuyor*." />
-        <p>Bu sayılar Segika’nın her ay yaptığı işlerdir.</p>
+        <p class="ust-etiket">Segika’nın kendi sayıları</p>
+        <KelimeBaslik id="ip-baslik" metin="Bu sayılar SGK’nın değil, *Segika’nın*." />
+        <p>Her sayı, Segika’nın bir ayda yaptığı gerçek bir iştir. Bu işleri kendi müşterilerimiz için biz yaptık. Bu ölçekte çalışan SGK yazılımı çok azdır.</p>
       </div>
-      <div class="ip__defter" aria-hidden="true">
-        <div class="ip__defter-ust">
-          <span class="ip__defter-ad">Rozet defteri</span>
-          <span class="ip__defter-sayi"><span data-rozet-sayi>{rozetSayisi}</span> / {rozetSayisi}</span>
+      <aside class="ip__kaynak" aria-label="Sayıların kaynağı">
+        <span class="ip__kaynak-simge" aria-hidden="true"><Ikon ad="belge" boyut={22} /></span>
+        <div>
+          <p class="ip__kaynak-ad">Kaynak</p>
+          <p class="ip__kaynak-baslik">Segika’nın kendi işlem kayıtları</p>
+          <p>Sayılar Aralık 2026 ayına aittir.</p>
+          <p>SGK’nın Türkiye geneli verisi değildir.</p>
         </div>
-        <ol class="ip__parcalar">
-          {defterTonlari.map((t) => <li class={`ip__parca ip__parca--${t}`} data-parca></li>)}
-        </ol>
-        <span class="ip__ipucu">Kartlara bakın. Her kart bir rozet açar.</span>
-        <span class="ip__tebrik"><Ikon ad="tik" boyut={18} />Tebrikler. Bütün rozetler açıldı.</span>
-      </div>
+      </aside>
     </div>
 
     <ul class="ip__izgara" role="list">
-      <li class="ip__kart ip__kart--dev" data-rozet>
+      <li class="ip__kart ip__kart--dev">
         <div class="ip__kart-ust">
           <CizgiSekil tur="grafik" boyut={96} />
           <span class="ip__no" aria-hidden="true">{no(1)}</span>
         </div>
-        <span class="ip__rozet"><Ikon ad="hesap" boyut={16} />Teşvik avcısı</span>
+        <span class="ip__etiket"><Ikon ad="hesap" boyut={16} />SGK teşviki</span>
         <p class="ip__deger ip__deger--dev"><Sayac deger={tesvik.deger} /></p>
         <p class="ip__aciklama">{tesvik.aciklama}</p>
         <p class="ip__ek">Kaçan teşvik, fazladan ödenen primdir. Segika teşviki her çalışan için ayrı hesaplar.</p>
         <a class="dugme dugme--ana" href={y('/sgk-tesvik-programi/')}>Teşvik programını görün<Ikon ad="ok" /></a>
       </li>
-      {genel.map(({ i, rozet, sekil, ton }, n) => (
-        <li class={`ip__kart ip__kart--${ton}`} data-rozet>
+      {genel.map(({ i, etiket, sekil, ton }, n) => (
+        <li class={`ip__kart ip__kart--${ton}`}>
           <div class="ip__kart-ust">
             <CizgiSekil tur={sekil} boyut={64} />
             <span class="ip__no" aria-hidden="true">{no(n + 2)}</span>
           </div>
-          <span class="ip__rozet"><Ikon ad={i.ikon} boyut={16} />{rozet}</span>
+          <span class="ip__etiket"><Ikon ad={i.ikon} boyut={16} />{etiket}</span>
           <p class="ip__deger"><Sayac deger={i.deger} /></p>
           <p class="ip__aciklama">{i.aciklama}</p>
         </li>
@@ -99,8 +94,8 @@ const defterTonlari = ['nane', ...genel.map((g) => g.ton), 'r', 'm', 'mor'];
       <div class="ip__cubuklar-ust">
         <div>
           <p class="ust-etiket">Bilgi grafiği</p>
-          <h3>Otomasyon kaç sicilde çalışıyor?</h3>
-          <p class="ip__not">Her çubuk bir aylık işi gösterir. Çubuk boyu en büyük sayıya göre çizilir.</p>
+          <h3>Segika her ay kaç sicilde çalışıyor?</h3>
+          <p class="ip__not">Her çubuk Segika’nın bir aylık işini gösterir. Çubuk boyu en büyük sayıya göre çizilir.</p>
         </div>
         <CizgiSekil tur="dalga" boyut={88} />
       </div>
@@ -117,13 +112,13 @@ const defterTonlari = ['nane', ...genel.map((g) => g.ton), 'r', 'm', 'mor'];
     </div>
 
     <ul class="ip__izgara ip__izgara--is" role="list">
-      {isler.map(({ i, rozet, metin, yol, sekil }, n) => (
-        <li class="ip__kart ip__kart--is" data-rozet>
+      {isler.map(({ i, etiket, metin, yol, sekil }, n) => (
+        <li class="ip__kart ip__kart--is">
           <div class="ip__kart-ust">
             <span class="ip__no" aria-hidden="true">{no(n + 5)}</span>
             <CizgiSekil tur={sekil} boyut={56} />
           </div>
-          <span class="ip__rozet"><Ikon ad={i.ikon} boyut={16} />{rozet}</span>
+          <span class="ip__etiket"><Ikon ad={i.ikon} boyut={16} />{etiket}</span>
           <p class="ip__deger"><Sayac deger={i.deger} /></p>
           <p class="ip__aciklama">{i.aciklama}</p>
           <p class="ip__ek">{metin}</p>
@@ -134,46 +129,23 @@ const defterTonlari = ['nane', ...genel.map((g) => g.ton), 'r', 'm', 'mor'];
 
     <div class="ip__cagri">
       <CizgiSekil tur="gunes" boyut={88} />
-      <p><strong>{istatistik('firma').deger} firma</strong> her ay Segika ile çalışıyor. Sıra sizin firmanızda.</p>
+      <p><strong>{istatistik('firma').deger} firma</strong> her ay Segika kullanıyor. Sıra sizin firmanızda.</p>
       <a class="dugme dugme--ana dugme--buyuk" href={uygulama.kayit}>Ücretsiz deneyin<Ikon ad="ok" /></a>
     </div>
-    <p class="kaynak">Kaynak: {olcekKaynagi}</p>
   </div>
 </section>
 
 <script>
+  // Çubuklar görünür olunca dolar. Hareket azaltılınca ya da gözcü yoksa baştan dolu görünür.
   const kok = document.querySelector<HTMLElement>('[data-istatistik-panosu]');
-  const kartlar = kok ? [...kok.querySelectorAll<HTMLElement>('[data-rozet]')] : [];
-  const parcalar = kok ? [...kok.querySelectorAll<HTMLElement>('[data-parca]')] : [];
-  const sayiYeri = kok?.querySelector<HTMLElement>('[data-rozet-sayi]');
+  const cubuklar = kok?.querySelector<HTMLElement>('.ip__cubuklar');
   const azalt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let acik = 0;
-  const guncelle = () => {
-    if (sayiYeri) sayiYeri.textContent = String(acik);
-    // Defterdeki parça, açılan kartın sırasıyla dolar.
-    kartlar.forEach((k, i) => parcalar[i]?.classList.toggle('ip--dolu', k.classList.contains('ip--acik')));
-    if (kok && acik === kartlar.length) kok.classList.add('ip--tamam');
-  };
-  const ac = (k: HTMLElement) => { if (k.classList.contains('ip--acik')) return; k.classList.add('ip--acik'); acik += 1; guncelle(); };
-  if (kok && kartlar.length) {
+  if (kok && cubuklar) {
     kok.classList.add('ip--oyun');
-    if (azalt || !('IntersectionObserver' in window)) {
-      kartlar.forEach(ac);
-    } else {
-      guncelle();
-      const gozcu = new IntersectionObserver((girdiler) => {
-        for (const g of girdiler) if (g.isIntersecting) { ac(g.target as HTMLElement); gozcu.unobserve(g.target); }
-      }, { threshold: 0.45 });
-      kartlar.forEach((k) => gozcu.observe(k));
-    }
-    // Çubuklar görünür olunca dolar.
-    const cubuklar = kok.querySelector<HTMLElement>('.ip__cubuklar');
-    if (cubuklar) {
-      if (azalt || !('IntersectionObserver' in window)) cubuklar.classList.add('ip--dolu');
-      else {
-        const g2 = new IntersectionObserver(([g]) => { if (g?.isIntersecting) { cubuklar.classList.add('ip--dolu'); g2.disconnect(); } }, { threshold: 0.3 });
-        g2.observe(cubuklar);
-      }
+    if (azalt || !('IntersectionObserver' in window)) cubuklar.classList.add('ip--dolu');
+    else {
+      const gozcu = new IntersectionObserver(([g]) => { if (g?.isIntersecting) { cubuklar.classList.add('ip--dolu'); gozcu.disconnect(); } }, { threshold: 0.3 });
+      gozcu.observe(cubuklar);
     }
   }
 </script>
@@ -183,28 +155,16 @@ const defterTonlari = ['nane', ...genel.map((g) => g.ton), 'r', 'm', 'mor'];
   .ip__ust { display: grid; gap: var(--b-5); align-items: end; margin-bottom: var(--b-6); }
   .ip__ust .bolum-baslik { margin-bottom: 0; }
 
-  /* Pastel tonlar. Sektör panelleriyle aynı renk ailesi. */
-  .ip__kart--c, .ip__parca--c { --ton: var(--pastel-c); }
-  .ip__kart--b, .ip__parca--b { --ton: var(--pastel-b); }
-  .ip__kart--y, .ip__parca--y { --ton: var(--pastel-y); }
-  .ip__cubuk--g { --ton: var(--pastel-g); }
-  .ip__cubuk--r, .ip__parca--r { --ton: var(--pastel-r); }
-  .ip__cubuk--m, .ip__parca--m { --ton: var(--pastel-m); }
-  .ip__cubuk--mor, .ip__parca--mor { --ton: var(--pastel-mor); }
-  .ip__parca--nane { --ton: var(--renk-nane); }
+  /* Kaynak notu: sayıların kime ait olduğunu söyler. */
+  .ip__kaynak { display: flex; gap: var(--b-4); align-items: flex-start; padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+  .ip__kaynak p { margin: 0; color: var(--renk-soluk); }
+  .ip__kaynak-simge { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: var(--r-control); background: var(--renk-nane); color: var(--renk-gece); }
+  .ip__kaynak .ip__kaynak-ad { font-family: var(--yazi-es); font-size: var(--boy-kucuk); text-transform: uppercase; letter-spacing: 0.08em; }
+  .ip__kaynak .ip__kaynak-baslik { margin-bottom: var(--b-1); color: var(--renk-murekkep); font-weight: 700; font-size: var(--boy-buyuk); }
 
-  /* Rozet defteri */
-  .ip__defter { display: grid; gap: var(--b-3); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
-  .ip__defter-ust { display: flex; justify-content: space-between; align-items: baseline; gap: var(--b-3); }
-  .ip__defter-ad { font-family: var(--yazi-es); font-size: var(--boy-kucuk); text-transform: uppercase; letter-spacing: 0.08em; color: var(--renk-soluk); }
-  .ip__defter-sayi { font-family: var(--yazi-es); font-size: var(--boy-buyuk); font-weight: 700; color: var(--renk-murekkep); }
-  .ip__parcalar { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--b-1); margin: 0; padding: 0; list-style: none; }
-  .ip__parca { height: 0.75rem; border-radius: var(--r-micro); background: var(--ton); transition: background-color var(--sure-orta) var(--egri), transform var(--sure-orta) var(--egri); }
-  .ip--oyun .ip__parca:not(.ip--dolu) { background: var(--renk-yuzey-2); transform: scaleY(0.6); }
-  .ip__ipucu { color: var(--renk-soluk); }
-  .ip__tebrik { display: inline-flex; align-items: center; gap: var(--b-2); color: var(--renk-yesil-koyu); font-weight: 700; }
-  .ip--oyun:not(.ip--tamam) .ip__tebrik { display: none; }
-  .ip--tamam .ip__ipucu, .ip:not(.ip--oyun) .ip__ipucu { display: none; }
+  /* Pastel tonlar. Sektör panelleriyle aynı renk ailesi. */
+  .ip__cubuk--g { --ton: var(--pastel-g); }
+
 
   /* Kart ızgarası */
   .ip__izgara { display: grid; gap: var(--b-3); margin: 0; padding: 0; list-style: none; }
@@ -219,10 +179,8 @@ const defterTonlari = ['nane', ...genel.map((g) => g.ton), 'r', 'm', 'mor'];
   .ip__kart .dugme { margin-top: var(--b-3); }
   .ip__bag { display: inline-flex; gap: var(--b-1); align-items: center; margin-top: auto; padding-top: var(--b-3); font-weight: 700; color: var(--renk-yesil-koyu); }
 
-  /* Rozet: kart görününce damga gibi basılır. */
-  .ip__rozet { display: inline-flex; gap: var(--b-1); align-items: center; padding: var(--b-1) var(--b-3); border-radius: var(--r-tam); background: var(--renk-yuzey); color: var(--renk-gece); font-size: var(--boy-kucuk); font-weight: 700; box-shadow: var(--golge-1); transition: opacity var(--sure-orta) var(--egri), transform var(--sure-orta) var(--egri); }
-  .ip__kart--is .ip__rozet { background: var(--renk-nane); box-shadow: none; }
-  .ip--oyun [data-rozet]:not(.ip--acik) .ip__rozet { opacity: 0; transform: scale(1.4) rotate(-8deg); }
+  .ip__etiket { display: inline-flex; gap: var(--b-1); align-items: center; padding: var(--b-1) var(--b-3); border-radius: var(--r-tam); background: var(--renk-yuzey); color: var(--renk-gece); font-size: var(--boy-kucuk); font-weight: 700; box-shadow: var(--golge-1); }
+  .ip__kart--is .ip__etiket { background: var(--renk-nane); box-shadow: none; }
 
   /* İş kartları: danışmanlık kartlarıyla aynı beyaz kart. */
   .ip__izgara--is { margin-top: var(--b-6); }
@@ -284,6 +242,5 @@ const defterTonlari = ['nane', ...genel.map((g) => g.ton), 'r', 'm', 'mor'];
     .ip__kart--is:hover { transform: none; box-shadow: none; background: var(--renk-yuzey-2); }
   }
   @media (forced-colors: active) {
-    .ip__cubuk-dolgu, .ip__parca { background: CanvasText; }
   }
 </style>

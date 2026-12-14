@@ -35,25 +35,21 @@ test('sitede eski istatistik kalmadı', () => {
   expect(bulunan.slice(0, 10)).toEqual([]);
 });
 
-test('rozet oyunu: kartlar görüldükçe rozet sayısı artar ve hepsi açılır', async ({ page }) => {
+test('pano sayıların SGK’nın değil Segika’nın olduğunu açıkça söyler', async ({ page }) => {
   await page.goto('');
   const pano = page.locator('[data-istatistik-panosu]');
-  await expect(pano.locator('[data-rozet-sayi]')).toHaveText('0');
-  const kartlar = pano.locator('[data-rozet]');
-  const adet = await kartlar.count();
-  expect(adet).toBe(7);
-  for (let i = 0; i < adet; i++) await kartlar.nth(i).scrollIntoViewIfNeeded();
-  await expect(pano.locator('[data-rozet-sayi]')).toHaveText('7');
-  await expect(pano).toHaveClass(/ip--tamam/);
-  await expect(pano.locator('.ip__tebrik')).toBeVisible();
+  await expect(pano.locator('h2')).toHaveText('Bu sayılar SGK’nın değil, Segika’nın.');
+  const kaynak = pano.locator('.ip__kaynak');
+  await expect(kaynak).toContainText('Segika’nın kendi işlem kayıtları');
+  await expect(kaynak).toContainText('SGK’nın Türkiye geneli verisi değildir.');
+  for (const a of await pano.locator('.ip__aciklama').allTextContents()) expect(a).toContain('Segika');
 });
 
-test('rozet oyunu: hareket azaltılınca bütün rozetler baştan açık', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('panoda anlamı belirsiz oyun ve uydurma rozet adı yoktur', async ({ page }) => {
   await page.goto('');
   const pano = page.locator('[data-istatistik-panosu]');
-  await expect(pano.locator('[data-rozet-sayi]')).toHaveText('7');
-  await expect(pano.locator('.ip__rozet').first()).toHaveCSS('opacity', '1');
+  await expect(pano.locator('[data-rozet-sayi], .ip__defter')).toHaveCount(0);
+  for (const u of ['rozet', 'Rozet', 'Teşvik avcısı', 'Milyon kulübü', 'Gece nöbetçisi', 'Tebrikler']) await expect(pano).not.toContainText(u);
 });
 
 test('istatistik panosu 320 px genişlikte taşmaz ve yazı 14 px altına inmez', async ({ page }) => {
@@ -94,13 +90,11 @@ test('sayaç, ekrana gelmeden önce son değeri göstermez', async ({ page }) =>
   await expect(kopya).toHaveText('0');
 });
 
-test('JavaScript kapalıyken bütün rozetler ve çubuklar son hâlde görünür', async ({ browser }) => {
+test('JavaScript kapalıyken bütün sayılar ve çubuklar son hâlde görünür', async ({ browser }) => {
   const baglam = await browser.newContext({ javaScriptEnabled: false });
   const page = await baglam.newPage();
   await page.goto('');
   const pano = page.locator('[data-istatistik-panosu]');
-  await expect(pano.locator('[data-rozet-sayi]')).toHaveText('7');
-  await expect(pano.locator('.ip__rozet').first()).toHaveCSS('opacity', '1');
   await expect(pano.locator('.ip__cubuk [data-sayac-kopya]').first()).toHaveText('100');
   await baglam.close();
 });
