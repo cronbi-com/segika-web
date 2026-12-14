@@ -98,3 +98,10 @@ test('JavaScript kapalıyken bütün sayılar ve çubuklar son hâlde görünür
   await expect(pano.locator('.ip__cubuk [data-sayac-kopya]').first()).toHaveText('100');
   await baglam.close();
 });
+
+test('alt bilgi, sayıların güncel kaynağını gösterir', async ({ page }) => {
+  await page.goto('hakkimizda/');
+  const kaynak = page.locator('footer .kaynak').first();
+  await expect(kaynak).toContainText('Segika’nın kendi aylık işlem kayıtları');
+  await expect(page.locator('footer')).not.toContainText('Temmuz 2025');
+});

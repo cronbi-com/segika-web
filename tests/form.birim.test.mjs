@@ -28,3 +28,10 @@ test('tavsiye formunun yedek mesajı başvuru amacını, kaynak sayfayı ve onay
   assert.ok(m.includes('Kaynak: /is-ortakligi/arkadasini-getir/'));
   assert.ok(m.includes('Geri arama onayı: Evet'));
 });
+
+test('telefon hata mesajındaki örnek, mesajın istediği biçime uyar', () => {
+  const mesaj = dogrula({ ad: 'Ayşe Kaya', telefon: '12', eposta: '', firma: '', calisan: '', ilgi: [], kaynak: 'deneme', onay: true }).telefon;
+  const ornek = mesaj.match(/Örneğin ([\d ]+)\./)[1];
+  assert.ok(telefonGecerli(ornek));
+  assert.doesNotMatch(mesaj, /10 haneyle/);
+});

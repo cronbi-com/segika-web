@@ -24,7 +24,7 @@ export const epostaGecerli = (e: string) => e === '' || /^[^\s@]+@[^\s@]+\.[^\s@
 export const dogrula = (v: FormVerisi & { onay: boolean }) => {
   const hatalar: Record<string, string> = {};
   if (v.ad.trim().length < 3) hatalar.ad = 'Adınızı ve soyadınızı yazın.';
-  if (!telefonGecerli(v.telefon)) hatalar.telefon = 'Telefon numaranızı 10 haneyle yazın. Örneğin 0555 142 71 71.';
+  if (!telefonGecerli(v.telefon)) hatalar.telefon = 'Telefon numaranızı alan koduyla yazın. Örneğin 0555 142 71 71.';
   if (!epostaGecerli(v.eposta.trim())) hatalar.eposta = 'E-posta adresini kontrol edin. Örneğin adiniz@firma.com.';
   if (!v.onay) hatalar.onay = 'Devam etmek için onay kutusunu işaretleyin.';
   return hatalar;

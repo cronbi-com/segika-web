@@ -1,5 +1,5 @@
 ---
-import { istatistik } from '../data/site';
+import { istatistik, olcekKaynagi } from '../data/site';
 import Logo from './Logo.astro';
 import Ikon from './Ikon.astro';
 import AltBilgiImzasi from './AltBilgiImzasi.astro';
@@ -66,7 +66,7 @@ const degerler = [
       ))}
     </ul>
     {Astro.url.pathname !== y('/') && (
-      <p class="kaynak">Firma ve sicil sayıları Segika’nın kendi beyanıdır. Kaynak: Segika tanıtım broşürü, Temmuz 2025 verileri.</p>
+      <p class="kaynak">Kaynak: {olcekKaynagi}</p>
     )}
   </section>
 
