@@ -55,7 +55,7 @@ export const girisSlaytlari: GirisSlayti[] = [
     ad: 'Kimlik bildirimi',
     ust: 'Kimlik bildirimi',
     baslik: 'Kapıdan giren her çalışan *aynı gece* bildirilsin.',
-    metin: 'Segika işe giren ve çıkan çalışanı her gece bildirir. Bildirim Emniyete ya da Jandarmaya gider. Otelde ve fabrikada saatler size kalır.',
+    metin: 'Segika işe giren ve çıkan çalışanı her gece bildirir. Bildirim Emniyete ya da Jandarmaya gider. Fabrikada saatler size kalır.',
     sayi: istatistik('kimlikCalisan'),
     panel: 'kimlik',
   },

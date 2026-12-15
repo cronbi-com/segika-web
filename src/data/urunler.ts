@@ -249,7 +249,7 @@ export const urunler: UrunGrubu[] = [
           'Segika SGK verisini anlık çeker.',
           'İşe giren ve çıkan çalışan her gece kendiliğinden bildirilir.',
           'Bildirim için SMS kodu beklemezsiniz.',
-          'Çalışanı sık değişen otel ve fabrikalarda çok zaman kazandırır.',
+          'Çalışanı sık değişen fabrikalarda çok zaman kazandırır.',
           'Birden fazla şube tek panelden yönetilir.',
           'Rapor PDF veya Excel olarak alınır.',
         ],
