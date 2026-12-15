@@ -43,6 +43,8 @@ Bu dosya bu depoda çalışan herkes içindir. Ajanlar da bu dosyaya uyar.
 - Alıcı bilgisi yalnız tarayıcının belleğinde durur. Adres çubuğuna, sunucuya ve tarayıcı deposuna yazılmaz.
 - E-posta şablonu `src/lib/eposta-sablonu.ts` dosyasındadır. Hazır metinler `src/data/mailing.ts` dosyasındadır.
 - E-posta HTML'i tabloyla kurulur ve bütün stiller satır içidir. `<style>`, `<script>`, `class` ve `<div>` kullanılmaz.
+- E-posta tek tablodur. İç içe tablo kullanılmaz, çünkü posta editörü iç tabloyu sağa kaydırıp taşırır.
+- E-postadaki her yazı en az 16 px olur. Bu, kullanıcının 15 Aralık 2026 Salı günkü kararıdır.
 - E-posta akışkandır ve en çok 600 px genişler. Outlook'a özel gizli kod yazılmaz, çünkü posta editörü o kodu silebilir.
 - E-postada yazı tipi sırası `Roboto, Arial, Helvetica, sans-serif` olur. En küçük yazı 14 px olur.
 - E-postadaki sayılar yalnız `src/data/site.ts` dosyasından gelir. Sayı kullanan e-posta kaynak notunu da taşır.

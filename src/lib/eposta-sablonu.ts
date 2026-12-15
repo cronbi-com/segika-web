@@ -1,8 +1,8 @@
 // E-posta şablonu. Saf fonksiyonlar: aynı girdi her zaman aynı çıktıyı verir.
 // Çıktı Outlook, Hotmail, Gmail ve Proton içindir. Bu yüzden:
 // - Yerleşim tabloyla kurulur. Bütün stiller satır içidir. <style>, <script>, class ve <div> yoktur.
-// - Genişlik akışkandır, en çok 600 px olur. Orta tablo hücresi width="600" taşır, yan hücreler boşluğu alır.
-//   width:600px;max-width:100% denendi: WebKit'te telefonda taşıyor (tests/mailing.spec.ts yakalar).
+// - Tek tablo vardır, iç içe tablo yoktur. Genişlik akışkandır, en çok 600 px olur.
+// - Her yazı en az 16 px olur.
 // - Outlook'a özel gizli kod (MSO koşulu, VML) yoktur. Posta editörü yapıştırırken o kodu silebilir.
 // - Renkler burada sabit yazılır. E-postada CSS değişkeni çalışmaz. Değerler tokens.css ile aynıdır.
 import { iletisim, olcekKaynagi, sosyal, uygulama } from '../data/site.ts';
@@ -82,31 +82,45 @@ const adres = iletisim.adres.join(', ');
 const siteYazi = SITE_ADRESI.replace('https://', '');
 
 // --- HTML ---
-const tablo = (ic: string, ek = '') => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse"${ek}>${ic}</table>`;
+// Tek tablo vardır. İç içe tablo yoktur: posta editörü iç tabloyu sağa kaydırıp taşırıyordu.
+// Renkli kutunun yan boşluğunu hücrenin beyaz kenarlığı verir.
+// Her yazı en az 16 px olur.
 const satir = (ic: string, stil: string, ek = '') => `<tr><td${ek} style="${YAZI};${stil}">${ic}</td></tr>`;
 const govde = `font-size:16px;line-height:26px;color:${RENK.murekkep}`;
 const bag = (href: string, yazi: string, renk = RENK.bag) => `<a href="${kacis(href)}" style="color:${renk};text-decoration:underline">${yazi}</a>`;
+const yanBosluk = `border-left:24px solid ${RENK.yuzey};border-right:24px solid ${RENK.yuzey}`;
+// Renkli kutu: art arda gelen satırlar. Son satır alttaki beyaz boşluğu taşır.
+const kutu = (satirlar: [ic: string, stil: string][], renk: string, bolum: string, alt: number) =>
+  satirlar
+    .map(([ic, stil], i) =>
+      satir(ic, `${stil};background-color:${renk};${yanBosluk}${i === satirlar.length - 1 ? `;border-bottom:${alt}px solid ${RENK.yuzey}` : ''}`, ` bgcolor="${renk}" data-kutu="${bolum}"${i === 0 ? ` data-bolum="${bolum}"` : ''}`),
+    )
+    .join('');
 
 const randevuHtml = (r: Randevu | null) => {
   const zaman = randevuMetni(r);
   if (!zaman) return '';
   const baglanti = guvenliBaglanti(r!.baglanti);
-  const ic =
-    satir('Görüşme zamanı', `font-size:14px;line-height:20px;font-weight:bold;color:${RENK.yesil};padding:16px 20px 4px`) +
-    satir(kacis(zaman), `font-size:18px;line-height:26px;font-weight:bold;color:${RENK.murekkep};padding:0 20px ${t(r!.tur) || baglanti ? '4px' : '16px'}`) +
-    (t(r!.tur) ? satir(kacis(t(r!.tur)), `${govde};padding:0 20px ${baglanti ? '4px' : '16px'}`) : '') +
-    (baglanti ? satir(bag(baglanti, 'Görüşme bağlantısını açın'), `${govde};padding:0 20px 16px`) : '');
-  return satir(tablo(ic, ` bgcolor="${RENK.nane}" data-bolum="randevu"`).replace('border-collapse:collapse', `border-collapse:collapse;background-color:${RENK.nane}`), 'padding:8px 24px 16px');
+  const satirlar: [string, string][] = [
+    ['Görüşme zamanı', `font-size:16px;line-height:24px;font-weight:bold;color:${RENK.yesil};padding:16px 20px 4px`],
+    [kacis(zaman), `font-size:18px;line-height:26px;font-weight:bold;color:${RENK.murekkep};padding:0 20px 4px`],
+  ];
+  if (t(r!.tur)) satirlar.push([kacis(t(r!.tur)), `${govde};padding:0 20px 4px`]);
+  if (baglanti) satirlar.push([bag(baglanti, 'Görüşme bağlantısını açın'), `${govde};padding:0 20px 4px`]);
+  const son = satirlar[satirlar.length - 1];
+  son[1] = son[1].replace(/padding:0 20px 4px$/, 'padding:0 20px 16px');
+  return satir('&nbsp;', 'font-size:16px;line-height:8px;padding:0') + kutu(satirlar, RENK.nane, 'randevu', 16);
 };
 
 const kartHtml = (g: Girdi) =>
   secilenKartlar(g)
     .map((k) => {
-      const ic =
-        satir(kacis(k.baslik), `font-size:17px;line-height:24px;font-weight:bold;color:${RENK.murekkep};padding:16px 20px 4px`) +
-        satir(kacis(k.metin), `font-size:15px;line-height:23px;color:${RENK.murekkep};padding:0 20px ${k.sayiCumlesi ? '8px' : '16px'}`) +
-        (k.sayiCumlesi ? satir(kacis(k.sayiCumlesi), `font-size:15px;line-height:23px;font-weight:bold;color:${RENK.yesil};padding:0 20px 16px`) : '');
-      return satir(tablo(ic, ` bgcolor="${RENK.kart}" data-bolum="kart"`).replace('border-collapse:collapse', `border-collapse:collapse;background-color:${RENK.kart}`), 'padding:0 24px 12px');
+      const satirlar: [string, string][] = [
+        [kacis(k.baslik), `font-size:18px;line-height:26px;font-weight:bold;color:${RENK.murekkep};padding:16px 20px 4px`],
+        [kacis(k.metin), `font-size:16px;line-height:25px;color:${RENK.murekkep};padding:0 20px ${k.sayiCumlesi ? '8px' : '16px'}`],
+      ];
+      if (k.sayiCumlesi) satirlar.push([kacis(k.sayiCumlesi), `font-size:16px;line-height:25px;font-weight:bold;color:${RENK.yesil};padding:0 20px 16px`]);
+      return kutu(satirlar, RENK.kart, 'kart', 12);
     })
     .join('');
 
@@ -121,14 +135,15 @@ const urunHtml = (g: Girdi) => {
   );
 };
 
+// Düğme bir bağlantıdır. İç tablo kullanılmaz.
 const dugmeHtml = () =>
   satir(
-    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr><td bgcolor="${RENK.yesil}" style="${YAZI};background-color:${RENK.yesil};border-radius:5px;padding:13px 26px;font-size:16px;line-height:22px;font-weight:bold"><a href="${uygulama.kayit}" style="color:#ffffff;text-decoration:none">${ANA_DUGME}</a></td></tr></table>`,
-    'padding:12px 24px 20px',
+    `<a href="${uygulama.kayit}" style="display:inline-block;${YAZI};background-color:${RENK.yesil};color:#ffffff;border-radius:5px;padding:13px 26px;font-size:16px;line-height:22px;font-weight:bold;text-decoration:none">${ANA_DUGME}</a>`,
+    'font-size:16px;line-height:22px;padding:12px 24px 20px',
   );
 
 const altHtml = (g: Girdi) => {
-  const kucuk = `font-size:14px;line-height:22px;color:${RENK.soluk}`;
+  const kucuk = `font-size:16px;line-height:25px;color:${RENK.soluk}`;
   const sayiVar = secilenKartlar(g).some((k) => k.sayi);
   return (
     satir(bag(`${SITE_ADRESI}/`, siteYazi) + sosyal.map((s) => ` &nbsp; ${bag(s.href, s.ad)}`).join(''), `${kucuk};padding:20px 24px 8px;border-top:1px solid ${RENK.cizgi}`) +
@@ -146,7 +161,7 @@ export const epostaHtml = (g: Girdi) => {
       `<a href="${SITE_ADRESI}/" style="text-decoration:none"><img src="${LOGO_ADRESI}" width="150" height="45" alt="Segika" style="display:block;border:0;width:150px;height:auto;${YAZI};font-size:22px;font-weight:bold;color:${RENK.murekkep}"></a>`,
       `padding:24px 24px 16px;border-bottom:1px solid ${RENK.cizgi}`,
     ) +
-    (ust.length ? satir(ust.map(kacis).join('<br>'), `font-size:14px;line-height:22px;color:${RENK.soluk};padding:20px 24px 0`) : '') +
+    (ust.length ? satir(ust.map(kacis).join('<br>'), `font-size:16px;line-height:25px;color:${RENK.soluk};padding:20px 24px 0`) : '') +
     satir(kacis(selam(g.alici)), `${govde};font-weight:bold;padding:20px 24px 8px`) +
     [...paragraflar(g.giris), firmaCumlesi(g.alici.firma)].map((p) => satir(kacis(p), `${govde};padding:0 24px 12px`)).join('') +
     randevuHtml(g.randevu) +
@@ -156,11 +171,8 @@ export const epostaHtml = (g: Girdi) => {
     paragraflar(g.kapanis).map((p) => satir(kacis(p), `${govde};padding:0 24px 12px`)).join('') +
     satir(imza(g.gonderen).map(kacis).join('<br>'), `${govde};padding:4px 24px 24px`) +
     altHtml(g);
-  // Orta hücre 600 px ister. Yan hücreler kalan boşluğu alır. Dar ekranda orta hücre küçülür.
-  // Eski Outlook hücredeki width niteliğini okur. Bu yüzden Outlook'a özel gizli kod gerekmez.
-  const kutu = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${RENK.yuzey}" style="width:100%;max-width:600px;border-collapse:collapse;background-color:${RENK.yuzey}">${ic}</table>`;
-  const yan = `<td style="${YAZI};font-size:14px;line-height:14px;padding:0 4px">&nbsp;</td>`;
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${RENK.zemin}" style="width:100%;border-collapse:collapse;background-color:${RENK.zemin}"><tr>${yan}<td width="600" align="center" style="padding:24px 0">${kutu}</td>${yan}</tr></table>`;
+  // Tablo ekranı doldurur, en çok 600 px genişler. Eski Outlook width niteliğini okur.
+  return `<table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0" bgcolor="${RENK.yuzey}" style="width:100%;max-width:600px;margin:0 auto;border-collapse:separate;border-spacing:0;background-color:${RENK.yuzey}">${ic}</table>`;
 };
 
 // Tam belge. .eml taslağı ve indirilen dosya bu sürümü kullanır.

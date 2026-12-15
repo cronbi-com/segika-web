@@ -54,8 +54,9 @@ test('randevu yalnız bilgi varsa görünür', async ({ page }) => {
   await expect(page.locator('[data-randevu-uyari]')).toHaveText('Tarih seçin. Randevu e-postaya henüz eklenmedi.');
   await page.getByLabel('Tarih').fill('2026-12-18');
   await page.getByLabel('Saat').fill('14:30');
-  await expect(kutu).toContainText('18 Aralık 2026 Cuma günü, saat 14:30');
-  await expect(kutu).toContainText('Telefon görüşmesi');
+  const satirlar = onizleme(page).locator('[data-kutu="randevu"]');
+  await expect(satirlar.filter({ hasText: '18 Aralık 2026 Cuma günü, saat 14:30' })).toHaveCount(1);
+  await expect(satirlar.filter({ hasText: 'Telefon görüşmesi' })).toHaveCount(1);
   await expect(page.locator('[data-randevu-uyari]')).toBeHidden();
   const baglanti = page.getByLabel('Görüşme bağlantısı (isteğe bağlı)');
   await baglanti.fill('htt');
@@ -63,9 +64,9 @@ test('randevu yalnız bilgi varsa görünür', async ({ page }) => {
   await baglanti.fill('javascript:alert(1)');
   await expect(page.locator('[data-baglanti-hata]')).toContainText('https://');
   await expect(baglanti).toHaveAttribute('aria-invalid', 'true');
-  await expect(kutu.locator('a')).toHaveCount(0);
+  await expect(satirlar.locator('a')).toHaveCount(0);
   await baglanti.fill('https://meet.example.com/abc');
-  await expect(kutu.locator('a')).toHaveAttribute('href', 'https://meet.example.com/abc');
+  await expect(satirlar.locator('a')).toHaveAttribute('href', 'https://meet.example.com/abc');
   await cip(page, 'Randevu bilgisi ekleyin').click();
   await expect(kutu).toHaveCount(0);
 });
@@ -236,16 +237,16 @@ test('önizleme telefon ve bilgisayar genişliğini gösterir', async ({ page })
   const o = onizleme(page);
   await page.getByRole('button', { name: 'Bilgisayar' }).click();
   await expect(page.getByRole('button', { name: 'Bilgisayar' })).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(async () => Math.round((await o.boundingBox())!.width)).toBe(624);
+  await expect.poll(async () => Math.round((await o.boundingBox())!.width)).toBe(600);
   // Bilgisayar görünümünde e-posta kutusu tam 600 px olur.
-  await expect.poll(() => o.evaluate((kap) => Math.round(kap.shadowRoot!.querySelector('td[width="600"] > table')!.getBoundingClientRect().width))).toBe(600);
+  await expect.poll(() => o.evaluate((kap) => Math.round(kap.shadowRoot!.querySelector('table')!.getBoundingClientRect().width))).toBe(600);
   await page.getByRole('button', { name: 'Telefon' }).click();
   await expect.poll(async () => Math.round((await o.boundingBox())!.width)).toBeLessThanOrEqual(360);
-  // Telefon genişliğinde e-posta kendi kutusundan taşmaz ve yazı 14 px altına inmez.
+  // Telefon genişliğinde e-posta kendi kutusundan taşmaz ve yazı 16 px altına inmez.
   const olcum = await o.evaluate((kap) => {
     const kok = kap.shadowRoot!;
-    const tasan = [...kok.querySelectorAll<HTMLElement>('table, td, img')].filter((e) => e.getBoundingClientRect().right > kap.getBoundingClientRect().right + 0.5).length;
-    const kucuk = [...kok.querySelectorAll<HTMLElement>('td, a, strong')].filter((e) => e.textContent!.trim() && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+    const tasan = [...kok.querySelectorAll<HTMLElement>('table, td, img, a')].filter((e) => e.getBoundingClientRect().right > kap.getBoundingClientRect().right + 0.5).length;
+    const kucuk = [...kok.querySelectorAll<HTMLElement>('td, a, strong')].filter((e) => e.textContent!.trim() && parseFloat(getComputedStyle(e).fontSize) < 16).length;
     return { tasan, kucuk };
   });
   expect(olcum).toEqual({ tasan: 0, kucuk: 0 });

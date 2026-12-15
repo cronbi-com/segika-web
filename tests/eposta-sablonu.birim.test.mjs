@@ -122,7 +122,9 @@ test('HTML posta programlarına uygundur', () => {
   const g = girdi({ alici: dolu, kartlar: kartlar.slice(0, 3).map((k) => k.kod), urunler: urunTanitimlari.map((u) => u.kod), randevu: { tarih: '2026-12-18', saat: '14:30', tur: 'Telefon görüşmesi', baglanti: '' } });
   const html = epostaHtml(g);
   assert.doesNotMatch(html, /<style|<script|<link|<iframe|<form|<svg|class=|<div/i);
-  assert.match(html, /<td width="600" align="center"[^>]*><table[^>]*width="100%"[^>]*style="width:100%;max-width:600px;/);
+  // Tek tablo vardır. İç içe tablo posta editöründe sağa kayıp taşıyordu.
+  assert.equal(html.match(/<table/g).length, 1);
+  assert.match(html, /^<table[^>]*width="600"[^>]*style="width:100%;max-width:600px;/);
   for (const tablo of html.match(/<table[^>]*>/g)) assert.match(tablo, /role="presentation"/, tablo);
   for (const img of html.match(/<img[^>]*>/g)) {
     assert.match(img, /alt="[^"]+"/, img);
@@ -136,7 +138,7 @@ test('HTML posta programlarına uygundur', () => {
   assert.ok(html.includes('href="https://www.segika.com/"'));
   // Yazı tipi yedeği ve en küçük yazı boyu.
   assert.match(html, /font-family:Roboto,Arial,Helvetica,sans-serif/);
-  for (const boy of html.match(/font-size:(\d+)px/g)) assert.ok(Number(boy.match(/\d+/)[0]) >= 14, boy);
+  for (const boy of html.match(/font-size:(\d+)px/g)) assert.ok(Number(boy.match(/\d+/)[0]) >= 16, boy);
   assert.ok(Buffer.byteLength(epostaBelge(g)) < 100 * 1024, 'Gmail 102 KB üstünü keser.');
   assert.match(epostaBelge(g), /^<!doctype html>\s*<html lang="tr"/);
 });

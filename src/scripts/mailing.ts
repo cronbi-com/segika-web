@@ -53,7 +53,7 @@ export function mailingiBagla(form: HTMLFormElement) {
     }
     // Önizlemedeki bağlantılar iş yapmaz. Klavye durağı da olmazlar.
     for (const a of golge.querySelectorAll('a')) a.tabIndex = -1;
-    onizleme.style.width = genislik === 'bilgisayar' ? '624px' : 'min(360px, 100%)';
+    onizleme.style.width = genislik === 'bilgisayar' ? '600px' : 'min(360px, 100%)';
   };
 
   const ilerlemeyiYaz = (g: Girdi) => {
