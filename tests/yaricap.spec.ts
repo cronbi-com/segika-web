@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 // Eş merkezli yarıçap ölçümü. Yönerge: R = min(r + min(d, 16), 29). Kenara dayanan çocuk (d = 0) R alır.
 // Köşesine 24 px'ten yakın görünür çocuğu olan her görünür kap ölçülür.
-const sayfalar = ['', 'program-ozellikleri/fiyatlandirma/', 'iletisim/', 'is-ortakligi/', 'sgk-vizite-programi/', 'kampanya/tesvik/', 'sgk-isveren-rehberi/sgk-kontrol-listesi/', 'duyurular/'];
+const sayfalar = ['', 'program-ozellikleri/fiyatlandirma/', 'iletisim/', 'is-ortakligi/', 'sgk-vizite-programi/', 'kampanya/tesvik/', 'sgk-isveren-rehberi/sgk-kontrol-listesi/', 'duyurular/', 'mailing/'];
 const IZINLI = [0, 3, 5, 7, 9, 13, 17, 21, 25, 29];
 
 for (const s of sayfalar) {

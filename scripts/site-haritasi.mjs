@@ -129,5 +129,9 @@ if (sablonDizinMi) {
 yaz(htmlYolu, html);
 
 // robots.txt yalnız alan adının kökünde okunur.
-if (!taban) yaz('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${adres('/sitemap.xml')}\n`);
+// /mailing/ ekibin iç aracıdır. Sayfa noindex taşır. Yapay zekâ tarayıcılarına ayrıca kapatılır.
+// Arama motorları sayfadaki noindex etiketini okuyabilsin diye genel kural açık kalır.
+const yzTarayicilari = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'CCBot', 'Bytespider', 'Amazonbot', 'Applebot-Extended', 'meta-externalagent', 'cohere-ai'];
+const yzKurali = `${yzTarayicilari.map((ad) => `User-agent: ${ad}`).join('\n')}\nDisallow: /mailing/\n`;
+if (!taban) yaz('robots.txt', `User-agent: *\nAllow: /\n\n${yzKurali}\nSitemap: ${adres('/sitemap.xml')}\n`);
 console.log(`Site haritası: ${tumu.length} kanonik adres (${Object.keys(eski).length} eski adres korundu).`);

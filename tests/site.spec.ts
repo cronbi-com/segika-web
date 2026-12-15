@@ -8,7 +8,7 @@ const sayfalar = [
   'is-ortakligi/cozum-ortagi/', 'is-ortakligi/arkadasini-getir/', 'is-ortakligi/marka-elcisi/', 'kariyer/',
   'portfolio-items/ab-turkiye-lideri/', 'duyurular/page/4/', 'cerez-politikasi-ab/',
   'sgk-isveren-rehberi/sgk-rehberi/', 'kurallar/gizlilik-politikasi/',
-  'blog/', 'blog/tum-yazilar/', 'blog/kategori/isg/', 'blog/isveren-sirket-nasil-kurulur/', 'wiki/', 'wiki/tum-maddeler/', 'wiki/isten-cikis-kodu-03/',
+  'blog/', 'blog/tum-yazilar/', 'blog/kategori/isg/', 'blog/isveren-sirket-nasil-kurulur/', 'wiki/', 'wiki/tum-maddeler/', 'wiki/isten-cikis-kodu-03/', 'mailing/',
 ];
 
 const tasmaVeYazi = async (page: Page) =>

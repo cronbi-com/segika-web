@@ -33,3 +33,18 @@ Bu dosya bu depoda çalışan herkes içindir. Ajanlar da bu dosyaya uyar.
 - Bu yüzden site WCAG 2.2 başarı ölçütü 2.2.2’yi (Duraklat, Durdur, Gizle) sağlamaz. Sitede WCAG 2.2 AA uyumu iddiası yazılmaz.
 - İşletim sisteminde hareketi azaltma ayarı açıksa bütün animasyonlar durur. Bu kural kalıcı hareket sözleşmesinin parçasıdır ve kaldırılmaz.
 - Ayrıntı `docs/erisilebilirlik.md` dosyasındadır.
+
+## E-posta hazırlama sayfası
+
+- Kullanıcı 15 Aralık 2026 Salı günü `/mailing/` sayfasını istedi. Sayfa ekibin iç aracıdır.
+- Sayfa e-posta göndermez. Gönderen kişi e-postayı kopyalar ve Mailcow posta ekranına yapıştırır.
+- Sayfa menüye, alt bilgiye ve site haritasına girmez. Robots değeri `noindex, nofollow, noarchive, nosnippet` olur.
+- Yapay zekâ tarayıcıları için `robots.txt` kuralını `scripts/site-haritasi.mjs` yazar.
+- Alıcı bilgisi yalnız tarayıcının belleğinde durur. Adres çubuğuna, sunucuya ve tarayıcı deposuna yazılmaz.
+- E-posta şablonu `src/lib/eposta-sablonu.ts` dosyasındadır. Hazır metinler `src/data/mailing.ts` dosyasındadır.
+- E-posta HTML'i tabloyla kurulur ve bütün stiller satır içidir. `<style>`, `<script>`, `class` ve `<div>` kullanılmaz.
+- E-posta akışkandır ve en çok 600 px genişler. Outlook'a özel gizli kod yazılmaz, çünkü posta editörü o kodu silebilir.
+- E-postada yazı tipi sırası `Roboto, Arial, Helvetica, sans-serif` olur. En küçük yazı 14 px olur.
+- E-postadaki sayılar yalnız `src/data/site.ts` dosyasından gelir. Sayı kullanan e-posta kaynak notunu da taşır.
+- Kimlik bildirimi için otel sözü yazılmaz. Bu kural e-posta metinlerinde de geçerlidir.
+- Şablon gerçek posta programlarında denenmeden “bütün programlarda doğru görünür” denmez.

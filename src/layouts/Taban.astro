@@ -16,12 +16,13 @@ interface Props {
   baslik: string;
   aciklama: string;
   dizine?: boolean;
+  robots?: string; // dizine kapalıyken yazılacak değer. Verilmezse 'noindex' yazılır.
   kanonikGoster?: boolean;
   sade?: boolean; // karşılama sayfaları: menü yerine yalın üst bar
   ogTur?: 'website' | 'article';
   ogGorsel?: PaylasimGorseli;
 }
-const { baslik, aciklama, seo: sayfaAyari, dizine = true, kanonikGoster = true, sade = false, ogTur = 'website', ogGorsel } = Astro.props;
+const { baslik, aciklama, seo: sayfaAyari, dizine = true, robots: kapaliRobots = 'noindex', kanonikGoster = true, sade = false, ogTur = 'website', ogGorsel } = Astro.props;
 const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sayfaYolu = Astro.url.pathname.slice(taban.length) || '/';
 const seo = gecisSeo[sayfaYolu];
@@ -42,7 +43,7 @@ const paylasimAlt = seo?.ogImageAlt ?? paylasimGorseli.alt;
 const kanonik = new URL(Astro.url.pathname, siteUrl).href;
 const paylasimSayfaTuru = seo?.ogType ?? ogTur;
 const makaleSeo = paylasimSayfaTuru === 'article' ? seo : undefined;
-const robots = dizine ? seo && gecisRobots : 'noindex';
+const robots = dizine ? seo && gecisRobots : kapaliRobots;
 
 const siteKimligi = new URL('#website', siteUrl).href;
 const kurumKimligi = new URL('#organization', siteUrl).href;
