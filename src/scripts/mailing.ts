@@ -31,6 +31,7 @@ export function mailingiBagla(form: HTMLFormElement) {
   const oku = (): Girdi => ({
     alici: { ad: alan('ad').value, soyad: alan('soyad').value, unvan: alan('unvan').value, firma: alan('firma').value },
     konu: alan('konu').value,
+    talep: bul<HTMLInputElement>('[data-talep]').checked,
     giris: alan('giris').value,
     kapanis: alan('kapanis').value,
     randevu: randevuKutusu.checked ? { tarih: alan('tarih').value, saat: alan('saat').value, tur: secili('tur')[0] ?? '', baglanti: alan('baglanti').value } : null,

@@ -6,13 +6,14 @@
 // - Outlook'a özel gizli kod (MSO koşulu, VML) yoktur. Posta editörü yapıştırırken o kodu silebilir.
 // - Renkler burada sabit yazılır. E-postada CSS değişkeni çalışmaz. Değerler tokens.css ile aynıdır.
 import { iletisim, olcekKaynagi, sosyal, uygulama } from '../data/site.ts';
-import { EN_COK_KART, SITE_ADRESI, kartlar as tumKartlar, urunTanitimlari } from '../data/mailing.ts';
+import { EN_COK_KART, SITE_ADRESI, kartlar as tumKartlar, talepTesekkuru, urunTanitimlari } from '../data/mailing.ts';
 
 export type Alici = { ad: string; soyad: string; unvan: string; firma: string };
 export type Randevu = { tarih: string; saat: string; tur: string; baglanti?: string };
 export type Girdi = {
   alici: Alici;
   konu: string;
+  talep: boolean; // alıcı önce bilgi istediyse teşekkür cümlesi eklenir
   giris: string;
   kapanis: string;
   randevu: Randevu | null;
@@ -163,7 +164,7 @@ export const epostaHtml = (g: Girdi) => {
     ) +
     (ust.length ? satir(ust.map(kacis).join('<br>'), `font-size:16px;line-height:25px;color:${RENK.soluk};padding:20px 24px 0`) : '') +
     satir(kacis(selam(g.alici)), `${govde};font-weight:bold;padding:20px 24px 8px`) +
-    [...paragraflar(g.giris), firmaCumlesi(g.alici.firma)].map((p) => satir(kacis(p), `${govde};padding:0 24px 12px`)).join('') +
+    [...(g.talep ? [talepTesekkuru] : []), ...paragraflar(g.giris), firmaCumlesi(g.alici.firma)].map((p) => satir(kacis(p), `${govde};padding:0 24px 12px`)).join('') +
     randevuHtml(g.randevu) +
     kartHtml(g) +
     urunHtml(g) +
@@ -188,6 +189,7 @@ export const epostaMetin = (g: Girdi) => {
   const bloklar = [
     aliciSatirlari(g.alici).join('\n'),
     selam(g.alici),
+    g.talep ? talepTesekkuru : '',
     ...paragraflar(g.giris),
     firmaCumlesi(g.alici.firma),
     zaman ? ['Görüşme zamanı', zaman, t(g.randevu!.tur), baglanti].filter(Boolean).join('\n') : '',

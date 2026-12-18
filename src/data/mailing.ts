@@ -29,6 +29,14 @@ const urunKarti = (kod: string, istatistikKodu?: string): Kart => ({
   metin: urun(kod).ozet,
   ...(istatistikKodu ? sayili(istatistikKodu) : {}),
 });
+// Özellik metni ürün verisinden gelir. Yol değişirse derleme durur.
+const ozellik = (yol: string) => {
+  const o = urunler.flatMap((u) => u.ozellikler).find((x) => x.yol === yol);
+  if (!o) throw new Error(`Bilinmeyen özellik: ${yol}`);
+  return o;
+};
+const isKazasi = ozellik('/program-ozellikleri/sgk-is-kazasi-takibi/');
+const deneme = ozellik('/program-ozellikleri/deneme-ve-is-guvencesi-takibi/');
 const liste = (adlar: readonly string[]) => `${adlar.slice(0, -1).join(', ')} ve ${adlar.at(-1)}`;
 
 // Değer kartları. Gönderen en çok EN_COK_KART kart seçer.
@@ -38,7 +46,9 @@ export const kartlar: Kart[] = [
   urunKarti('iskur'),
   urunKarti('kimlik', 'kimlikCalisan'),
   urunKarti('araclar', 'sicil'),
-  urunKarti('ik'),
+  // Segika iş kazasını SGK'ya kendisi bildirmez. Yetkiliyi uyarır.
+  { kod: 'is-kazasi', baslik: 'İş kazası kaydını kaçırmayın.', metin: `${isKazasi.ozet} ${isKazasi.maddeler[0]}` },
+  { kod: 'ik', baslik: urun('ik').slogan, metin: `${deneme.ozet} ${deneme.maddeler[0]}` },
   urunKarti('myk'),
   {
     kod: 'bordro',
@@ -50,7 +60,11 @@ export const kartlar: Kart[] = [
 
 export const urunTanitimlari: UrunTanitimi[] = urunler.map((u) => ({ kod: u.kod, ad: u.ad, ozet: u.ozet, href: `${SITE_ADRESI}${u.yol}` }));
 
-const kapanis = 'Sorularınız için bu e-postayı yanıtlayabilirsiniz. Size uygun bir zamanda Segika’yı birlikte inceleyelim.';
+// Alıcı önce bilgi istediyse bu cümle giriş metninden önce gelir.
+export const talepTesekkuru = 'Segika hakkında bilgi istediğiniz için teşekkür ederiz.';
+
+const kapanis =
+  'Segika’yı kısa bir çevrim içi tanıtımda gösterebiliriz. Çalışan sayınıza göre fiyat teklifi de hazırlarız.\nUygun zamanı yazmak için bu e-postayı yanıtlayabilirsiniz.';
 
 // Kitleye göre hazır metinler. Gönderen bu metinleri sayfada değiştirebilir.
 export const kitleler: Record<KitleKodu, Kitle> = {
@@ -95,6 +109,7 @@ export const varsayilanGirdi = (kod: KitleKodu): Girdi => {
   return {
     alici: { ad: '', soyad: '', unvan: '', firma: '' },
     konu: k.konu,
+    talep: false,
     giris: k.giris,
     kapanis: k.kapanis,
     randevu: null,

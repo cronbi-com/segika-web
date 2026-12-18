@@ -207,13 +207,13 @@ test('alıcı bilgisi tarayıcıdan çıkmaz ve saklanmaz', async ({ page }) => 
   expect(await depo()).toBe('[{},{},""]');
 
   // Kutu işaretlenince yalnız gönderen bilgisi saklanır.
-  await page.locator('.ml__onay').click();
+  await page.locator('.ml__onay', { hasText: 'Bilgilerimi bu tarayıcıda hatırla' }).click();
   expect(await depo()).toContain('Mehmet Demir');
   expect(await depo()).not.toContain('Gizli');
   await page.reload();
   await expect(page.getByLabel('Adınız ve soyadınız')).toHaveValue('Mehmet Demir');
   await expect(page.getByLabel('Ad', { exact: true })).toHaveValue('');
-  await page.locator('.ml__onay').click();
+  await page.locator('.ml__onay', { hasText: 'Bilgilerimi bu tarayıcıda hatırla' }).click();
   expect(await depo()).toBe('[{},{},""]');
 });
 
@@ -296,4 +296,14 @@ test('klavyeyle seçim yapılır, odak çevreleyen halka değildir', async ({ pa
   await page.locator('[data-randevu-ac]').focus();
   await page.keyboard.press('Space');
   await expect(page.locator('#ml-randevu')).toBeVisible();
+});
+
+test('bilgi talebi kutusu teşekkür cümlesini ekler ve kaldırır', async ({ page }) => {
+  await ac(page);
+  const cumle = onizleme(page).getByText('Segika hakkında bilgi istediğiniz için teşekkür ederiz.');
+  await expect(cumle).toHaveCount(0);
+  await page.getByLabel('Alıcı bizden bilgi istedi.').check();
+  await expect(cumle).toHaveCount(1);
+  await page.getByLabel('Alıcı bizden bilgi istedi.').uncheck();
+  await expect(cumle).toHaveCount(0);
 });

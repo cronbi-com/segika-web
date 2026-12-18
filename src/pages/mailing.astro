@@ -63,6 +63,7 @@ const kontroller = [
               <input id="ml-konu" name="konu" type="text" maxlength="120" value={ilk.konu} aria-describedby="ml-konu-sayac" />
               <p class="ml__ipucu" id="ml-konu-sayac" data-konu-sayac></p>
             </div>
+            <label class="ml__onay"><input type="checkbox" name="talep" data-talep /><span>Alıcı bizden bilgi istedi. E-posta teşekkür cümlesiyle başlasın.</span></label>
             <div class="ml__alan">
               <label for="ml-giris">Giriş metni</label>
               <textarea id="ml-giris" name="giris" rows="5" maxlength="900">{ilk.giris}</textarea>

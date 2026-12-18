@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { selam, aliciSatirlari, firmaCumlesi, randevuMetni, guvenliBaglanti, kacis, epostaHtml, epostaBelge, epostaMetin, epostaEml, LOGO_ADRESI } from '../src/lib/eposta-sablonu.ts';
-import { kitleler, kartlar, urunTanitimlari, varsayilanGirdi, EN_COK_KART } from '../src/data/mailing.ts';
+import { kitleler, kartlar, urunTanitimlari, varsayilanGirdi, EN_COK_KART, talepTesekkuru } from '../src/data/mailing.ts';
 import { istatistikler, sosyal, olcekKaynagi } from '../src/data/site.ts';
 
 const dolu = { ad: 'Ayşe', soyad: 'Yılmaz', unvan: 'İK Müdürü', firma: 'Örnek A.Ş.' };
@@ -188,4 +188,31 @@ test('uzun konu birden çok parçaya bölünür ve eksiksiz çözülür', () => 
 test('konu satırı başlık enjeksiyonuna kapalıdır', () => {
   const eml = epostaEml(girdi({ konu: 'Merhaba\r\nBcc: kotu@example.com' }));
   assert.doesNotMatch(eml, /\r\nBcc:/);
+});
+
+test('bilgi talebi işaretliyse teşekkür cümlesi girişten önce gelir', () => {
+  const ilkCumle = kitleler['mali-musavir'].giris.split('\n')[0];
+  for (const uret of [epostaHtml, epostaMetin]) {
+    const acik = uret(girdi({ talep: true }));
+    assert.ok(acik.includes(talepTesekkuru), 'teşekkür cümlesi vardır');
+    assert.ok(acik.indexOf(talepTesekkuru) < acik.indexOf(ilkCumle), 'teşekkür girişten önce gelir');
+    assert.ok(!uret(girdi({ talep: false })).includes(talepTesekkuru));
+    assert.ok(!uret(girdi()).includes(talepTesekkuru), 'kutu kapalı başlar');
+  }
+});
+
+test('iş kazası ve deneme süresi kartları kaynaktaki bilgiyi taşır', () => {
+  const kart = (kod) => kartlar.find((k) => k.kod === kod);
+  assert.match(kart('is-kazasi').metin, /yetkiliye e-posta gider/);
+  assert.match(kart('is-kazasi').metin, /3 iş günü/);
+  assert.match(kart('ik').metin, /10 günden az/);
+  // Segika iş kazasını SGK'ya kendisi bildirmez. Kesin söz yazılmaz.
+  assert.doesNotMatch(JSON.stringify(kartlar), /sıfır|otomatik olarak bildirilir/i);
+});
+
+test('kapanış metni tanıtım ve fiyat teklifi önerir', () => {
+  for (const k of Object.values(kitleler)) {
+    assert.match(k.kapanis, /tanıtım/);
+    assert.match(k.kapanis, /fiyat teklifi/);
+  }
 });
