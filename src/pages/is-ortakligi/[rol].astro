@@ -4,9 +4,13 @@ import Taban from '../../layouts/Taban.astro';
 import SayfaBasi from '../../components/SayfaBasi.astro';
 import Ikon from '../../components/Ikon.astro';
 import CizgiSekil from '../../components/CizgiSekil.astro';
+import KelimeBaslik from '../../components/KelimeBaslik.astro';
 import Adimlar from '../../components/Adimlar.astro';
+import SeritKartlar from '../../components/SeritKartlar.astro';
+import SimgeKartlari from '../../components/SimgeKartlari.astro';
 import BasvuruFormu from '../../components/BasvuruFormu.astro';
-import { ortakYollari, ortakKurallari, MESLEK_NOTU, type OrtakYolu } from '../../data/ortaklik';
+import { ortakYollari, ortakKurallari, yolKazanci, MESLEK_NOTU, type OrtakYolu } from '../../data/ortaklik';
+import { katkilar, seviyeAdlari, tl, yuzde } from '../../data/kazanc-plani';
 import { y } from '../../lib/yol';
 
 export function getStaticPaths() {
@@ -14,6 +18,9 @@ export function getStaticPaths() {
 }
 const { o } = Astro.props as { o: OrtakYolu };
 const digerleri = ortakYollari.filter((x) => x.kod !== o.kod);
+const kazanc = yolKazanci[o.kod];
+const plan = kazanc.katki ? katkilar[kazanc.katki] : null;
+const yolIkonu: Record<string, string> = { cozum: 'insan', tavsiye: 'kalp', elci: 'baglanti' };
 ---
 <Taban baslik={`${o.ad} | İş ortaklığı`} aciklama={o.seoAciklama}>
   <SayfaBasi baslik={o.ad} giris={o.kim} etiket={o.kisa} yollar={[{ ad: 'İş ortaklığı', yol: '/is-ortakligi/' }]}>
@@ -21,79 +28,140 @@ const digerleri = ortakYollari.filter((x) => x.kod !== o.kod);
   </SayfaBasi>
 
   {o.kod === 'cozum' && (
-    <section class="bolum bolum--sik"><div class="kap"><p class="or-not"><strong>Kazanç ve komisyon hakkında.</strong> {MESLEK_NOTU} Mali müşavir, avukat ve OSGB meslek kurallarına bağlıdır.</p></div></section>
+    <section class="bolum bolum--sik or-ton--acik"><div class="kap"><p class="or-not"><strong>Kazanç ve meslek kuralları hakkında.</strong> {MESLEK_NOTU} Mali müşavir, avukat ve OSGB meslek kurallarına bağlıdır.</p></div></section>
   )}
   {o.kod === 'elci' && (
-    <section class="bolum bolum--sik"><div class="kap"><p class="or-not or-not--uyari"><strong>“Reklam” etiketi zorunludur.</strong> Segika’yı anlattığınız her ticari paylaşımın en başına “Reklam” yazın.</p></div></section>
+    <section class="bolum bolum--sik or-ton--acik"><div class="kap"><p class="or-not or-not--uyari"><strong>“Reklam” etiketi zorunludur.</strong> Segika’yı anlattığınız her ticari paylaşımın en başına “Reklam” yazın.</p></div></section>
   )}
 
-  <section class="bolum bolum--beyaz" aria-labelledby="kazanim-baslik">
-    <div class="kap or-iki">
-      <div>
-        <p class="ust-etiket">Ne kazanırsınız</p>
-        <h2 id="kazanim-baslik">Bu yol size ne sağlar?</h2>
-        <ul class="tik-liste">{o.kazanim.map((k) => <li>{k}</li>)}</ul>
+  <section class="bolum or-ton--serin" aria-labelledby="ozet-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Bir bakışta</p>
+        <KelimeBaslik id="ozet-baslik" metin="Bu yolda *sizi* ne bekler?" />
+        <p>Kazanımınız, göreviniz ve sınırınız yan yana yazar.</p>
       </div>
-      <div class="or-kimler">
-        <CizgiSekil tur={o.sekil} boyut={88} />
-        <h3>Kimler için?</h3>
-        <ul>{o.kimler.map((k) => <li>{k}</li>)}</ul>
-      </div>
+      <SeritKartlar kartlar={[
+        { ad: 'Ne kazanırsınız?', ozet: 'Bu yol size bunları sağlar.', maddeler: o.kazanim },
+        { ad: 'Ne yaparsınız?', ozet: 'Göreviniz bu işlerdir.', maddeler: o.gorev },
+        { ad: 'Ne yapmazsınız?', ozet: 'Bu sınırlar müşterinizi ve sizi korur.', maddeler: o.sinir },
+      ]} />
     </div>
   </section>
 
-  <section class="bolum" aria-labelledby="gorev-baslik">
-    <div class="kap or-iki">
-      <div>
-        <p class="ust-etiket">Göreviniz</p>
-        <h2 id="gorev-baslik">Ne yaparsınız?</h2>
-        <ul class="tik-liste">{o.gorev.map((g) => <li>{g}</li>)}</ul>
+  <section class="bolum or-ton--sicak" aria-labelledby="kazanc-baslik">
+    <div class="kap or-kazanc">
+      <div class="or-kazanc__kart">
+        <div class="or-kazanc__ust">
+          <CizgiSekil tur={plan ? 'merdiven' : 'cicek'} boyut={96} />
+          <span class="or-no" aria-hidden="true">01.</span>
+        </div>
+        <span class="or-etiket"><Ikon ad="hesap" boyut={16} />Kazancınız</span>
+        <h2 id="kazanc-baslik">{kazanc.baslik}</h2>
+        <p>{kazanc.metin}</p>
+        {plan && (
+          <ol class="or-seviyeler">
+            {seviyeAdlari.map((ad, i) => (
+              <li>
+                <span class="or-seviye-ad">{ad}</span>
+                <strong>{yuzde(plan.oranlar[i])}</strong>
+                <small>{i === 0 ? 'İlk satıştan itibaren' : `Aylık ciro ${tl(plan.esikler[i - 1])} ve üstü`}</small>
+              </li>
+            ))}
+          </ol>
+        )}
+        {plan && <p class="or-kazanc__not">Bu oranlar örnek hesap içindir. Segika kazanç garantisi vermez.</p>}
+        {plan && <a class="dugme dugme--ana" href={y('/is-ortakligi/kazanc-plani/#hesap')}>Kendi hesabınızı yapın<Ikon ad="ok" /></a>}
       </div>
-      <div>
-        <p class="ust-etiket">Sınırlar</p>
-        <h2>Ne yapmazsınız?</h2>
-        <ul class="tire-liste or-sinir">{o.sinir.map((g) => <li>{g}</li>)}</ul>
+      <div class="or-kimler">
+        <div class="or-kazanc__ust">
+          <CizgiSekil tur={o.sekil} boyut={64} />
+          <span class="or-no" aria-hidden="true">02.</span>
+        </div>
+        <span class="or-etiket"><Ikon ad="insan" boyut={16} />Kimler için</span>
+        <h3>Bu yol kimlere uyar?</h3>
+        <ul>{o.kimler.map((k) => <li>{k}</li>)}</ul>
       </div>
     </div>
   </section>
 
   <section class="bolum bolum--beyaz" aria-labelledby="adim-baslik">
     <div class="kap or-adim">
-      <div class="bolum-baslik"><p class="ust-etiket">Adım adım</p><h2 id="adim-baslik">Nasıl ilerler?</h2></div>
+      <div class="bolum-baslik"><p class="ust-etiket">Adım adım</p><h2 id="adim-baslik">Nasıl <span class="gecis-yazi">ilerler</span>?</h2><p>Adımları sırayla izleyin. Her adım bir işi anlatır.</p></div>
       <Adimlar adimlar={o.adimlar} />
     </div>
   </section>
 
-  <section class="bolum bolum--gece" aria-labelledby="kural-baslik">
-    <div class="kap"><h2 id="kural-baslik">Her ortak için geçerli kurallar</h2><ul class="tik-liste">{ortakKurallari.map((k) => <li>{k}</li>)}</ul></div>
-  </section>
+  {o.kod !== 'tavsiye' && (
+    <section class="bolum bolum--sik or-ton--orta">
+      <div class="kap">
+        <div class="or-cagri">
+          <CizgiSekil tur="megafon" boyut={88} />
+          <p><strong>Müşterinize ne söyleyeceksiniz?</strong> Satış rehberinde dokuz hazır söz ve ilk 30 saniyenin cümleleri yazar.</p>
+          <a class="dugme dugme--ana dugme--buyuk" href={y('/is-ortakligi/satis-rehberi/')}>Satış rehberini açın<Ikon ad="ok" /></a>
+        </div>
+      </div>
+    </section>
+  )}
 
-  <section class="bolum bolum--sik" aria-labelledby="diger-baslik">
+  <section class="bolum bolum--gece" aria-labelledby="kural-baslik">
     <div class="kap">
-      <h2 id="diger-baslik">Diğer ortaklık yolları</h2>
-      <ul class="or-diger">{digerleri.map((d) => <li><a href={y(d.yol)}><strong>{d.ad}</strong><span>{d.kisa}</span><Ikon ad="ok" /></a></li>)}</ul>
+      <h2 id="kural-baslik">Her ortak için geçerli kurallar</h2>
+      <ul class="tik-liste">{ortakKurallari.map((k) => <li>{k}</li>)}</ul>
+      <p class="or-kural-bag"><a href={y('/is-ortakligi/kurallar/')}>Bütün kuralları okuyun</a></p>
     </div>
   </section>
 
-  <section class="bolum bolum--sik" id="form"><div class="kap or-form"><BasvuruFormu kaynak={`ortak-${o.kod}`} baslik={`${o.ad} olmak istiyorum.`} aciklama="Bilgilerinizi bırakın. Ortaklık sorumlusu sizinle görüşür." /></div></section>
+  <section class="bolum or-ton--acik" aria-labelledby="diger-baslik">
+    <div class="kap">
+      <div class="bolum-baslik"><h2 id="diger-baslik">Diğer yollar ve kazanç planı</h2></div>
+      <SimgeKartlari kartlar={[
+        ...digerleri.map((d) => ({ ad: d.ad, ikon: yolIkonu[d.kod], yol: d.yol, metin: d.kisa + '.', bag: 'Yolu okuyun' })),
+        { ad: 'Kazanç planı', ikon: 'hesap', yol: '/is-ortakligi/kazanc-plani/', metin: 'Müşteri sayınızı seçin. Seviyenizi ve kazancınızı görün.', bag: 'Hesaplayın' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="bolum or-ton--serin" id="form"><div class="kap or-form"><BasvuruFormu kaynak={`ortak-${o.kod}`} baslik={`${o.ad} olmak istiyorum.`} aciklama="Bilgilerinizi bırakın. Ortaklık sorumlusu sizinle görüşür." /></div></section>
 </Taban>
 
 <style>
+  .or-ton--acik { background: var(--ton-acik); }
+  .or-ton--serin { background: var(--ton-serin); scroll-margin-top: 6rem; }
+  .or-ton--sicak { background: var(--ton-sicak); }
+  .or-ton--orta { background: var(--ton-orta); }
   .or-not { margin: 0; max-width: 52rem; padding: var(--b-4) var(--b-5); border-radius: var(--r-panel); background: var(--renk-bilgi-zemin); color: var(--renk-bilgi-yazi); font-size: var(--boy-orta); }
   .or-not--uyari { background: var(--renk-bekliyor-zemin); color: var(--renk-bekliyor-yazi); }
-  .or-iki { display: grid; gap: var(--b-7); }
-  @media (min-width: 64rem) { .or-iki { grid-template-columns: 1.2fr 1fr; align-items: start; } }
-  .or-kimler { padding: var(--b-6); border-radius: var(--r-panel); background: var(--renk-nane); color: var(--renk-turkuaz-koyu); }
-  .or-kimler h3 { color: var(--renk-murekkep); margin-top: var(--b-3); }
+
+  /* Kazanç ve kimler: istatistik panosundaki dev kart ve pastel kart. */
+  .or-kazanc { display: grid; gap: var(--b-3); }
+  @media (min-width: 64rem) { .or-kazanc { grid-template-columns: 2fr 1fr; } }
+  .or-kazanc__kart, .or-kimler { display: flex; flex-direction: column; align-items: flex-start; gap: var(--b-3); min-width: 0; padding: var(--b-5); border-radius: var(--r-panel); color: var(--renk-gece); }
+  .or-kazanc__kart { background: var(--renk-nane); }
+  .or-kimler { background: var(--pastel-b); }
+  @media (min-width: 40rem) { .or-kazanc__kart, .or-kimler { padding: var(--b-6); } }
+  .or-kazanc__ust { display: flex; justify-content: space-between; align-items: flex-start; align-self: stretch; margin-bottom: var(--b-3); }
+  .or-no { font-family: var(--yazi-es); font-size: var(--boy-kucuk); }
+  .or-etiket { display: inline-flex; gap: var(--b-1); align-items: center; padding: var(--b-1) var(--b-3); border-radius: var(--r-tam); background: var(--renk-yuzey); font-size: var(--boy-kucuk); font-weight: 700; box-shadow: var(--golge-1); }
+  .or-kazanc__kart h2 { margin: 0; font-size: var(--boy-baslik-2); }
+  .or-kazanc__kart p { margin: 0; max-width: 40rem; font-size: var(--boy-orta); }
+  .or-kazanc__kart .or-kazanc__not { color: var(--renk-soluk); font-size: var(--boy-govde); }
+  .or-seviyeler { display: grid; gap: var(--b-2); align-self: stretch; margin: var(--b-2) 0 0; padding: 0; list-style: none; }
+  @media (min-width: 40rem) { .or-seviyeler { grid-template-columns: repeat(4, 1fr); } }
+  .or-seviyeler li { display: grid; gap: var(--b-1); padding: var(--b-4); border-radius: var(--r-control); background: var(--renk-yuzey); }
+  .or-seviye-ad { font-family: var(--yazi-es); font-weight: 700; }
+  .or-seviyeler strong { font-size: var(--boy-baslik-3); font-weight: 800; letter-spacing: -0.03em; }
+  .or-seviyeler small { font-size: var(--boy-kucuk); color: var(--renk-soluk); }
+  .or-kimler h3 { margin: 0; font-size: var(--boy-buyuk); }
   .or-kimler ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--b-2); }
   .or-kimler li { padding: var(--b-1) var(--b-3); border-radius: var(--r-control); background: var(--renk-yuzey); color: var(--renk-murekkep); }
-  .or-sinir li { color: var(--renk-murekkep); }
+
   .or-adim { display: grid; gap: var(--b-5); }
-  @media (min-width: 64rem) { .or-adim { grid-template-columns: 1fr 1.4fr; } }
-  .or-diger { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-  .or-diger a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; height: 100%; gap: var(--b-1) var(--b-3); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); color: var(--renk-murekkep); text-decoration: none; box-shadow: var(--golge-1); transition: box-shadow var(--sure-kisa) var(--egri); }
-  .or-diger a:hover { box-shadow: var(--golge-2); }
-  .or-diger span { grid-column: 1; color: var(--renk-soluk); }
-  .or-diger :global(.ikon) { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--renk-yesil-koyu); }
+  .or-adim .bolum-baslik { margin-bottom: 0; }
+  @media (min-width: 64rem) { .or-adim { grid-template-columns: 1fr 1.4fr; gap: var(--b-7); align-items: start; } .or-adim .bolum-baslik { position: sticky; top: 6rem; } }
+  .or-cagri { display: grid; gap: var(--b-4); justify-items: start; padding: var(--b-6); border-radius: var(--r-panel); background: var(--renk-kum); color: var(--renk-gece); }
+  .or-cagri p { margin: 0; font-size: var(--boy-buyuk); }
+  @media (min-width: 64rem) { .or-cagri { grid-template-columns: auto 1fr auto; align-items: center; } }
+  .or-kural-bag { margin: var(--b-5) 0 0; font-weight: 600; }
   .or-form { max-width: 44rem; }
 </style>

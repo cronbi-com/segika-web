@@ -1,0 +1,35 @@
+---
+// Simgeli bağlantı kartları. Görünüm ana sayfadaki "Programlar ve hizmetler" kartlarıyla aynıdır.
+import Ikon from './Ikon.astro';
+import { y } from '../lib/yol';
+interface Props { kartlar: { ad: string; ikon: string; yol: string; metin: string; bag?: string }[] }
+const { kartlar } = Astro.props;
+---
+<ul class="sk">
+  {kartlar.map(({ ad, ikon, yol, metin, bag = 'İnceleyin' }) => (
+    <li class="sk__kart">
+      <div class="sk__baslik">
+        <span class="sk__simge"><Ikon ad={ikon} boyut={20} /></span>
+        <h3>{ad}</h3>
+      </div>
+      <p>{metin}</p>
+      <a href={y(yol)} aria-label={`${ad}, ${bag.toLocaleLowerCase('tr')}`}>{bag} <Ikon ad="ok" /></a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sk { display: grid; gap: var(--b-3); list-style: none; padding: 0; margin: 0; }
+  .sk__kart { position: relative; min-width: 0; display: grid; grid-template-rows: auto 1fr auto; gap: var(--b-2); border-radius: var(--r-panel); padding: var(--b-4); background: var(--renk-yuzey); box-shadow: var(--golge-1); transition: background-color var(--sure-orta) var(--egri); }
+  .sk__kart:hover, .sk__kart:focus-within { background: var(--renk-yuzey-2); }
+  .sk__baslik { display: flex; align-items: center; gap: var(--b-2); }
+  .sk__simge { flex-shrink: 0; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--r-control); background: var(--renk-nane); color: var(--renk-yesil-koyu); }
+  .sk__kart h3 { margin: 0; font-size: var(--boy-orta); }
+  .sk__kart p { margin: 0; color: var(--renk-soluk); }
+  .sk__kart a { display: flex; align-items: center; justify-content: space-between; gap: var(--b-2); min-height: 44px; border-top: var(--cizgi); font-weight: 650; color: var(--renk-yesil-koyu); text-decoration: none; }
+  .sk__kart a:hover, .sk__kart a:focus-visible { text-decoration: underline; }
+  .sk__kart a::after { content: ''; position: absolute; inset: 0; }
+  .sk__kart a :global(.ikon) { flex-shrink: 0; }
+  @media (min-width: 48rem) { .sk { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; } }
+  @media (min-width: 64rem) { .sk { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
+</style>

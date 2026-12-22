@@ -1,0 +1,35 @@
+---
+// Şerit kartlar: masaüstünde tek beyaz şerit ve ince ayraçlar. Telefonda ayrı kartlar.
+// Danışmanlık kartları ve iş ortaklığı sayfaları bu bileşeni kullanır.
+import Ikon from './Ikon.astro';
+import { y } from '../lib/yol';
+interface Props { kartlar: readonly { ad: string; ozet: string; maddeler: readonly string[]; yol?: string; bag?: string; etiket?: string }[] }
+const { kartlar } = Astro.props;
+---
+<div class="dk" style={`--dk-sutun:${kartlar.length}`}>
+  {kartlar.map((d, i) => (
+    <article class="dk__kart belir">
+      <p class="dk__no">{d.etiket ?? String(i + 1).padStart(2, '0')}</p>
+      <h3>{d.yol ? <a href={y(d.yol)}>{d.ad}</a> : d.ad}</h3>
+      <p class:list={['dk__ozet', { 'dk__ozet--tek': d.maddeler.length === 0 }]}>{d.ozet}</p>
+      {d.maddeler.length > 0 && <ul class="tire-liste">{d.maddeler.map((m) => <li>{m}</li>)}</ul>}
+      {d.yol && <a class="dk__bag" href={y(d.yol)} aria-hidden="true" tabindex="-1">{d.bag ?? 'Ayrıntılar'}<Ikon ad="ok" boyut={18} /></a>}
+    </article>
+  ))}
+</div>
+
+<style>
+  .dk { display: grid; gap: var(--b-4); }
+  @media (min-width: 64rem) { .dk { grid-template-columns: repeat(var(--dk-sutun, 3), 1fr); gap: 0; background: var(--renk-yuzey); border-radius: var(--r-panel); box-shadow: var(--golge-1); } .dk__kart { box-shadow: none !important; border-radius: 0 !important; } .dk__kart + .dk__kart { border-left: var(--cizgi); } }
+  .dk__kart { position: relative; display: flex; flex-direction: column; gap: var(--b-3); padding: var(--b-6); background: var(--renk-yuzey); border-radius: var(--r-panel); box-shadow: var(--golge-1); transition: background-color var(--sure-orta) var(--egri); }
+  .dk__kart:hover { background: var(--renk-yuzey-2); }
+  .dk__no { margin: 0; font-family: var(--yazi-es); font-size: var(--boy-kucuk); color: var(--renk-soluk); }
+  .dk__kart h3 { margin: 0; font-size: var(--boy-buyuk); }
+  .dk__kart h3 a { color: inherit; text-decoration: none; }
+  .dk__kart h3 a::after { content: ''; position: absolute; inset: 0; }
+  .dk__ozet { margin: 0 0 var(--b-3); color: var(--renk-soluk); padding-bottom: var(--b-4); border-bottom: var(--cizgi); }
+  .dk__ozet--tek { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+  .dk__bag { display: inline-flex; align-items: center; gap: var(--b-1); margin-top: auto; padding-top: var(--b-3); font-weight: 600; color: var(--renk-yesil-koyu); text-decoration: none; }
+  .dk__bag :global(.ikon) { transition: transform var(--sure-kisa) var(--egri); }
+  .dk__kart:hover .dk__bag :global(.ikon) { transform: translateX(4px); }
+</style>

@@ -1,0 +1,54 @@
+---
+// Genel matris. Satırdaki işi bulun, dolu kutuyu izleyin. Görünüm modül matrisiyle aynıdır.
+interface Props {
+  baslik: string;
+  satirBasligi: string;
+  kolonlar: readonly { kisa: string; ad: string }[];
+  satirlar: readonly { ad: string; dolu: readonly boolean[] }[];
+  dolu?: string;
+  bos?: string;
+}
+const { baslik, satirBasligi, kolonlar, satirlar, dolu = 'var', bos = 'yok' } = Astro.props;
+---
+<div class="mm">
+  <div class="mm__kaydir" tabindex="0" role="region" aria-label={`${baslik}. Yatay kaydırılabilir.`}>
+    <table class="mm__tablo">
+      <caption class="gizli">{baslik}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="mm__is-baslik">{satirBasligi}</th>
+          {kolonlar.map((k, i) => <th scope="col"><abbr title={k.ad}>{k.kisa}</abbr><small>{satirlar.filter((s) => s.dolu[i]).length} iş</small></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {satirlar.map((satir, i) => (
+          <tr style={`--s:${i}`}>
+            <th scope="row">{satir.ad}</th>
+            {kolonlar.map((k, j) => <td class:list={{ dolu: satir.dolu[j] }}><span class="gizli">{`${k.ad}: ${satir.dolu[j] ? dolu : bos}`}</span></td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <ul class="mm__anahtar">
+    {kolonlar.map((k) => <li><span>{k.kisa}</span>{k.ad}</li>)}
+  </ul>
+</div>
+
+<style>
+  .mm__kaydir { position: relative; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: var(--b-2); }
+  .mm__tablo { border-collapse: separate; border-spacing: 4px; min-width: 44rem; width: 100%; }
+  .mm__tablo th { font-weight: 500; font-size: var(--boy-kucuk); color: var(--renk-soluk); }
+  .mm__tablo thead th { text-align: center; font-family: var(--yazi-es); padding-bottom: var(--b-2); }
+  .mm__tablo thead th small { display: block; font-size: var(--boy-kucuk); opacity: 0.8; }
+  .mm__tablo abbr { text-decoration: none; color: var(--renk-murekkep); font-weight: 600; }
+  .mm__is-baslik { text-align: left !important; }
+  .mm__tablo tbody th { text-align: left; padding-right: var(--b-3); color: var(--renk-murekkep); white-space: nowrap; }
+  .mm__tablo td { height: 2.5rem; min-width: 4.5rem; border-radius: var(--r-control); background: var(--renk-kum); transition: background-color var(--sure-uzun) var(--egri); }
+  .mm__tablo td.dolu { background: var(--renk-yesil-koyu); }
+  :global(html[data-js] .belir:not(.belir--gorundu)) .mm__tablo td.dolu { background: var(--renk-kum); }
+  :global(html[data-js]) .mm__tablo td.dolu { transition-delay: calc(var(--s) * var(--sure-sira)); }
+  .mm__tablo tbody tr:hover th { color: var(--renk-yesil-koyu); }
+  .mm__anahtar { list-style: none; padding: 0; margin: var(--b-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--b-2) var(--b-5); font-size: var(--boy-kucuk); color: var(--renk-soluk); }
+  .mm__anahtar span { font-family: var(--yazi-es); color: var(--renk-murekkep); margin-right: var(--b-2); }
+</style>

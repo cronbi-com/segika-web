@@ -1,0 +1,80 @@
+---
+// Yatay akordeon. Masaüstünde fare üzerine gelince panel genişler.
+// Telefonda paneller alt alta durur ve dokununca açılır.
+// Sektör panelleri ve iş ortaklığı sayfaları bu bileşeni kullanır.
+import CizgiSekil from './CizgiSekil.astro';
+interface Props { paneller: readonly { ad: string; metin: string; cizim: string }[]; etkin?: number; kimlik?: string }
+const { paneller, etkin = 1, kimlik = 'ya' } = Astro.props;
+const renkler = ['c', 'm', 'y', 'r', 'g', 'b', 'turuncu', 'mor'];
+---
+<div class="ya" data-yatay-akordeon>
+  {paneller.map((s, i) => (
+    <article class={`ya__panel ya__panel--${renkler[i % renkler.length]}`} data-etkin={i === etkin ? '' : undefined}>
+      <button class="ya__dugme" type="button" aria-expanded={i === etkin ? 'true' : 'false'} aria-controls={`${kimlik}-${i}`}>
+        <span class="ya__no">{String(i + 1).padStart(2, '0')}</span>
+        <span class="ya__ad">{s.ad}</span>
+      </button>
+      <div class="ya__icerik" id={`${kimlik}-${i}`} aria-hidden={i === etkin ? undefined : 'true'}>
+        <div class="ya__ic">
+          <CizgiSekil tur={s.cizim as any} boyut={96} />
+          <p>{s.metin}</p>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .ya { display: grid; gap: var(--b-2); margin-bottom: var(--b-4); }
+  .ya__panel { --p-zemin: var(--pastel-c); --p-yazi: var(--renk-murekkep); position: relative; overflow: hidden; border-radius: var(--r-panel); background: var(--p-zemin); color: var(--p-yazi); }
+  .ya__panel--c { --p-zemin: var(--pastel-c); }
+  .ya__panel--m { --p-zemin: var(--pastel-m); }
+  .ya__panel--y { --p-zemin: var(--pastel-y); }
+  .ya__panel--r { --p-zemin: var(--pastel-r); }
+  .ya__panel--g { --p-zemin: var(--pastel-g); }
+  .ya__panel--b { --p-zemin: var(--pastel-b); }
+  .ya__panel--turuncu { --p-zemin: var(--pastel-turuncu); }
+  .ya__panel--mor { --p-zemin: var(--pastel-mor); }
+  .ya__dugme { display: flex; align-items: center; gap: var(--b-3); width: 100%; min-height: 3.5rem; padding: var(--b-3) var(--b-4); border: 0; background: none; color: inherit; font: inherit; font-weight: 600; font-size: var(--boy-orta); text-align: left; cursor: pointer; }
+  .ya__no { font-family: var(--yazi-es); font-size: var(--boy-kucuk); opacity: 0.8; }
+  .ya__icerik { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--sure-orta) var(--egri); }
+  .ya__ic { min-height: 0; overflow: hidden; padding-inline: var(--b-4); }
+  .ya__panel[data-etkin] .ya__icerik { grid-template-rows: 1fr; }
+  .ya__panel[data-etkin] .ya__ic { padding-bottom: var(--b-4); }
+  .ya__icerik :global(.cs) { opacity: 0.9; }
+  .ya__icerik p { margin: var(--b-3) 0 0; font-size: var(--boy-orta); max-width: 26rem; }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .ya { display: flex; height: 26rem; gap: var(--b-3); }
+    .ya__panel { flex: 1 1 0; min-width: 0; transition: flex-grow var(--sure-uzun) var(--egri); }
+    .ya__panel[data-etkin] { flex-grow: 5; }
+    .ya__dugme { position: absolute; inset: 0; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: var(--b-5); }
+    .ya__panel:not([data-etkin]) .ya__ad { writing-mode: vertical-rl; transform: rotate(180deg); }
+    .ya__icerik { position: absolute; inset: 0; display: block; pointer-events: none; opacity: 0; transition: opacity var(--sure-orta) var(--egri); }
+    .ya__ic { height: 100%; display: flex; flex-direction: column; justify-content: space-between; overflow: visible; padding: var(--b-6) var(--b-6) 7.5rem; }
+    .ya__panel[data-etkin] .ya__icerik { opacity: 1; }
+    .ya__panel[data-etkin] .ya__ic { padding-bottom: 7.5rem; }
+    .ya__ic p { max-width: 26rem; min-width: 16rem; }
+    .ya__icerik p { font-size: var(--boy-buyuk); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-yatay-akordeon]').forEach((kok) => {
+    const paneller = [...kok.querySelectorAll<HTMLElement>('.ya__panel')];
+    const genis = window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)');
+    const ac = (hedef: HTMLElement) => {
+      paneller.forEach((p) => {
+        const acik = p === hedef;
+        p.toggleAttribute('data-etkin', acik);
+        p.querySelector('button')!.setAttribute('aria-expanded', String(acik));
+        const icerik = p.querySelector('.ya__icerik')!;
+        acik ? icerik.removeAttribute('aria-hidden') : icerik.setAttribute('aria-hidden', 'true');
+      });
+    };
+    paneller.forEach((p) => {
+      p.querySelector('button')!.addEventListener('click', () => ac(p));
+      p.addEventListener('pointerenter', (e) => { if (genis.matches && e.pointerType === 'mouse') ac(p); });
+    });
+  });
+</script>

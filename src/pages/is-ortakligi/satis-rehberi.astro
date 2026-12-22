@@ -1,0 +1,148 @@
+---
+// Satış rehberi: ortağın müşteriye söyleyeceği sözler. Kaynak: src/data/satis-rehberi.ts (19ekim değer önerisi).
+import Taban from '../../layouts/Taban.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import Ikon from '../../components/Ikon.astro';
+import CizgiSekil from '../../components/CizgiSekil.astro';
+import KelimeBaslik from '../../components/KelimeBaslik.astro';
+import Adimlar from '../../components/Adimlar.astro';
+import Matris from '../../components/Matris.astro';
+import SeritKartlar from '../../components/SeritKartlar.astro';
+import SimgeKartlari from '../../components/SimgeKartlari.astro';
+import { ortakNokta, ilkOtuzSaniye, gucluSozler, aliciKolonlari, sozMatrisi, baslangicKartlari, demeyin } from '../../data/satis-rehberi';
+import { olcekKaynagi } from '../../data/site';
+---
+<Taban baslik="Satış rehberi | İş ortaklığı" aciklama="Segika iş ortakları için satış rehberi. Müşterinize ne söyleyeceğinizi, hangi sözün kime uyduğunu ve hangi sözü söylemeyeceğinizi okuyun.">
+  <SayfaBasi baslik="Müşterinize ne söylersiniz?" giris={ortakNokta} etiket="Satış rehberi" yollar={[{ ad: 'İş ortaklığı', yol: '/is-ortakligi/' }]}>
+    <a class="dugme dugme--ana dugme--buyuk" href="#sozler">Hazır sözleri okuyun<Ikon ad="ok" /></a>
+  </SayfaBasi>
+
+  <section class="bolum sr-ton--acik" aria-labelledby="otuz-baslik">
+    <div class="kap sr-iki">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">İlk 30 saniye</p>
+        <KelimeBaslik id="otuz-baslik" metin="Görüşmeyi *beş* cümleyle açın." />
+        <p>Önce soru sorun. Sonra parayı, günlük derdi ve güveni söyleyin. En sonda randevu isteyin.</p>
+        <CizgiSekil tur="megafon" boyut={120} />
+      </div>
+      <Adimlar adimlar={ilkOtuzSaniye} />
+    </div>
+  </section>
+
+  <section class="bolum sr-ton--serin" id="sozler" aria-labelledby="soz-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Dokuz güçlü söz</p>
+        <KelimeBaslik id="soz-baslik" metin="Her sözün arkasında Segika’nın bir *sayısı* var." />
+        <p>Her kartta müşteriye söyleyeceğiniz söz yazar. Altında sözün dayandığı güç yazar.</p>
+      </div>
+      <ul class="sr-sozler" role="list">
+        {gucluSozler.map((g, i) => (
+          <li class={`sr-soz sr-soz--${g.ton}`}>
+            <div class="sr-soz__ust">
+              <span class="sr-etiket"><Ikon ad={g.ikon} boyut={16} />{g.etiket}</span>
+              <span class="sr-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}.</span>
+            </div>
+            <h3>{g.baslik}</h3>
+            <p class="sr-soz__metin">{g.soz}</p>
+            <p class="sr-soz__guc"><strong>Dayandığı güç:</strong> {g.guc}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="kaynak">Sayıların kaynağı: {olcekKaynagi}</p>
+    </div>
+  </section>
+
+  <section class="bolum bolum--beyaz" aria-labelledby="kime-baslik">
+    <div class="kap belir">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Hangi söz kime</p>
+        <h2 id="kime-baslik">Sözü <span class="gecis-yazi">dinleyene</span> göre seçin.</h2>
+        <p>Soldaki sütunda sözü bulun. Dolu kutu, sözün uyduğu kişiyi gösterir.</p>
+      </div>
+      <Matris baslik="Sözlerin uyduğu müşteri tipleri" satirBasligi="Söz" kolonlar={aliciKolonlari} satirlar={sozMatrisi} dolu="bu söz uyar" bos="bu söz öncelikli değil" />
+    </div>
+  </section>
+
+  <section class="bolum sr-ton--orta" aria-labelledby="baslangic-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Nereden başlanır</p>
+        <h2 id="baslangic-baslik">Herkesin <span class="gecis-yazi">derdi</span> ayrıdır.</h2>
+        <p>Görüşmeye karşınızdaki kişinin en çok uğraştığı işle başlayın.</p>
+      </div>
+      <SeritKartlar kartlar={baslangicKartlari} />
+    </div>
+  </section>
+
+  <section class="bolum sr-ton--sicak" aria-labelledby="demeyin-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Söz sınırı</p>
+        <h2 id="demeyin-baslik">Kesin söz <span class="gecis-yazi">vermeyin</span>.</h2>
+        <p>Teşvik tutarı çalışana ve döneme göre değişir. Bu yüzden garanti cümlesi kurmayın.</p>
+      </div>
+      <ul class="sr-demeyin" role="list">
+        {demeyin.map((d) => (
+          <li>
+            <div class="sr-demeyin__yan sr-demeyin__yan--yanlis"><span class="rozet rozet--uyari">Böyle demeyin</span><p>{d.yanlis}</p></div>
+            <div class="sr-demeyin__yan"><span class="rozet rozet--iyi">Böyle deyin</span><p>{d.dogru}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum sr-ton--acik" aria-labelledby="devam-baslik">
+    <div class="kap">
+      <div class="bolum-baslik"><h2 id="devam-baslik">Sıradaki adım</h2></div>
+      <SimgeKartlari kartlar={[
+        { ad: 'Kazanç planı', ikon: 'hesap', yol: '/is-ortakligi/kazanc-plani/', metin: 'Müşteri sayınızı seçin. Seviyenizi ve kazancınızı görün.', bag: 'Hesaplayın' },
+        { ad: 'Fiyatlar', ikon: 'rapor', yol: '/program-ozellikleri/fiyatlandirma/', metin: 'Müşteriniz fiyat sorarsa bu sayfayı gösterin. Fiyat herkes için aynıdır.', bag: 'Fiyatları görün' },
+        { ad: 'Kurallar ve güvence', ikon: 'kalkan', yol: '/is-ortakligi/kurallar/', metin: 'Fiyat, ödeme, teşvik ve veri kurallarını okuyun.', bag: 'Kuralları okuyun' },
+      ]} />
+    </div>
+  </section>
+</Taban>
+
+<style>
+  .sr-ton--acik { background: var(--ton-acik); }
+  .sr-ton--serin { background: var(--ton-serin); scroll-margin-top: 6rem; }
+  .sr-ton--orta { background: var(--ton-orta); }
+  .sr-ton--sicak { background: var(--ton-sicak); }
+  .sr-iki { display: grid; gap: var(--b-5); }
+  .sr-iki .bolum-baslik { margin-bottom: 0; color: var(--renk-turkuaz); }
+  .sr-iki .bolum-baslik :global(.cs) { margin-top: var(--b-5); }
+  @media (min-width: 64rem) { .sr-iki { grid-template-columns: 1fr 1.4fr; gap: var(--b-7); align-items: start; } .sr-iki .bolum-baslik { position: sticky; top: 6rem; } }
+
+  /* Söz kartları: istatistik panosundaki pastel kart dili. */
+  .sr-sozler { display: grid; gap: var(--b-3); margin: 0 0 var(--b-4); padding: 0; list-style: none; }
+  @media (min-width: 40rem) { .sr-sozler { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .sr-sozler { grid-template-columns: repeat(3, 1fr); } }
+  .sr-soz { display: flex; flex-direction: column; gap: var(--b-3); min-width: 0; padding: var(--b-5); border-radius: var(--r-panel); background: var(--ton); color: var(--renk-gece); transition: transform var(--sure-orta) var(--egri), box-shadow var(--sure-orta) var(--egri); }
+  .sr-soz--c { --ton: var(--pastel-c); }
+  .sr-soz--m { --ton: var(--pastel-m); }
+  .sr-soz--y { --ton: var(--pastel-y); }
+  .sr-soz--r { --ton: var(--pastel-r); }
+  .sr-soz--g { --ton: var(--pastel-g); }
+  .sr-soz--b { --ton: var(--pastel-b); }
+  .sr-soz--turuncu { --ton: var(--pastel-turuncu); }
+  .sr-soz--mor { --ton: var(--pastel-mor); }
+  @media (hover: hover) { .sr-soz:hover { transform: translateY(-4px); box-shadow: var(--golge-2); } }
+  .sr-soz__ust { display: flex; justify-content: space-between; align-items: center; gap: var(--b-2); margin-bottom: var(--b-3); }
+  .sr-etiket { display: inline-flex; gap: var(--b-1); align-items: center; padding: var(--b-1) var(--b-3); border-radius: var(--r-tam); background: var(--renk-yuzey); font-size: var(--boy-kucuk); font-weight: 700; box-shadow: var(--golge-1); }
+  .sr-no { font-family: var(--yazi-es); font-size: var(--boy-kucuk); }
+  .sr-soz h3 { margin: 0; font-size: var(--boy-buyuk); }
+  .sr-soz__metin { margin: 0; font-size: var(--boy-orta); }
+  .sr-soz__guc { margin: auto 0 0; padding-top: var(--b-3); border-top: 1px solid color-mix(in srgb, var(--renk-gece) 18%, transparent); color: var(--renk-murekkep); }
+
+  /* Böyle demeyin, böyle deyin: tek beyaz şerit, satırlar ince ayraçla ayrılır. */
+  .sr-demeyin { display: grid; margin: 0; padding: 0; list-style: none; border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+  .sr-demeyin li { display: grid; }
+  .sr-demeyin li + li { border-top: var(--cizgi); }
+  .sr-demeyin__yan { display: grid; gap: var(--b-2); justify-items: start; padding: var(--b-5); }
+  .sr-demeyin__yan p { margin: 0; font-size: var(--boy-orta); color: var(--renk-murekkep); }
+  .sr-demeyin__yan--yanlis p { color: var(--renk-soluk); text-decoration: line-through; text-decoration-color: var(--renk-uyari-yazi); }
+  @media (min-width: 48rem) { .sr-demeyin li { grid-template-columns: 1fr 1fr; } .sr-demeyin__yan + .sr-demeyin__yan { border-left: var(--cizgi); } }
+  @media (max-width: 47.99rem) { .sr-demeyin__yan + .sr-demeyin__yan { padding-top: 0; } }
+</style>

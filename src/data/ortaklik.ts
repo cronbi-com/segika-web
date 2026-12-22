@@ -4,8 +4,9 @@
 // - src/data/politikalar/segika/{cozum,tavsiye,elci,kadrolu,oncu}.ts: görev, sınır ve adımlar
 // - brosur/segika/metin.md: Segika'nın taahhütleri ve süreç
 //
-// Kural: Mali müşavir ve İK ortaklarına komisyon ya da kazanç sözü yazılmaz.
-// cozum.ts meslek kuralları hukuken incelenene kadar bunu yasaklar.
+// Kazanç planı: kullanıcı 22 Aralık 2026 Salı günü oranların sitede açık yazılmasına karar verdi.
+// Oranlar src/data/kazanc-plani.ts dosyasındadır ve yalnız kazanç planı sayfasında hesaplanır.
+// Mali müşavir, avukat ve OSGB için plan meslek kurallarına uygunluk yazılı bildirilince geçerlidir (cozum.ts).
 // Kazanç garantisi yoktur. Ölçülmemiş süre ve geri arama sözü yazılmaz.
 
 export const MESLEK_NOTU = 'Ortaklık modeli meslek kurallarınıza uygunluk incelendikten sonra yazılı bildirilir.';
@@ -106,7 +107,7 @@ export const ortakYollari: OrtakYolu[] = [
     kazanim: [
       'Size özel bir bağlantı ya da kod verilir.',
       'Satışı, kurulumu ve müşteri desteğini Segika yürütür.',
-      'Komisyon oranını pazarlama sorumlusu yazılı bildirir.',
+      'Oranlar kazanç planında açık yazar. Geçerli oranı pazarlama sorumlusu size yazılı da bildirir.',
     ],
     gorev: [
       'Her ticari paylaşımın en başına “Reklam” yazın. Bu zorunludur.',
@@ -186,4 +187,60 @@ export const kariyerRolleri = [
       'Ürün gösterimi yapacaksanız önce eğitimi tamamlarsınız.',
     ],
   },
+];
+
+// Katkı bantları. Kaynak: 19ekim kazancPlani.ts (iki katkı türü) ve KazancPlaniBolumu.tsx metinleri.
+export const katkiBantlari = [
+  { baslik: 'Tanıştırın.', metin: 'Müşteriyi Segika’ya yönlendirirsiniz. Satışı Segika kapatır. Müşteri satın alırsa pay kazanırsınız.', sekil: 'halka' as const },
+  { baslik: 'Satışı kapatın.', metin: 'Ürünü siz gösterirsiniz. Kurulumu ve ilk eğitimi de siz yaparsınız. Payınız %15 ile başlar.', sekil: 'merdiven' as const },
+  { baslik: 'Müşteri kaldıkça kazanın.', metin: 'Müşteri ödemeye devam ederse payınız sürer. Satışı kapatan ortağın payı 48. aya kadar devam eder.', sekil: 'grafik' as const },
+];
+
+// Kimler ortak olur? Her panel bir meslek grubudur. Metinler segika.com özellik sayfalarına ve 19ekim rol kartlarına dayanır.
+export const ortakMeslekleri = [
+  { ad: 'Mali müşavir', metin: 'Birçok işverenin SGK işi sizden geçer. Segika bütün müşterilerinizin teşvikini toplu sorgular.', cizim: 'grafik' },
+  { ad: 'Bordro bürosu', metin: 'Her ay yüzlerce bordro hazırlarsınız. Segika bordro programınıza bağlanır. Aynı veriyi ikinci kez yazmazsınız.', cizim: 'kare' },
+  { ad: 'OSGB', metin: 'İş kazası SGK’ya en geç 3 iş günü içinde bildirilir. Segika yeni kaydı görünce yetkiliye e-posta gönderir.', cizim: 'kalkan' },
+  { ad: 'İK danışmanı', metin: 'Sağlık raporu, kimlik bildirimi ve İŞKUR çizelgesi her ay tekrar eder. Segika bu işleri kendiliğinden yürütür.', cizim: 'iplik' },
+  { ad: 'Muhasebe yazılımı bayisi', metin: 'Müşteriniz Luca, Mikro ya da ETA kullanır. Segika bu programlarla bağlantı kurar.', cizim: 'disli' },
+  { ad: 'İş hukuku avukatı', metin: 'SGK yanlış kullanılan teşviki gecikme cezasıyla geri ister. Segika hatalı teşviki önceden bulur ve gösterir.', cizim: 'dalga' },
+  { ad: 'İçerik üreticisi ve eğitmen', metin: 'İK ve bordro kitlenize Segika’yı kendi bağlantınızla anlatırsınız. Satışı ve desteği Segika yürütür.', cizim: 'megafon' },
+  { ad: 'Segika müşterisi', metin: 'Segika’yı zaten kullanıyorsunuz. Deneyiminizi tanıdığınız bir yöneticiyle paylaşırsınız. Ödülünüz ücretsiz kullanımdır.', cizim: 'cicek' },
+];
+
+// Hangi işi kim yapar? Kaynak: politikalar/segika/{cozum,tavsiye,elci}.ts ve brosur/segika/metin.md.
+export const isBolumuKolonlari = [
+  { kisa: 'ÇÖZ', ad: 'Çözüm ortağı' },
+  { kisa: 'ARK', ad: 'Arkadaşını getir' },
+  { kisa: 'ELÇ', ad: 'Marka elçisi' },
+  { kisa: 'SEG', ad: 'Segika' },
+];
+export const isBolumu = [
+  { ad: 'Müşteriyi tanıştırma', dolu: [true, true, true, false] },
+  { ad: 'İşverenin ihtiyacını konuşma', dolu: [true, false, false, false] },
+  { ad: 'Ürünü örnek veriyle gösterme', dolu: [true, false, false, false] },
+  { ad: 'Fiyat ve teklif', dolu: [false, false, false, true] },
+  { ad: 'Sözleşmeyi hazırlama', dolu: [false, false, false, true] },
+  { ad: 'Kurulum ve ilk eğitim', dolu: [true, false, false, false] },
+  { ad: 'Müşteri desteği', dolu: [true, false, false, false] },
+  { ad: 'Teknik sorun çözümü', dolu: [false, false, false, true] },
+  { ad: 'Tahsilat ve ödeme', dolu: [false, false, false, true] },
+];
+export const isBolumuNotu = 'Arkadaşını getir ve marka elçisi yollarında ürün gösterimini, kurulumu ve müşteri desteğini de Segika yapar.';
+
+// Her yolun kazancı. Çözüm ortağı ve marka elçisi kazanç planını kullanır. Arkadaşını getir yolunun ödülü ücretsiz kullanımdır (tavsiye.ts).
+export const yolKazanci: Record<string, { katki: 'tanistir' | 'kapatir' | null; baslik: string; metin: string }> = {
+  cozum: { katki: 'kapatir', baslik: 'Satışı kapatan ortağın seviyeleri', metin: 'Ürünü siz gösterir ve desteği siz verirsiniz. Bu yüzden satışı kapatma oranları geçerlidir. Kazancınızı Segika’ya fatura keserek alırsınız.' },
+  elci: { katki: 'tanistir', baslik: 'Tanıştıran ortağın seviyeleri', metin: 'Bağlantınızdan gelen müşteri ödeme yaparsa pay kazanırsınız. Satışı Segika kapatır. Bu yüzden tanıştırma oranları geçerlidir.' },
+  tavsiye: { katki: null, baslik: 'Ödülünüz ücretsiz kullanımdır.', metin: 'Yeni müşteri yıllık paket alır ve 60 gün kullanmaya devam ederse Segika ücretsiz kullanımı hesabınıza yazar. Ödül nakit ödeme değildir.' },
+};
+
+// Kurallar sayfası. Yapılmayan işler, yol sınırlarından ve ortak kurallarından derlenir.
+export const yapilmayanlar = [
+  'Fiyat, indirim veya özel paket sözü vermeyin. Fiyat herkes için aynıdır.',
+  'Teşvik tutarı veya kesin tasarruf sözü vermeyin.',
+  'Müşteriden ödeme almayın. Müşteri ödemeyi Segika’ya yapar.',
+  'Gerçek çalışan veya bordro verisini örnek olarak göstermeyin.',
+  'Sahte yorum, satın alınmış başvuru ve toplu özel mesaj kullanmayın.',
+  'Kullanmadığınız bir özelliği kullanmış gibi anlatmayın.',
 ];

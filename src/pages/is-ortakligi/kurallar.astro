@@ -1,0 +1,79 @@
+---
+// İş ortaklığı kuralları. Kaynak: src/data/ortaklik.ts (19ekim deposu, politikalar/segika/*.ts).
+import Taban from '../../layouts/Taban.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import Ikon from '../../components/Ikon.astro';
+import KelimeBaslik from '../../components/KelimeBaslik.astro';
+import AdimBantlari from '../../components/AdimBantlari.astro';
+import SeritKartlar from '../../components/SeritKartlar.astro';
+import SimgeKartlari from '../../components/SimgeKartlari.astro';
+import { ortakYollari, segikaTaahhutleri, ortakKurallari, yapilmayanlar, MESLEK_NOTU } from '../../data/ortaklik';
+import { y } from '../../lib/yol';
+
+const temel = [
+  { baslik: 'Fiyat tektir.', metin: 'Fiyat herkes için aynıdır. Ortak indirim veremez. Müşteri ödemeyi Segika’ya yapar.', sekil: 'kare' as const },
+  { baslik: 'Kesin söz yoktur.', metin: 'Kimse teşvik tutarı için söz vermez. Segika da ortağa kazanç garantisi vermez.', sekil: 'kalkan' as const },
+  { baslik: 'Veri korunur.', metin: 'Gösterimde örnek veri kullanılır. Müşterinin SGK ya da bordro şifresi istenmez.', sekil: 'halka' as const },
+];
+---
+<Taban baslik="Kurallar ve güvence | İş ortaklığı" aciklama="Segika iş ortaklığı kuralları. Fiyat, ödeme, teşvik ve veri kurallarını tek sayfada okuyun. Segika’nın sözleri ve her yolun sınırları burada yazar.">
+  <SayfaBasi baslik="Kurallar ve güvence" giris="Ortaklık kurallarını başvurmadan önce okuyun. Yazılı olmayan söz geçerli değildir." etiket="İş ortaklığı" yollar={[{ ad: 'İş ortaklığı', yol: '/is-ortakligi/' }]}>
+    <a class="dugme dugme--ana dugme--buyuk" href={y('/is-ortakligi/#form')}>Görüşme isteyin<Ikon ad="ok" /></a>
+  </SayfaBasi>
+
+  <section class="bolum kr-ton--acik" aria-labelledby="temel-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Üç temel kural</p>
+        <KelimeBaslik id="temel-baslik" metin="Müşterinizin *güveni* bu üç kurala dayanır." />
+        <p>Bu üç kural her yol için geçerlidir. Kuralın amacı müşterinizi ve sizi korumaktır.</p>
+      </div>
+      <AdimBantlari adimlar={temel} />
+    </div>
+  </section>
+
+  <section class="bolum kr-ton--serin" aria-labelledby="soz-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Karşılıklı sözler</p>
+        <h2 id="soz-baslik">Kim neyin <span class="gecis-yazi">sözünü</span> verir?</h2>
+        <p>Segika’nın sözleri, ortağın kuralları ve yapılmayan işler yan yana yazar.</p>
+      </div>
+      <SeritKartlar kartlar={[
+        { ad: 'Segika’nın sözleri', ozet: 'Segika bu işleri her ortak için yapar.', maddeler: segikaTaahhutleri },
+        { ad: 'Her ortağın kuralları', ozet: 'Bu kurallar bütün yollar için geçerlidir.', maddeler: ortakKurallari },
+        { ad: 'Yapılmayan işler', ozet: 'Bu işleri hiçbir ortak yapmaz.', maddeler: yapilmayanlar },
+      ]} />
+      <p class="kr-not"><strong>Mali müşavir, avukat ve OSGB için not.</strong> {MESLEK_NOTU}</p>
+    </div>
+  </section>
+
+  <section class="bolum bolum--beyaz" aria-labelledby="yol-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Yol bazında</p>
+        <h2 id="yol-baslik">Her yolun kendi <span class="gecis-yazi">sınırı</span> var.</h2>
+        <p>Yolunuzu bulun ve sınırlarını okuyun. Ayrıntılar yol sayfasındadır.</p>
+      </div>
+      <SeritKartlar kartlar={ortakYollari.map((o) => ({ ad: o.ad, ozet: o.kisa + '.', maddeler: o.sinir, yol: o.yol, bag: 'Yolu okuyun' }))} />
+    </div>
+  </section>
+
+  <section class="bolum kr-ton--orta" aria-labelledby="devam-baslik">
+    <div class="kap">
+      <div class="bolum-baslik"><h2 id="devam-baslik">Sıradaki adım</h2></div>
+      <SimgeKartlari kartlar={[
+        { ad: 'Kazanç planı', ikon: 'hesap', yol: '/is-ortakligi/kazanc-plani/', metin: 'Müşteri sayınızı seçin. Seviyenizi ve kazancınızı görün.', bag: 'Hesaplayın' },
+        { ad: 'Satış rehberi', ikon: 'belge', yol: '/is-ortakligi/satis-rehberi/', metin: 'Müşterinize ne söyleyeceğinizi hazır cümlelerle okuyun.', bag: 'Rehberi açın' },
+        { ad: 'Ortaklık görüşmesi', ikon: 'telefon', yol: '/is-ortakligi/#form', metin: 'Formu doldurun. Ortaklık sorumlusu sizinle görüşür.', bag: 'Görüşme isteyin' },
+      ]} />
+    </div>
+  </section>
+</Taban>
+
+<style>
+  .kr-ton--acik { background: var(--ton-acik); }
+  .kr-ton--serin { background: var(--ton-serin); }
+  .kr-ton--orta { background: var(--ton-orta); }
+  .kr-not { max-width: 52rem; margin: var(--b-5) 0 0; padding: var(--b-4) var(--b-5); border-radius: var(--r-panel); background: var(--renk-bilgi-zemin); color: var(--renk-bilgi-yazi); }
+</style>

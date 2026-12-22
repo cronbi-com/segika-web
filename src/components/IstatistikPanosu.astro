@@ -11,6 +11,16 @@ import Sayac from './Sayac.astro';
 import CizgiSekil from './CizgiSekil.astro';
 import KelimeBaslik from './KelimeBaslik.astro';
 
+// Başka sayfa panoyu kendi çerçevesiyle kullanabilir. Sayılar ve kaynak notu değişmez.
+interface Props { ustEtiket?: string; baslik?: string; giris?: string; cagriMetin?: string; cagriDugme?: { ad: string; yol: string } }
+const {
+  ustEtiket = 'Segika’nın kendi sayıları',
+  baslik = 'Bu sayılar SGK’nın değil, *Segika’nın*.',
+  giris = 'Her sayı, Segika’nın bir ayda yaptığı gerçek bir iştir. Bu işleri kendi müşterilerimiz için biz yaptık. Bu ölçekte çalışan SGK yazılımı çok azdır.',
+  cagriMetin = 'her ay Segika kullanıyor. Sıra sizin firmanızda.',
+  cagriDugme = { ad: 'Ücretsiz deneyin', yol: uygulama.kayit },
+} = Astro.props;
+
 type Sekil = 'gunes' | 'kare' | 'cicek' | 'dalga' | 'grafik' | 'disli' | 'iplik' | 'vinc' | 'magaza' | 'kalp' | 'kalkan';
 
 // "40 bin+" gibi bir değeri çubuk boyu için sayıya çevirir.
@@ -50,9 +60,9 @@ const isler: { i: ReturnType<typeof istatistik>; etiket: string; metin: string; 
   <div class="kap">
     <div class="ip__ust">
       <div class="bolum-baslik">
-        <p class="ust-etiket">Segika’nın kendi sayıları</p>
-        <KelimeBaslik id="ip-baslik" metin="Bu sayılar SGK’nın değil, *Segika’nın*." />
-        <p>Her sayı, Segika’nın bir ayda yaptığı gerçek bir iştir. Bu işleri kendi müşterilerimiz için biz yaptık. Bu ölçekte çalışan SGK yazılımı çok azdır.</p>
+        <p class="ust-etiket">{ustEtiket}</p>
+        <KelimeBaslik id="ip-baslik" metin={baslik} />
+        <p>{giris}</p>
       </div>
       <aside class="ip__kaynak" aria-label="Sayıların kaynağı">
         <span class="ip__kaynak-simge" aria-hidden="true"><Ikon ad="belge" boyut={22} /></span>
@@ -129,8 +139,8 @@ const isler: { i: ReturnType<typeof istatistik>; etiket: string; metin: string; 
 
     <div class="ip__cagri">
       <CizgiSekil tur="gunes" boyut={88} />
-      <p><strong>{istatistik('firma').deger} firma</strong> her ay Segika kullanıyor. Sıra sizin firmanızda.</p>
-      <a class="dugme dugme--ana dugme--buyuk" href={uygulama.kayit}>Ücretsiz deneyin<Ikon ad="ok" /></a>
+      <p><strong>{istatistik('firma').deger} firma</strong> {cagriMetin}</p>
+      <a class="dugme dugme--ana dugme--buyuk" href={cagriDugme.yol}>{cagriDugme.ad}<Ikon ad="ok" /></a>
     </div>
   </div>
 </section>

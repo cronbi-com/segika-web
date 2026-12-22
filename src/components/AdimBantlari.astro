@@ -1,7 +1,7 @@
 ---
 // Üç renkli, numaralı adım bandı. Her bantta hareketli bir çizgi çizimi vardır.
 import CizgiSekil from './CizgiSekil.astro';
-interface Props { adimlar: { baslik: string; metin: string; sekil: 'gunes' | 'kare' | 'cicek' }[] }
+interface Props { adimlar: { baslik: string; metin: string; sekil: 'gunes' | 'kare' | 'cicek' | 'grafik' | 'kalkan' | 'merdiven' | 'halka' | 'megafon' | 'dalga' }[] }
 const { adimlar } = Astro.props;
 const zeminler = ['nane', 'gece', 'kum'];
 ---

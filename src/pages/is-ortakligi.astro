@@ -1,86 +1,141 @@
 ---
 // İş ortaklığı programı ana sayfası.
-// Kaynak: src/data/ortaklik.ts (19ekim deposu). Mali müşavir ve İK ortaklarına komisyon sözü yazılmaz.
+// Çerçeve: Segika’nın gücü (kendi işlem sayıları) → ortağın katkısı → ortağın kazancı → yol ve kurallar.
+// Kaynak: src/data/ortaklik.ts ve src/data/kazanc-plani.ts (19ekim deposu).
 import Taban from '../layouts/Taban.astro';
 import Ikon from '../components/Ikon.astro';
 import CizgiSekil from '../components/CizgiSekil.astro';
+import KelimeBaslik from '../components/KelimeBaslik.astro';
 import YoneticiPaneli from '../components/YoneticiPaneli.astro';
+import IstatistikPanosu from '../components/IstatistikPanosu.astro';
+import AdimBantlari from '../components/AdimBantlari.astro';
+import YatayAkordeon from '../components/YatayAkordeon.astro';
+import SeritKartlar from '../components/SeritKartlar.astro';
+import Matris from '../components/Matris.astro';
+import SimgeKartlari from '../components/SimgeKartlari.astro';
 import AdimAyrintili from '../components/AdimAyrintili.astro';
-import OlcekBandi from '../components/OlcekBandi.astro';
 import Sss from '../components/Sss.astro';
 import BasvuruFormu from '../components/BasvuruFormu.astro';
-import { ortakYollari, segikaTaahhutleri, ortakKurallari, ortaklikAdimlari, MESLEK_NOTU } from '../data/ortaklik';
+import { ortakYollari, segikaTaahhutleri, ortakKurallari, ortaklikAdimlari, katkiBantlari, ortakMeslekleri, isBolumu, isBolumuKolonlari, isBolumuNotu, MESLEK_NOTU } from '../data/ortaklik';
+import { katkilar, seviyeAdlari, tl, yuzde } from '../data/kazanc-plani';
+import { istatistik } from '../data/site';
 import { y } from '../lib/yol';
 
+const kapatir = katkilar.kapatir;
+const panelSatirlari = seviyeAdlari.map((ad, i) => ({
+  bas: ad,
+  ad: i === 0 ? 'Başlangıç' : `${tl(kapatir.esikler[i - 1])} ciro`,
+  alt: i === 0 ? 'İlk satıştan itibaren' : 'Aylık ciro eşiği',
+  durum: yuzde(kapatir.oranlar[i]),
+  tur: (i < 2 ? 'iyi' : i === 2 ? 'bilgi' : 'bekliyor') as 'iyi' | 'bilgi' | 'bekliyor',
+}));
 const sorular = [
   { s: 'Ortak olmak için ne gerekir?', c: 'Önce ortaklık sorumlusuyla görüşürsünüz. Size uyan yolu birlikte seçersiniz. Sonra yazılı ortaklık koşulları size iletilir.' },
-  { s: 'Mali müşavirim. Komisyon alabilir miyim?', c: MESLEK_NOTU + ' Mali müşavir, avukat ve OSGB meslek kurallarına bağlıdır. Bu yüzden önce uygunluk incelenir.' },
+  { s: 'Ne kadar kazanırım?', c: 'Kazancınızı satıştaki katkınız ve aylık cironuz belirler. Kazanç planı sayfasında müşteri sayınızı seçin ve örnek hesabı görün. Bu hesap kazanç garantisi değildir.' },
+  { s: 'Mali müşavirim. Pay alabilir miyim?', c: MESLEK_NOTU + ' Mali müşavir, avukat ve OSGB meslek kurallarına bağlıdır. Bu yüzden önce uygunluk incelenir.' },
   { s: 'Fiyatı ben belirleyebilir miyim?', c: 'Hayır. Fiyat herkes için aynıdır. Fiyatı Segika’nın fiyat tablosu belirler. Ortak indirim veremez.' },
   { s: 'Müşteri ödemeyi kime yapar?', c: 'Müşteri ödemeyi Segika’ya yapar. Ortak müşteriden ödeme almaz.' },
-  { s: 'Kazanç garantisi var mı?', c: 'Hayır. Segika ortağa kazanç garantisi vermez. Ödeme yalnız gerçek ve tahsil edilmiş satıştan doğar.' },
   { s: 'Marka elçisi olarak neye dikkat etmeliyim?', c: 'Her ticari paylaşımın en başına “Reklam” yazmalısınız. Sahte yorum ve toplu özel mesaj yasaktır.' },
 ];
-const panelSatirlari = [
-  { bas: '01', ad: 'Firma A', alt: 'Kayıt kabul edildi', durum: 'Sizin kaydınız', tur: 'iyi' as const },
-  { bas: '02', ad: 'Firma B', alt: 'Ürün gösterimi planlandı', durum: 'Takipte', tur: 'bekliyor' as const },
-  { bas: '03', ad: 'Firma C', alt: 'Kurulum tamamlandı', durum: 'Aktif', tur: 'bilgi' as const },
-];
 ---
-<Taban baslik="İş ortaklığı programı" aciklama="Segika iş ortaklığı programı. Çözüm ortağı, arkadaşını getir ve marka elçisi yolları. Müşterinizin SGK işini Segika ile kolaylaştırın.">
+<Taban baslik="İş ortaklığı programı" aciklama="Segika iş ortaklığı programı. Segika’nın gücünü müşterinize götürün. Kazanç planını, ortaklık yollarını ve kuralları tek sayfada görün.">
   <section class="io-kh">
-    <div class="io-kh__cizim" aria-hidden="true"><CizgiSekil tur="cicek" boyut={240} /></div>
+    <div class="io-kh__cizim io-kh__cizim--1" aria-hidden="true"><CizgiSekil tur="halka" boyut={220} /></div>
+    <div class="io-kh__cizim io-kh__cizim--2" aria-hidden="true"><CizgiSekil tur="merdiven" boyut={140} /></div>
     <div class="kap io-kh__ic">
-      <div>
+      <div class="io-kh__metin">
         <p class="ust-etiket">Segika iş ortaklığı programı</p>
         <h1>Müşteriniz teşvik soruyor. <span class="gecis-yazi cizgi-vurgu">Cevap</span> sizde olsun.</h1>
-        <p class="io-giris">Müşterinizi siz tanıyorsunuz. Segika teşvik hesabını ve SGK bildirimlerini otomatik yapar. Birlikte işverene her ay değer sunarız.</p>
+        <p class="io-giris">Segika her ay {istatistik('firma').deger} firmanın SGK işini yürütür. Bu gücü müşterinize siz götürün. Her satışta siz de pay kazanın.</p>
         <div class="dugme-sira">
-          <a class="dugme dugme--ana dugme--buyuk" href="#form">Ortaklık görüşmesi isteyin<Ikon ad="ok" /></a>
-          <a class="dugme dugme--ikincil dugme--buyuk" href="#yollar">Yolları inceleyin</a>
+          <a class="dugme dugme--ana dugme--buyuk" href={y('/is-ortakligi/kazanc-plani/#hesap')}>Kazancınızı hesaplayın<Ikon ad="ok" /></a>
+          <a class="dugme dugme--ikincil dugme--buyuk" href="#form">Görüşme isteyin</a>
         </div>
       </div>
-      <div class="kenar-canli io-panel"><YoneticiPaneli baslik="Ortak kayıtları (örnek veri)" satirlar={panelSatirlari} menu={['Kayıtlar', 'Destek', 'Eğitim']} etkin="Kayıtlar" /></div>
+      <div class="io-kh__gorsel">
+        <div class="kenar-canli io-panel">
+          <YoneticiPaneli baslik="Kazanç seviyeleri (satışı kapatan ortak)" satirlar={panelSatirlari} menu={['Seviyeler', 'Müşteriler', 'Ödemeler']} etkin="Seviyeler" />
+          <div class="io-rozet" aria-hidden="true">
+            <span class="io-rozet__ikon"><Ikon ad="tik" /></span>
+            <span><strong>Seviye açıldı</strong><small>Oranınıza 5 puan eklendi</small></span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="bolum bolum--beyaz" aria-labelledby="neden-baslik">
+  <IstatistikPanosu
+    ustEtiket="Arkanızdaki güç"
+    baslik="Müşterinize *Segika’nın* gücüyle gidin."
+    giris="Her sayı, Segika’nın bir ayda yaptığı gerçek bir iştir. Bu sayılar SGK’nın değil, Segika’nın kendi işlem kayıtlarıdır. Müşterinize bu ölçeği anlatırsınız."
+    cagriMetin="her ay Segika kullanıyor. Sıradaki firma sizin müşteriniz olsun."
+    cagriDugme={{ ad: 'Ortaklık görüşmesi isteyin', yol: '#form' }}
+  />
+
+  <section class="bolum io-ton--acik" aria-labelledby="katki-baslik">
     <div class="kap">
       <div class="bolum-baslik">
-        <p class="ust-etiket">Neden Segika</p>
-        <h2 id="neden-baslik">“Bu yeni çalışan için teşvik alabilir miyiz?”</h2>
-        <p>İşveren bu soruyu her ay bordroyla birlikte sorar. Segika teşvik hesabını dakikalar içinde yapar. Siz bu soruya hazır bir cevapla gidersiniz.</p>
+        <p class="ust-etiket">Nasıl kazanırsınız</p>
+        <KelimeBaslik id="katki-baslik" metin="Ne kadar katkı, o kadar *pay*." />
+        <p>Kazancınızı unvanınız değil, satıştaki katkınız belirler. Üç adım da aynı planın parçasıdır.</p>
       </div>
-      <ul class="io-neden">
-        <li class="belir"><CizgiSekil tur="gunes" boyut={72} /><h3>Mevcut ilişkiniz yeter.</h3><p>Bordrosunu yaptığınız her işveren Segika kullanabilir. Bu işverenleri zaten tanıyorsunuz.</p></li>
-        <li class="belir"><CizgiSekil tur="kare" boyut={72} /><h3>Konuşma her ay kendiliğinden olur.</h3><p>Teşvik sorusunu aylık bordro kapanışında sorabilirsiniz. Ayrı bir satış görüşmesi gerekmez.</p></li>
-        <li class="belir"><CizgiSekil tur="cicek" boyut={72} /><h3>Arkanızda Segika var.</h3><p>Ürünü, fiyat tablosunu ve teklifi Segika hazırlar. Teknik sorunları Segika çözer.</p></li>
-      </ul>
+      <AdimBantlari adimlar={katkiBantlari} />
+      <div class="io-cagri">
+        <CizgiSekil tur="merdiven" boyut={88} />
+        <p><strong>Seviye açıldıkça oran artar.</strong> Satışı kapatan ortağın payı {yuzde(kapatir.oranlar[0])} ile başlar ve {yuzde(kapatir.oranlar[3])} seviyesine çıkar. Bu hesap kazanç garantisi değildir.</p>
+        <a class="dugme dugme--ana dugme--buyuk" href={y('/is-ortakligi/kazanc-plani/')}>Kazanç planını açın<Ikon ad="ok" /></a>
+      </div>
     </div>
   </section>
 
-  <section class="bolum bolum--sik" aria-label="Segika’nın ölçeği"><div class="kap"><OlcekBandi /></div></section>
+  <section class="bolum io-ton--sicak" aria-labelledby="kimler-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Kimler ortak olur</p>
+        <h2 id="kimler-baslik">İşverenin güvendiği kişi <span class="gecis-yazi">sizsiniz</span>.</h2>
+        <p>İşveren SGK sorusunu önce size sorar. Mesleğinizi seçin ve Segika’nın size ne kattığını okuyun.</p>
+      </div>
+      <YatayAkordeon paneller={ortakMeslekleri} etkin={0} kimlik="ortak-meslek" />
+      <p class="kaynak"><strong>Mali müşavir, avukat ve OSGB için not.</strong> {MESLEK_NOTU}</p>
+    </div>
+  </section>
 
-  <section class="bolum" id="yollar" aria-labelledby="yol-baslik">
+  <section class="bolum io-ton--serin" id="yollar" aria-labelledby="yol-baslik">
     <div class="kap">
       <div class="bolum-baslik">
         <p class="ust-etiket">Üç ortaklık yolu</p>
-        <h2 id="yol-baslik">Size uyan yolu seçin.</h2>
+        <h2 id="yol-baslik">Size uyan <span class="gecis-yazi">yolu</span> seçin.</h2>
         <p>Her yolun görevi ve kuralı ayrıdır. Bir yola tıklayın ve ayrıntıları okuyun.</p>
       </div>
-      <ul class="io-yollar">
-        {ortakYollari.map((o, i) => (
-          <li class={`io-yol io-yol--${i} belir`}>
-            <a href={y(o.yol)}>
-              <CizgiSekil tur={o.sekil} boyut={84} />
-              <span class="ust-etiket">{String(i + 1).padStart(2, '0')}. {o.kisa}</span>
-              <h3>{o.ad}</h3>
-              <p>{o.kim}</p>
-              <span class="io-yol__bag">Ayrıntıları okuyun<Ikon ad="ok" boyut={18} /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="io-not"><strong>Mali müşavir ve İK ortakları için not.</strong> {MESLEK_NOTU}</p>
+      <SeritKartlar kartlar={ortakYollari.map((o) => ({ ad: o.ad, ozet: o.kim, maddeler: o.kazanim.slice(0, 3), yol: o.yol }))} />
+    </div>
+  </section>
+
+  <section class="bolum bolum--beyaz" aria-labelledby="is-baslik">
+    <div class="kap belir">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">İş bölümü</p>
+        <h2 id="is-baslik">Hangi işi <span class="gecis-yazi">kim</span> yapar?</h2>
+        <p>Soldaki sütunda işi bulun. Dolu kutu, o işi yapan tarafı gösterir.</p>
+      </div>
+      <Matris baslik="Ortaklık yollarına göre iş bölümü" satirBasligi="İş" kolonlar={isBolumuKolonlari} satirlar={isBolumu} dolu="bu işi yapar" bos="bu işi yapmaz" />
+      <p class="kaynak io-matris-not">{isBolumuNotu}</p>
+    </div>
+  </section>
+
+  <section class="bolum io-ton--orta" aria-label="Ortaklık adımları">
+    <div class="kap"><AdimAyrintili etiket="Nasıl işler" baslik="İlk görüşmeden ilk müşteriye 5 adım." adimlar={ortaklikAdimlari} /></div>
+  </section>
+
+  <section class="bolum io-ton--acik" aria-labelledby="arac-baslik">
+    <div class="kap">
+      <div class="bolum-baslik"><h2 id="arac-baslik">Ortağın çantası</h2><p>Başlamadan önce bu dört sayfayı okuyun.</p></div>
+      <SimgeKartlari kartlar={[
+        { ad: 'Kazanç planı', ikon: 'hesap', yol: '/is-ortakligi/kazanc-plani/', metin: 'Müşteri sayınızı seçin. Seviyenizi ve kazancınızı grafikte görün.', bag: 'Hesaplayın' },
+        { ad: 'Satış rehberi', ikon: 'belge', yol: '/is-ortakligi/satis-rehberi/', metin: 'Müşterinize ne söyleyeceğinizi hazır cümlelerle okuyun.', bag: 'Rehberi açın' },
+        { ad: 'Kurallar ve güvence', ikon: 'kalkan', yol: '/is-ortakligi/kurallar/', metin: 'Fiyat, ödeme, teşvik ve veri kurallarını okuyun.', bag: 'Kuralları okuyun' },
+        { ad: 'Segika’da kariyer', ikon: 'insan', yol: '/kariyer/', metin: 'Kadrolu satış uzmanı ve öncü satış ortağı rollerini okuyun.', bag: 'Rolleri okuyun' },
+      ]} />
     </div>
   </section>
 
@@ -99,55 +154,46 @@ const panelSatirlari = [
     </div>
   </section>
 
-  <section class="bolum bolum--sik" aria-label="Ortaklık adımları">
-    <div class="kap"><AdimAyrintili etiket="Nasıl işler" baslik="İlk görüşmeden ilk müşteriye 5 adım." adimlar={ortaklikAdimlari} /></div>
-  </section>
+  <section class="bolum bolum--beyaz" aria-labelledby="sss-baslik"><div class="kap io-sss"><h2 id="sss-baslik">Ortaklık hakkında sorular</h2><Sss sorular={sorular} ad="ortak-sss" /></div></section>
 
-  <section class="bolum bolum--beyaz" aria-labelledby="kariyer-baslik">
-    <div class="kap io-kariyer">
-      <div>
-        <p class="ust-etiket">Kariyer</p>
-        <h2 id="kariyer-baslik">Segika ekibinde çalışmak ister misiniz?</h2>
-        <p>Kadrolu satış uzmanı ve öncü satış ortağı rollerini okuyun.</p>
-      </div>
-      <a class="dugme dugme--ikincil dugme--buyuk" href={y('/kariyer/')}>Kariyer sayfası<Ikon ad="ok" /></a>
-    </div>
-  </section>
-
-  <section class="bolum" aria-labelledby="sss-baslik"><div class="kap io-sss"><h2 id="sss-baslik">Ortaklık hakkında sorular</h2><Sss sorular={sorular} ad="ortak-sss" /></div></section>
-
-  <section class="bolum bolum--sik" id="form"><div class="kap io-form"><BasvuruFormu kaynak="is-ortakligi" baslik="Ortaklık görüşmesi isteyin." aciklama="Bilgilerinizi bırakın. Ortaklık sorumlusu sizinle görüşür. Size uyan yolu birlikte seçersiniz." /></div></section>
+  <section class="bolum io-ton--serin" id="form"><div class="kap io-form"><BasvuruFormu kaynak="is-ortakligi" baslik="Ortaklık görüşmesi isteyin." aciklama="Bilgilerinizi bırakın. Ortaklık sorumlusu sizinle görüşür. Size uyan yolu birlikte seçersiniz." /></div></section>
 </Taban>
 
 <style>
-  .io-kh { position: relative; overflow: hidden; padding-block: var(--b-6) var(--b-8); background: radial-gradient(100% 80% at 100% 0%, var(--renk-nane) 0%, transparent 60%), var(--renk-zemin); }
-  .io-kh__cizim { position: absolute; right: -60px; bottom: -60px; color: var(--renk-turkuaz); opacity: 0.25; }
+  .io-kh { position: relative; overflow: hidden; padding-block: var(--b-6) var(--b-8); background: radial-gradient(120% 80% at 85% 10%, var(--renk-nane) 0%, transparent 60%), var(--renk-zemin); }
+  .io-kh__cizim { position: absolute; color: var(--renk-turkuaz); opacity: 0.35; pointer-events: none; }
+  .io-kh__cizim--1 { right: -60px; bottom: -40px; }
+  .io-kh__cizim--2 { left: -30px; top: 30%; color: var(--renk-yesil); opacity: 0.25; }
   .io-kh__ic { position: relative; display: grid; gap: var(--b-7); align-items: center; }
+  .io-kh__metin { min-width: 0; }
   .io-kh h1 { font-size: clamp(2.4rem, 1.3rem + 5vw, 5rem); line-height: 1; }
   .io-giris { font-size: var(--boy-buyuk); color: var(--renk-soluk); max-width: 36rem; margin-bottom: var(--b-5); }
-  .io-panel { border-radius: var(--r-shell); }
-  @media (min-width: 64rem) { .io-kh__ic { grid-template-columns: 1.15fr 1fr; } }
-  .io-neden { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-4); }
-  .io-neden li { display: flex; flex-direction: column; gap: var(--b-2); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); color: var(--renk-turkuaz-koyu); }
-  .io-neden h3 { margin: 0; color: var(--renk-murekkep); font-size: var(--boy-buyuk); }
-  .io-neden p { margin: 0; color: var(--renk-soluk); }
-  .io-yollar { list-style: none; margin: 0 0 var(--b-5); padding: 0; display: grid; gap: var(--b-4); }
-  @media (min-width: 64rem) { .io-neden, .io-yollar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .io-yol a { display: flex; flex-direction: column; gap: var(--b-3); height: 100%; padding: var(--b-6); border-radius: var(--r-panel); text-decoration: none; transition: transform var(--sure-orta) var(--egri), box-shadow var(--sure-orta) var(--egri); }
-  .io-yol a:hover { transform: translateY(-3px); box-shadow: var(--golge-3); }
-  .io-yol--0 a { background: var(--renk-nane); color: var(--renk-murekkep); }
-  .io-yol--1 a { background: var(--renk-gece); color: var(--renk-gece-yazi); --renk-odak: var(--renk-odak-gece); }
-  .io-yol--2 a { background: var(--renk-turkuaz-koyu); color: var(--renk-yuzey); --renk-odak: var(--renk-odak-gece); }
-  .io-yol--1 .ust-etiket, .io-yol--2 .ust-etiket { color: var(--renk-nane); }
-  .io-yol h3 { margin: 0; font-size: var(--boy-baslik-3); }
-  .io-yol p { margin: 0; opacity: 0.9; }
-  .io-yol__bag { display: inline-flex; align-items: center; gap: var(--b-1); margin-top: auto; font-weight: 600; }
-  .io-not { max-width: 52rem; padding: var(--b-4) var(--b-5); border-radius: var(--r-panel); background: var(--renk-bilgi-zemin); color: var(--renk-bilgi-yazi); }
+  .io-kh__gorsel { position: relative; min-width: 0; }
+  @media (min-width: 64rem) { .io-kh__gorsel { padding-bottom: var(--b-7); } }
+  .io-panel { position: relative; border-radius: var(--r-shell); }
+  .io-rozet { position: relative; display: flex; width: fit-content; margin-top: var(--b-3); gap: var(--b-3); align-items: center; padding: var(--b-3) var(--b-4); border-radius: var(--r-panel); background: var(--renk-gece); color: var(--renk-gece-yazi); box-shadow: var(--golge-3); }
+  .io-rozet small { display: block; color: var(--renk-gece-soluk); font-size: var(--boy-kucuk); }
+  .io-rozet__ikon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-control); background: var(--renk-yesil); color: var(--renk-gece); }
+  @media (prefers-reduced-motion: no-preference) {
+    .io-rozet { animation: io-yuz calc(var(--sure-dongu) / 1.5) var(--egri) infinite alternate; }
+  }
+  @keyframes io-yuz { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+  @media (min-width: 64rem) {
+    .io-kh { padding-block: var(--b-8) var(--b-9); }
+    .io-kh__ic { grid-template-columns: 1.1fr 1fr; }
+    .io-rozet { position: absolute; left: -2.5rem; bottom: -2.75rem; margin-top: 0; }
+  }
+  .io-ton--acik { background: var(--ton-acik); }
+  .io-ton--serin { background: var(--ton-serin); scroll-margin-top: 6rem; }
+  .io-ton--sicak { background: var(--ton-sicak); }
+  .io-ton--orta { background: var(--ton-orta); }
+  /* Çağrı: istatistik panosundaki kum bant. */
+  .io-cagri { display: grid; gap: var(--b-4); justify-items: start; margin-top: var(--b-6); padding: var(--b-6); border-radius: var(--r-panel); background: var(--renk-kum); color: var(--renk-gece); }
+  .io-cagri p { margin: 0; font-size: var(--boy-buyuk); }
+  @media (min-width: 64rem) { .io-cagri { grid-template-columns: auto 1fr auto; align-items: center; } }
+  .io-matris-not { margin-top: var(--b-4); }
   .io-sozler { display: grid; gap: var(--b-7); }
   @media (min-width: 64rem) { .io-sozler { grid-template-columns: 1fr 1fr; } }
-  .io-kariyer { display: flex; flex-wrap: wrap; gap: var(--b-5); align-items: center; justify-content: space-between; }
-  .io-kariyer h2 { margin-bottom: var(--b-2); }
-  .io-kariyer p { margin: 0; color: var(--renk-soluk); }
-  .io-sss { max-width: 52rem; display: grid; gap: var(--b-4); }
+  .io-sss h2 { margin-bottom: var(--b-5); }
   .io-form { max-width: 44rem; }
 </style>

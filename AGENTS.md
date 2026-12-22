@@ -15,7 +15,6 @@ Bu dosya bu depoda çalışan herkes içindir. Ajanlar da bu dosyaya uyar.
 - Arayüz kuralları `README.md` dosyasında yazar. `scripts/ui-kapisi.mjs` bu kuralları denetler.
 - Bütün denetimleri `npm run verify` komutu çalıştırır.
 - Kaynaklar ve doğrulama notları `docs/kaynaklar-ve-dogrulama.md` dosyasındadır.
-- Mali müşavir ve İK ortaklarına komisyon ya da kazanç sözü yazılmaz. Ayrıntı `src/data/ortaklik.ts` dosyasındadır.
 
 ## Yarıçap sistemi
 
@@ -50,3 +49,15 @@ Bu dosya bu depoda çalışan herkes içindir. Ajanlar da bu dosyaya uyar.
 - E-postadaki sayılar yalnız `src/data/site.ts` dosyasından gelir. Sayı kullanan e-posta kaynak notunu da taşır.
 - Kimlik bildirimi için otel sözü yazılmaz. Bu kural e-posta metinlerinde de geçerlidir.
 - Şablon gerçek posta programlarında denenmeden “bütün programlarda doğru görünür” denmez.
+
+## İş ortaklığı sayfaları
+
+- Kullanıcı 22 Aralık 2026 Salı günü kazanç oranlarının sitede açık yazılmasına karar verdi. Bu karar eski “komisyon yazılmaz” kuralının yerine geçer.
+- Oranlar yalnız `src/data/kazanc-plani.ts` dosyasından gelir. Sayfaya elle oran yazılmaz. Kaynak 19ekim deposundaki Segika kazanç planıdır.
+- Oran geçen her sayfada iki not durur. Birinci not kazanç garantisi olmadığını söyler. İkinci not mali müşavir, avukat ve OSGB için meslek kuralı notudur (`MESLEK_NOTU`).
+- Arkadaşını getir yolunun ödülü ücretsiz kullanımdır. Bu yola nakit pay yazılmaz.
+- Oyunlaştırma planın kendi kuralıdır: seviyeler aylık ciroyla açılır. Puan, sıralama tablosu ve çekiliş kullanılmaz.
+- Sayfalar ana sayfanın bileşen diliyle kurulur. Ortak bileşenler şunlardır: `SeritKartlar`, `YatayAkordeon`, `Matris`, `SimgeKartlari`, `AdimBantlari` ve `IstatistikPanosu`.
+- Grafikler ECharts ile çizilir. Kütüphane yalnız kazanç planı sayfasında ve bölüm ekrana yaklaşınca yüklenir.
+- 19ekim deposundaki tanıtım dosyaları siteden indirilmez. Bu, kullanıcının 22 Aralık 2026 Salı günkü kararıdır.
+- Satış rehberindeki sözler `src/data/satis-rehberi.ts` dosyasındadır. Sayılar `src/data/site.ts` dosyasından gelir.

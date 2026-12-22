@@ -6,6 +6,7 @@ const sayfalar = [
   'kategori/sgk-tesvikleri/', 'iletisim/', 'is-ortakligi/', 'kampanya/tesvik/', 'kampanya/otomasyon/', 'kampanya/saglik-raporu/',
   'danismanlik-hizmetleri/', 'hakkimizda/', 'program-ozellikleri/tanitim-videolari-ve-brosur/',
   'is-ortakligi/cozum-ortagi/', 'is-ortakligi/arkadasini-getir/', 'is-ortakligi/marka-elcisi/', 'kariyer/',
+  'is-ortakligi/kazanc-plani/', 'is-ortakligi/satis-rehberi/', 'is-ortakligi/kurallar/',
   'portfolio-items/ab-turkiye-lideri/', 'duyurular/page/4/', 'cerez-politikasi-ab/',
   'sgk-isveren-rehberi/sgk-rehberi/', 'kurallar/gizlilik-politikasi/',
   'blog/', 'blog/tum-yazilar/', 'blog/kategori/isg/', 'blog/isveren-sirket-nasil-kurulur/', 'wiki/', 'wiki/tum-maddeler/', 'wiki/isten-cikis-kodu-03/', 'mailing/',

@@ -89,13 +89,15 @@ test('hareketi durdur düğmesi hiçbir yerde yoktur, hareket azaltılınca dön
   expect(await page.locator('.ls__iz').first().evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
 });
 
-// Mali müşavir ve İK ortaklarına komisyon ya da kazanç sözü yazılmaz (19ekim, cozum.ts).
-test('çözüm ortağı sayfası komisyon oranı ve kazanç sözü içermez', async ({ page }) => {
-  for (const yol of ['is-ortakligi/', 'is-ortakligi/cozum-ortagi/']) {
+// Kazanç oranları kazanç planından gelir (kullanıcı kararı, 22 Aralık 2026 Salı).
+// Oran geçen her sayfada meslek notu ve kazanç garantisi olmadığı da yazar.
+test('kazanç oranı geçen sayfalar meslek notunu ve garanti notunu taşır', async ({ page }) => {
+  for (const yol of ['is-ortakligi/', 'is-ortakligi/cozum-ortagi/', 'is-ortakligi/kazanc-plani/']) {
     await page.goto(yol);
     const metin = await page.locator('main').innerText();
     expect(metin).toContain('Ortaklık modeli meslek kurallarınıza uygunluk incelendikten sonra yazılı bildirilir.');
-    expect(metin).not.toMatch(/%\s?\d|\d\s?%|48 aya|kazanç getirir/);
+    expect(metin).toMatch(/kazanç garantisi/i);
+    expect(metin).not.toMatch(/garantili kazanç|kazanç getirir|kesin kazan/i);
   }
 });
 
@@ -188,9 +190,9 @@ test('şeritteki bütün kutular aynı zemini kullanır ve marka olmayanlarda si
 
 test('sayı sayacı gerçek değeri ekran okuyucuya verir', async ({ page }) => {
   await page.goto('is-ortakligi/');
-  await expect(page.locator('.ob__oge dd .sayac__gercek').first()).toHaveText('650 milyon TL+');
-  await page.locator('.ob__liste').scrollIntoViewIfNeeded();
-  await expect(page.locator('.ob__oge [data-sayac-kopya]').first()).toHaveText('650', { timeout: 4000 });
+  await expect(page.locator('.ip__deger .sayac__gercek').first()).toHaveText('650 milyon TL+');
+  await page.locator('.ip__izgara').first().scrollIntoViewIfNeeded();
+  await expect(page.locator('.ip__deger [data-sayac-kopya]').first()).toHaveText('650', { timeout: 4000 });
 });
 
 test('telif yılı güncel yıldır ve çalışma saatleri en alt katmandadır', async ({ page }) => {

@@ -1,0 +1,327 @@
+---
+// Kazanç hesabı: ortak katkısını, paketi ve müşteri sayısını seçer. Seviye, oran ve kazanç hemen değişir.
+// Oyunlaştırma planın kendi kuralıdır: seviyeler aylık ciroyla açılır. Puan, sıralama ve çekiliş yoktur.
+// Değerler yalnız tarayıcıda hesaplanır. Sunucuya veri gitmez.
+// Grafikler ECharts ile çizilir. Kütüphane, bölüm ekrana yaklaşınca yüklenir.
+import Ikon from './Ikon.astro';
+import CizgiSekil from './CizgiSekil.astro';
+import { katkilar, hesapla, hesapPaketleri, seviyeAdlari, tl, yuzde, HESAP_CALISAN, type Katki } from '../data/kazanc-plani';
+
+interface Props { katki?: Katki; musteri?: number }
+const { katki: ilkKatki = 'kapatir', musteri: ilkMusteri = 10 } = Astro.props;
+const ilkPaket = hesapPaketleri.find((p) => p.kod === 'tesvikOtomasyon')!;
+const EN_COK = 40;
+const h = hesapla(ilkKatki, ilkMusteri * ilkPaket.fiyat);
+const plan = katkilar[ilkKatki];
+const kalanMusteri = h.sonrakiEsik === null ? 0 : Math.ceil(h.kalan / ilkPaket.fiyat);
+const ilerleme = h.sonrakiEsik === null ? 100 : Math.round((h.ciro / h.sonrakiEsik) * 100);
+const etiketler = [1, 10, 20, 30, 40];
+---
+<div class="kz" data-kazanc data-katki={ilkKatki} data-paket={ilkPaket.kod} data-en-cok={EN_COK}>
+  <div class="kz__secici">
+    <fieldset class="kz__grup">
+      <legend>Satıştaki katkınız</legend>
+      <div class="kz__secenekler">
+        {Object.values(katkilar).map((k) => (
+          <button type="button" class="kz__secenek" data-katki-sec={k.kod} aria-pressed={k.kod === ilkKatki ? 'true' : 'false'}>{k.kisa}</button>
+        ))}
+      </div>
+      <p class="kz__aciklama" data-katki-aciklama>{plan.aciklama}</p>
+    </fieldset>
+    <fieldset class="kz__grup">
+      <legend>Müşterinizin paketi</legend>
+      <div class="kz__secenekler">
+        {hesapPaketleri.map((p) => (
+          <button type="button" class="kz__secenek" data-paket-sec={p.kod} data-fiyat={p.fiyat} aria-pressed={p.kod === ilkPaket.kod ? 'true' : 'false'}>{p.ad}<small>{tl(p.fiyat)} / ay</small></button>
+        ))}
+      </div>
+    </fieldset>
+    <div class="kz__grup">
+      <div class="fh__sayi">
+        <button class="fh__adim" type="button" data-azalt aria-label="Müşteri sayısını azalt"><Ikon ad="tire" /></button>
+        <p class="fh__deger"><strong data-musteri-yazi>{ilkMusteri}</strong> müşteriniz Segika kullanıyor</p>
+        <button class="fh__adim" type="button" data-arttir aria-label="Müşteri sayısını arttır"><Ikon ad="arti" /></button>
+      </div>
+      <div class="fh__ray">
+        <label class="gizli" for="kz-kaydirici">Segika kullanan müşteri sayınız</label>
+        <input id="kz-kaydirici" class="fh__kaydirici" type="range" min="1" max={EN_COK} step="1" value={ilkMusteri} aria-valuetext={`${ilkMusteri} müşteri`} data-kaydirici style={`--yuzde:${((ilkMusteri - 1) / (EN_COK - 1)) * 100}%`} />
+        <ul class="fh__etiketler" aria-hidden="true">
+          {etiketler.map((e) => <li style={`--konum:${((e - 1) / (EN_COK - 1)) * 100}%`}>{e}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="gizli" aria-live="polite" data-ozet></p>
+  </div>
+
+  <ul class="kz__izgara" role="list">
+    <li class="kz__kart kz__kart--dev">
+      <div class="kz__kart-ust">
+        <CizgiSekil tur="merdiven" boyut={96} />
+        <span class="kz__no" aria-hidden="true">01.</span>
+      </div>
+      <span class="kz__etiket"><Ikon ad="hesap" boyut={16} />Aylık kazanç</span>
+      <p class="kz__deger kz__deger--dev"><span class="gecis-yazi" data-aylik>{tl(h.aylik)}</span></p>
+      <p class="kz__aciklama-kalin" data-formul>{tl(h.ciro)} aylık ciro × {yuzde(h.oran)}</p>
+      <p class="kz__ek">Örnek hesaptır. Müşterileriniz her ay ödeme yaparsa ilk 12 ay bu tutarı alırsınız.</p>
+    </li>
+    <li class="kz__kart kz__kart--c">
+      <div class="kz__kart-ust"><CizgiSekil tur="kare" boyut={64} /><span class="kz__no" aria-hidden="true">02.</span></div>
+      <span class="kz__etiket"><Ikon ad="rapor" boyut={16} />Seviyeniz</span>
+      <p class="kz__deger"><span class="gecis-yazi" data-seviye-yazi>{seviyeAdlari[h.seviye]}</span></p>
+      <p class="kz__aciklama-kalin">oranınız <span data-oran>{yuzde(h.oran)}</span></p>
+    </li>
+    <li class="kz__kart kz__kart--b">
+      <div class="kz__kart-ust"><CizgiSekil tur="magaza" boyut={64} /><span class="kz__no" aria-hidden="true">03.</span></div>
+      <span class="kz__etiket"><Ikon ad="belge" boyut={16} />Aylık ciro</span>
+      <p class="kz__deger"><span class="gecis-yazi" data-ciro>{tl(h.ciro)}</span></p>
+      <p class="kz__aciklama-kalin">müşterileriniz Segika’ya öder</p>
+    </li>
+    <li class="kz__kart kz__kart--y">
+      <div class="kz__hedef-ust">
+        <span class="kz__etiket"><Ikon ad="ok" boyut={16} />Sıradaki seviye</span>
+        <span class="kz__no" aria-hidden="true">04.</span>
+      </div>
+      <p class="kz__hedef" data-hedef>{h.sonrakiEsik === null ? 'En üst seviyedesiniz. Bütün kota puanları oranınıza eklendi.' : `${seviyeAdlari[h.seviye + 1]} seviyesine ${kalanMusteri} müşteri kaldı.`}</p>
+      <div class="kz__iz" role="progressbar" aria-label="Sıradaki seviyeye ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow={ilerleme} data-iz><span class="kz__dolgu" style={`--oran:${ilerleme / 100}`} data-dolgu></span></div>
+    </li>
+  </ul>
+
+  <div class="kz__seviye-kap">
+    <div class="kz__bolum-ust">
+      <div>
+        <p class="ust-etiket">Seviyeler</p>
+        <h3>Ciro arttıkça seviye açılır.</h3>
+        <p class="kz__not">Ulaştığınız seviyenin oranı o ayki cironun tamamına uygulanır.</p>
+      </div>
+      <CizgiSekil tur="merdiven" boyut={88} />
+    </div>
+    <ol class="kz__seviyeler">
+      {seviyeAdlari.map((ad, i) => {
+        const acik = i <= h.seviye;
+        return (
+          <li class="kz__seviye" data-seviye={i} data-durum={i === h.seviye ? 'etkin' : acik ? 'acik' : 'kilitli'}>
+            <div class="kz__seviye-ust">
+              <span class="kz__seviye-ad">{ad}</span>
+              <span class:list={['rozet', i === h.seviye ? 'rozet--bilgi' : acik ? 'rozet--iyi' : 'rozet--bekliyor']} data-rozet>{i === h.seviye ? 'Seviyeniz' : acik ? 'Açıldı' : 'Kilitli'}</span>
+            </div>
+            <p class="kz__seviye-oran" data-seviye-oran>{yuzde(plan.oranlar[i])}</p>
+            <p class="kz__seviye-esik" data-seviye-esik>{i === 0 ? 'İlk satıştan itibaren' : `Aylık ciro ${tl(plan.esikler[i - 1])} ve üstü`}</p>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+
+  <div class="kz__grafikler">
+    <figure class="kz__grafik">
+      <figcaption class="kz__bolum-ust">
+        <div>
+          <p class="ust-etiket">Grafik</p>
+          <h3>Müşteri sayınız arttıkça aylık kazanç</h3>
+          <p class="kz__not">Her çubuk bir müşteri sayısıdır. Renk değişince seviye atlarsınız. Koyu çubuk sizin yerinizdir.</p>
+        </div>
+      </figcaption>
+      <div class="kz__tuval" data-grafik="musteri" role="img" aria-label="Müşteri sayısına göre aylık kazanç grafiği"></div>
+    </figure>
+    <figure class="kz__grafik">
+      <figcaption class="kz__bolum-ust">
+        <div>
+          <p class="ust-etiket">Grafik</p>
+          <h3>Müşteriniz kaldıkça yıllara yayılan pay</h3>
+          <p class="kz__not">Her çubuk bir yılın toplam payıdır. <span data-kota-notu>{h.kotaTamam ? 'K1 kotası tamam. 13. aydan sonraki pay açık.' : 'Aylık ciro K1 kotasının altında. 13. aydan sonra pay yoktur.'}</span></p>
+        </div>
+      </figcaption>
+      <div class="kz__tuval" data-grafik="yillar" role="img" aria-label="Dönemlere göre toplam pay grafiği"></div>
+    </figure>
+  </div>
+  <p class="kaynak">Hesap {HESAP_CALISAN} çalışana kadar olan aylık liste fiyatıyla yapılır. Ciro, sizin müşterilerinizin o ay Segika’ya ödediği paket bedellerinin toplamıdır. Bu hesap örnektir. Kazanç garantisi değildir.</p>
+</div>
+
+<script>
+  import { katkilar, hesapla, seviyeAdlari, tl, yuzde, type Katki } from '../data/kazanc-plani';
+
+  const kok = document.querySelector<HTMLElement>('[data-kazanc]');
+  if (kok) {
+    const bul = <T extends HTMLElement>(s: string) => kok.querySelector<T>(s)!;
+    const hepsi = <T extends HTMLElement>(s: string) => [...kok.querySelectorAll<T>(s)];
+    const kaydirici = bul<HTMLInputElement>('[data-kaydirici]');
+    const enCok = Number(kok.dataset.enCok);
+    const azalt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const durum = {
+      katki: kok.dataset.katki as Katki,
+      fiyat: Number(bul<HTMLElement>('[data-paket-sec][aria-pressed="true"]').dataset.fiyat),
+      musteri: Number(kaydirici.value),
+    };
+    const rozetSinifi = { etkin: 'rozet rozet--bilgi', acik: 'rozet rozet--iyi', kilitli: 'rozet rozet--bekliyor' } as const;
+    let grafikCiz: (() => void) | null = null;
+
+    const ciz = () => {
+      const plan = katkilar[durum.katki];
+      const h = hesapla(durum.katki, durum.musteri * durum.fiyat);
+      bul('[data-musteri-yazi]').textContent = String(durum.musteri);
+      kaydirici.value = String(durum.musteri);
+      kaydirici.setAttribute('aria-valuetext', `${durum.musteri} müşteri`);
+      kaydirici.style.setProperty('--yuzde', `${((durum.musteri - 1) / (enCok - 1)) * 100}%`);
+      bul('[data-azalt]').setAttribute('aria-disabled', String(durum.musteri <= 1));
+      bul('[data-arttir]').setAttribute('aria-disabled', String(durum.musteri >= enCok));
+      bul('[data-katki-aciklama]').textContent = plan.aciklama;
+      bul('[data-aylik]').textContent = tl(h.aylik);
+      bul('[data-formul]').textContent = `${tl(h.ciro)} aylık ciro × ${yuzde(h.oran)}`;
+      bul('[data-seviye-yazi]').textContent = seviyeAdlari[h.seviye];
+      bul('[data-oran]').textContent = yuzde(h.oran);
+      bul('[data-ciro]').textContent = tl(h.ciro);
+      const kalanMusteri = h.sonrakiEsik === null ? 0 : Math.ceil(h.kalan / durum.fiyat);
+      const hedef = h.sonrakiEsik === null
+        ? 'En üst seviyedesiniz. Bütün kota puanları oranınıza eklendi.'
+        : `${seviyeAdlari[h.seviye + 1]} seviyesine ${kalanMusteri} müşteri kaldı.`;
+      bul('[data-hedef]').textContent = hedef;
+      const ilerleme = h.sonrakiEsik === null ? 100 : Math.min(100, Math.round((h.ciro / h.sonrakiEsik) * 100));
+      bul('[data-iz]').setAttribute('aria-valuenow', String(ilerleme));
+      bul('[data-dolgu]').style.setProperty('--oran', String(ilerleme / 100));
+      hepsi('[data-seviye]').forEach((li) => {
+        const i = Number(li.dataset.seviye);
+        const d = i === h.seviye ? 'etkin' : i < h.seviye ? 'acik' : 'kilitli';
+        li.dataset.durum = d;
+        const rozet = li.querySelector<HTMLElement>('[data-rozet]')!;
+        rozet.className = rozetSinifi[d];
+        rozet.textContent = d === 'etkin' ? 'Seviyeniz' : d === 'acik' ? 'Açıldı' : 'Kilitli';
+        li.querySelector('[data-seviye-oran]')!.textContent = yuzde(plan.oranlar[i]);
+        li.querySelector('[data-seviye-esik]')!.textContent = i === 0 ? 'İlk satıştan itibaren' : `Aylık ciro ${tl(plan.esikler[i - 1])} ve üstü`;
+      });
+      bul('[data-kota-notu]').textContent = h.kotaTamam ? 'K1 kotası tamam. 13. aydan sonraki pay açık.' : 'Aylık ciro K1 kotasının altında. 13. aydan sonra pay yoktur.';
+      bul('[data-ozet]').textContent = `${durum.musteri} müşteri, seviye ${seviyeAdlari[h.seviye]}, oran ${yuzde(h.oran)}, aylık kazanç ${tl(h.aylik)}. ${hedef}`;
+      grafikCiz?.();
+    };
+
+    const sec = (secici: string, hedef: HTMLElement) => hepsi(secici).forEach((d) => d.setAttribute('aria-pressed', String(d === hedef)));
+    hepsi('[data-katki-sec]').forEach((d) => d.addEventListener('click', () => { durum.katki = d.dataset.katkiSec as Katki; sec('[data-katki-sec]', d); ciz(); }));
+    hepsi('[data-paket-sec]').forEach((d) => d.addEventListener('click', () => { durum.fiyat = Number(d.dataset.fiyat); sec('[data-paket-sec]', d); ciz(); }));
+    kaydirici.addEventListener('input', () => { durum.musteri = Number(kaydirici.value); ciz(); });
+    bul('[data-azalt]').addEventListener('click', () => { durum.musteri = Math.max(1, durum.musteri - 1); ciz(); });
+    bul('[data-arttir]').addEventListener('click', () => { durum.musteri = Math.min(enCok, durum.musteri + 1); ciz(); });
+    hepsi('[data-seviye]').forEach((li) => { li.querySelector<HTMLElement>('[data-rozet]')!.className = rozetSinifi[li.dataset.durum as keyof typeof rozetSinifi]; });
+    ciz();
+
+    // Grafikler: kütüphane bölüm ekrana yaklaşınca yüklenir.
+    const grafikleriKur = async () => {
+      const [{ init, use }, { BarChart }, { GridComponent, TooltipComponent }, { SVGRenderer }] = await Promise.all([
+        import('echarts/core'), import('echarts/charts'), import('echarts/components'), import('echarts/renderers'),
+      ]);
+      use([BarChart, GridComponent, TooltipComponent, SVGRenderer]);
+      const stil = getComputedStyle(document.documentElement);
+      const renk = (ad: string) => stil.getPropertyValue(ad).trim();
+      const seviyeRengi = [renk('--renk-cizgi'), renk('--renk-yesil-acik'), renk('--renk-turkuaz'), renk('--renk-yesil-koyu')];
+      const yazi = { fontFamily: getComputedStyle(document.body).fontFamily, fontSize: 14, color: renk('--renk-soluk') };
+      const kisa = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toLocaleString('tr-TR')} milyon` : n >= 1000 ? `${Math.round(n / 1000)} bin` : String(n));
+      const ortak = {
+        animation: !azalt, animationDuration: 320, animationDurationUpdate: 320, animationEasing: 'cubicInOut' as const, animationEasingUpdate: 'cubicInOut' as const,
+        textStyle: yazi,
+        tooltip: { trigger: 'axis' as const, axisPointer: { type: 'shadow' as const }, textStyle: { ...yazi, color: renk('--renk-murekkep') }, borderWidth: 0 },
+      };
+      const eksen = { axisLine: { lineStyle: { color: renk('--renk-cizgi') } }, axisTick: { show: false }, axisLabel: yazi };
+      const g1 = init(bul('[data-grafik="musteri"]'), undefined, { renderer: 'svg' });
+      const g2 = init(bul('[data-grafik="yillar"]'), undefined, { renderer: 'svg' });
+      grafikCiz = () => {
+        const dar = window.innerWidth < 640;
+        const noktalar = Array.from({ length: enCok }, (_, i) => hesapla(durum.katki, (i + 1) * durum.fiyat));
+        g1.setOption({
+          ...ortak,
+          grid: { left: 8, right: 8, top: 16, bottom: 8, containLabel: true },
+          tooltip: { ...ortak.tooltip, formatter: (p: any) => { const n = p[0].dataIndex; const x = noktalar[n]; return `${n + 1} müşteri<br>Seviye ${seviyeAdlari[x.seviye]}, oran ${yuzde(x.oran)}<br><strong>${tl(x.aylik)} / ay</strong>`; } },
+          xAxis: { type: 'category', data: noktalar.map((_, i) => i + 1), name: 'Müşteri sayısı', nameLocation: 'middle', nameGap: 30, nameTextStyle: yazi, ...eksen, axisLabel: { ...yazi, interval: dar ? 9 : 4 } },
+          yAxis: { type: 'value', splitLine: { lineStyle: { color: renk('--renk-cizgi') } }, axisLabel: { ...yazi, formatter: (v: number) => kisa(v) } },
+          series: [{ type: 'bar', barCategoryGap: '18%', data: noktalar.map((x, i) => ({ value: x.aylik, itemStyle: { color: i + 1 === durum.musteri ? renk('--renk-gece') : seviyeRengi[x.seviye], borderRadius: [3, 3, 0, 0] } })) }],
+        });
+        const h = hesapla(durum.katki, durum.musteri * durum.fiyat);
+        g2.setOption({
+          ...ortak,
+          grid: { left: 8, right: 8, top: 32, bottom: 8, containLabel: true },
+          tooltip: { ...ortak.tooltip, formatter: (p: any) => { const d = h.donemler[p[0].dataIndex]; return `${d.ad}<br>Oran ${yuzde(d.oran)}<br><strong>${tl(d.tutar)}</strong>`; } },
+          xAxis: { type: 'category', data: h.donemler.map((d) => d.kisa), ...eksen, axisLabel: { ...yazi, interval: 0 } },
+          yAxis: { type: 'value', minInterval: 1000, splitLine: { lineStyle: { color: renk('--renk-cizgi') } }, axisLabel: { ...yazi, formatter: (v: number) => kisa(v) } },
+          series: [{ type: 'bar', barMaxWidth: 72, label: { show: true, position: 'top', ...yazi, color: renk('--renk-murekkep'), fontWeight: 700, formatter: (p: any) => kisa(p.value) }, data: h.donemler.map((d, i) => ({ value: d.tutar, itemStyle: { color: i === 0 ? renk('--renk-yesil-koyu') : renk('--renk-turkuaz'), borderRadius: [5, 5, 0, 0] } })) }],
+        });
+      };
+      grafikCiz();
+      new ResizeObserver(() => { g1.resize(); g2.resize(); grafikCiz?.(); }).observe(kok);
+    };
+    const tuval = bul('.kz__grafikler');
+    if (!('IntersectionObserver' in window)) grafikleriKur();
+    else {
+      const gozcu = new IntersectionObserver(([g]) => { if (g?.isIntersecting) { gozcu.disconnect(); grafikleriKur(); } }, { rootMargin: '600px 0px' });
+      gozcu.observe(tuval);
+    }
+  }
+</script>
+
+<style>
+  .kz { display: grid; gap: var(--b-5); min-width: 0; }
+  .kz__secici { display: grid; gap: var(--b-5); min-width: 0; padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+  .kz__grup { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .kz__grup legend { padding: 0; margin-bottom: var(--b-3); font-family: var(--yazi-es); font-size: var(--boy-kucuk); letter-spacing: 0.08em; text-transform: uppercase; color: var(--renk-turkuaz-koyu); }
+  .kz__secenekler { display: grid; gap: var(--b-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .kz__secenek { display: grid; gap: var(--b-1); min-height: 3.25rem; padding: var(--b-3) var(--b-4); border: 0; border-radius: var(--r-control); background: var(--renk-kum); color: var(--renk-murekkep); font: inherit; font-weight: 600; text-align: left; cursor: pointer; transition: background-color var(--sure-orta) var(--egri), color var(--sure-orta) var(--egri); }
+  .kz__secenek small { font-family: var(--yazi-es); font-size: var(--boy-kucuk); font-weight: 400; color: var(--renk-soluk); transition: color var(--sure-orta) var(--egri); }
+  .kz__secenek:hover { background: var(--renk-nane); }
+  .kz__secenek[aria-pressed='true'] { background: var(--renk-gece); color: var(--renk-gece-yazi); --renk-odak: var(--renk-odak-gece); }
+  .kz__secenek[aria-pressed='true'] small { color: var(--renk-gece-soluk); }
+  .kz__aciklama { margin: var(--b-3) 0 0; max-width: 44rem; color: var(--renk-soluk); }
+
+  /* Sonuç kartları: istatistik panosuyla aynı ızgara ve aynı kart dili. */
+  .kz__izgara { display: grid; gap: var(--b-3); margin: 0; padding: 0; list-style: none; }
+  .kz__kart { display: flex; flex-direction: column; align-items: flex-start; gap: var(--b-2); min-width: 0; padding: var(--b-5); border-radius: var(--r-panel); color: var(--renk-gece); }
+  .kz__kart--dev { background: var(--renk-nane); }
+  .kz__kart--c { background: var(--pastel-c); }
+  .kz__kart--b { background: var(--pastel-b); }
+  .kz__kart--y { background: var(--pastel-y); align-items: stretch; }
+  .kz__kart-ust, .kz__hedef-ust { display: flex; justify-content: space-between; align-items: flex-start; align-self: stretch; margin-bottom: var(--b-4); }
+  .kz__hedef-ust { margin-bottom: var(--b-2); align-items: center; }
+  .kz__no { font-family: var(--yazi-es); font-size: var(--boy-kucuk); }
+  .kz__etiket { display: inline-flex; gap: var(--b-1); align-items: center; padding: var(--b-1) var(--b-3); border-radius: var(--r-tam); background: var(--renk-yuzey); font-size: var(--boy-kucuk); font-weight: 700; box-shadow: var(--golge-1); }
+  .kz__deger { margin: 0; font-size: var(--boy-baslik-2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .kz__deger--dev { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.25rem); }
+  .kz__aciklama-kalin { margin: 0; font-weight: 600; }
+  .kz__ek { margin: 0; color: var(--renk-soluk); }
+  .kz__hedef { margin: 0; font-size: var(--boy-buyuk); font-weight: 700; }
+  .kz__iz { height: 0.875rem; margin-top: var(--b-3); border-radius: var(--r-tam); background: var(--renk-yuzey); overflow: hidden; }
+  .kz__dolgu { display: block; width: 100%; height: 100%; border-radius: var(--r-tam); background: var(--renk-yesil-koyu); transform: scaleX(var(--oran)); transform-origin: left center; transition: transform var(--sure-uzun) var(--egri); }
+
+  /* Seviye şeridi ve grafik panelleri: panodaki beyaz bilgi grafiği paneli. */
+  .kz__seviye-kap, .kz__grafik { min-width: 0; margin: 0; padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
+  .kz__bolum-ust { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--b-4); margin-bottom: var(--b-5); padding-bottom: var(--b-4); border-bottom: var(--cizgi); color: var(--renk-turkuaz); }
+  .kz__bolum-ust .ust-etiket { margin: 0 0 var(--b-1); }
+  .kz__bolum-ust h3 { margin: 0 0 var(--b-1); color: var(--renk-murekkep); font-size: var(--boy-buyuk); }
+  .kz__not { margin: 0; color: var(--renk-soluk); }
+  .kz__seviyeler { display: grid; gap: var(--b-2); margin: 0; padding: 0; list-style: none; }
+  .kz__seviye { display: grid; gap: var(--b-2); padding: var(--b-4); border-radius: var(--r-control); background: var(--renk-kum); color: var(--renk-murekkep); transition: background-color var(--sure-orta) var(--egri), color var(--sure-orta) var(--egri), opacity var(--sure-orta) var(--egri); }
+  .kz__seviye-ust { display: flex; justify-content: space-between; align-items: center; gap: var(--b-2); }
+  .kz__seviye-ad { font-family: var(--yazi-es); font-size: var(--boy-orta); font-weight: 700; }
+  .kz__seviye-oran { margin: 0; font-size: var(--boy-baslik-2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .kz__seviye-esik { margin: 0; color: var(--renk-soluk); transition: color var(--sure-orta) var(--egri); }
+  .kz__seviye[data-durum='acik'] { background: var(--renk-nane); }
+  .kz__seviye[data-durum='etkin'] { background: var(--renk-gece); color: var(--renk-gece-yazi); }
+  .kz__seviye[data-durum='etkin'] .kz__seviye-esik { color: var(--renk-gece-soluk); }
+  .kz__seviye[data-durum='kilitli'] .kz__seviye-oran { color: var(--renk-soluk); }
+  .kz__grafikler { display: grid; gap: var(--b-3); min-width: 0; }
+  .kz__tuval { width: 100%; height: 20rem; min-width: 0; }
+
+  @media (hover: hover) {
+    .kz__kart { transition: transform var(--sure-orta) var(--egri), box-shadow var(--sure-orta) var(--egri); }
+    .kz__kart:hover { transform: translateY(-4px); box-shadow: var(--golge-2); }
+  }
+  @media (min-width: 40rem) {
+    .kz__izgara { grid-template-columns: repeat(2, 1fr); }
+    .kz__kart--dev, .kz__kart--y { grid-column: 1 / -1; }
+    .kz__kart, .kz__secici, .kz__seviye-kap, .kz__grafik { padding: var(--b-6); }
+    .kz__seviyeler { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 64rem) {
+    .kz__secici { grid-template-columns: 1fr 1fr; column-gap: var(--b-7); }
+    .kz__secici > .kz__grup:last-of-type { grid-column: 1 / -1; }
+    .kz__izgara { grid-template-columns: 2fr 1fr 1fr; }
+    .kz__kart--dev { grid-column: 1; grid-row: 1 / span 2; }
+    .kz__kart--y { grid-column: 2 / span 2; }
+    .kz__seviyeler { grid-template-columns: repeat(4, 1fr); }
+    .kz__grafikler { grid-template-columns: 1.5fr 1fr; }
+  }
+</style>

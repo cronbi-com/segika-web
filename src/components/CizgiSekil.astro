@@ -1,7 +1,7 @@
 ---
 // Hareketli çizgi çizimleri. İkon değildir. Bölümleri süsler.
 // Hareket simetrik eğriyle ileri geri gider. Hareketi azalt tercihinde durur.
-interface Props { tur: 'gunes' | 'kare' | 'cicek' | 'dalga' | 'grafik' | 'disli' | 'iplik' | 'vinc' | 'magaza' | 'kalp' | 'kalkan'; boyut?: number }
+interface Props { tur: 'gunes' | 'kare' | 'cicek' | 'dalga' | 'grafik' | 'disli' | 'iplik' | 'vinc' | 'magaza' | 'kalp' | 'kalkan' | 'merdiven' | 'halka' | 'megafon'; boyut?: number }
 const { tur, boyut = 104 } = Astro.props;
 const isinlar = Array.from({ length: 16 }, (_, i) => {
   const a = (i * Math.PI * 2) / 16;
@@ -88,6 +88,27 @@ const yapraklar = Array.from({ length: 6 }, (_, i) => {
     <g>
       <path d="M50 10l32 12v24c0 20-14 36-32 44-18-8-32-24-32-44V22z" />
       <path class="cs__ciz" d="M36 50l10 10 18-20" />
+    </g>
+  )}
+  {tur === 'merdiven' && (
+    <g>
+      <path d="M10 88h18V70h18V52h18V34h18V16h8" />
+      <path d="M10 88h80" />
+      <path class="cs__ciz" d="M14 58L58 14M58 14H44M58 14v14" />
+    </g>
+  )}
+  {tur === 'halka' && (
+    <g>
+      <circle class="cs__kat" style="--k:0" cx="38" cy="50" r="26" />
+      <circle class="cs__kat" style="--k:2" cx="62" cy="50" r="26" />
+      <circle class="cs__nefes" cx="50" cy="50" r="6" />
+    </g>
+  )}
+  {tur === 'megafon' && (
+    <g>
+      <path d="M14 42v16h12l30 18V24L26 42zM26 58l4 20h8l-3-16" />
+      <path class="cs__ciz" d="M66 38q8 12 0 24" />
+      <path class="cs__ciz" d="M76 28q14 22 0 44" />
     </g>
   )}
 </svg>

@@ -59,7 +59,13 @@ const menuler: Menu[] = [
   {
     ad: 'İş ortaklığı',
     kolonlar: [
-      { baslik: 'Size uyan yolu seçin', ogeler: [{ ad: 'İş ortaklığı programı', alt: 'Müşteriniz teşvik soruyor. Cevap sizde olsun.', yol: '/is-ortakligi/' }, ...ortakYollari.map((o) => ({ ad: o.ad, alt: o.kisa + '.', yol: o.yol }))] },
+      { baslik: 'Program', ogeler: [
+        { ad: 'İş ortaklığı programı', alt: 'Segika’nın gücünü müşterinize götürün.', yol: '/is-ortakligi/' },
+        { ad: 'Kazanç planı', alt: 'Müşteri sayınızı seçin. Seviyenizi ve kazancınızı görün.', yol: '/is-ortakligi/kazanc-plani/' },
+        { ad: 'Satış rehberi', alt: 'Müşterinize ne söylersiniz?', yol: '/is-ortakligi/satis-rehberi/' },
+        { ad: 'Kurallar ve güvence', alt: 'Fiyat, ödeme, teşvik ve veri kuralları.', yol: '/is-ortakligi/kurallar/' },
+      ] },
+      { baslik: 'Size uyan yol', ogeler: ortakYollari.map((o) => ({ ad: o.ad, alt: o.kisa + '.', yol: o.yol })) },
     ],
   },
   {

@@ -1,0 +1,139 @@
+---
+// Kazanç planı. Oranlar src/data/kazanc-plani.ts dosyasından gelir (19ekim kazanç planı, Segika kalıcı kuralları).
+// Kullanıcı 22 Aralık 2026 Salı günü oranların sitede açık yazılmasına karar verdi.
+import Taban from '../../layouts/Taban.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import Ikon from '../../components/Ikon.astro';
+import KelimeBaslik from '../../components/KelimeBaslik.astro';
+import AdimBantlari from '../../components/AdimBantlari.astro';
+import KazancHesabi from '../../components/KazancHesabi.astro';
+import SeritKartlar from '../../components/SeritKartlar.astro';
+import SimgeKartlari from '../../components/SimgeKartlari.astro';
+import Sss from '../../components/Sss.astro';
+import fiyatStili from '../../styles/fiyat-hesabi.css?inline';
+import { katkilar, planKurallari, seviyeAdlari, tl, yuzde } from '../../data/kazanc-plani';
+import { katkiBantlari, MESLEK_NOTU } from '../../data/ortaklik';
+import { y } from '../../lib/yol';
+
+const katkiListesi = Object.values(katkilar);
+const sorular = [
+  { s: 'Kazanç garantisi var mı?', c: 'Hayır. Bu sayfadaki hesap örnektir. Pay yalnız müşterinin gerçekten ödediği tutardan doğar.' },
+  { s: 'Mali müşavirim. Bu plan benim için geçerli mi?', c: MESLEK_NOTU + ' Mali müşavir, avukat ve OSGB meslek kurallarına bağlıdır. Uygunluk yazılı bildirilmeden pay konuşulmaz.' },
+  { s: 'Ciro nasıl hesaplanır?', c: 'Ciro, sizin müşterilerinizin o ay Segika’ya ödediği paket bedellerinin toplamıdır. Fiyat herkes için aynıdır.' },
+  { s: 'Ödemeyi nasıl alırım?', c: 'Ortak sözleşmeyle çalışır. Kazancınızı Segika’ya fatura keserek alırsınız. Segika önce tahsilatı doğrular.' },
+  { s: 'Arkadaşını getir yolunda pay alır mıyım?', c: 'Hayır. Bu yolun ödülü ücretsiz kullanımdır. Nakit ödeme değildir.' },
+  { s: 'Kadrolu satış uzmanı bu plana dahil mi?', c: 'Hayır. Kadrolu uzman Segika’nın SGK’lı çalışanıdır. Maaş ve prim alır. Ayrıntı kariyer sayfasındadır.' },
+];
+---
+<Taban baslik="Kazanç planı | İş ortaklığı" aciklama="Segika iş ortaklığı kazanç planı. Müşteri sayınızı seçin. Seviyenizi, oranınızı ve aylık kazancınızı grafikte görün. Oranlar ve kurallar açık yazar.">
+  <style is:inline slot="baslik-stilleri" set:html={fiyatStili}></style>
+  <SayfaBasi baslik="Kazanç planı" giris="Herkes iş ortağıdır. Kazancınızı unvanınız değil, satıştaki katkınız belirler. Oranlar ve kurallar bu sayfada açık yazar." etiket="İş ortaklığı" yollar={[{ ad: 'İş ortaklığı', yol: '/is-ortakligi/' }]}>
+    <div class="dugme-sira">
+      <a class="dugme dugme--ana dugme--buyuk" href="#hesap">Kazancınızı hesaplayın<Ikon ad="ok" /></a>
+      <a class="dugme dugme--ikincil dugme--buyuk" href={y('/is-ortakligi/#form')}>Görüşme isteyin</a>
+    </div>
+  </SayfaBasi>
+
+  <section class="bolum kp-ton--acik" aria-labelledby="katki-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Nasıl kazanırsınız</p>
+        <KelimeBaslik id="katki-baslik" metin="Ne kadar katkı, o kadar *pay*." />
+        <p>İki katkı türü vardır. Tanıştırırsınız ya da satışı kapatırsınız. Müşteri kaldıkça payınız sürer.</p>
+      </div>
+      <AdimBantlari adimlar={katkiBantlari} />
+    </div>
+  </section>
+
+  <section class="bolum kp-ton--serin" id="hesap" aria-labelledby="hesap-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Kazanç hesabı</p>
+        <KelimeBaslik id="hesap-baslik" metin="Müşteri sayınızı seçin. *Seviyenizi* görün." />
+        <p>Katkınızı, paketi ve müşteri sayısını seçin. Seviyeniz, oranınız ve kazancınız hemen değişir.</p>
+      </div>
+      <KazancHesabi />
+    </div>
+  </section>
+
+  <section class="bolum bolum--beyaz" aria-labelledby="tablo-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Oran tablosu</p>
+        <h2 id="tablo-baslik">Bütün oranlar <span class="gecis-yazi">tek tabloda</span>.</h2>
+        <p>Tablo iki katkı türünü yan yana gösterir. Oranlar aylık ciro üzerinden yüzdedir.</p>
+      </div>
+      <div class="kp-kaydir" tabindex="0" role="region" aria-label="Kazanç oranları tablosu. Yatay kaydırılabilir.">
+        <table class="kp-tablo">
+          <caption class="gizli">Katkı türüne ve seviyeye göre kazanç oranları</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dönem ve seviye</th>
+              {katkiListesi.map((k) => <th scope="col">{k.ad}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {seviyeAdlari.map((ad, i) => (
+              <tr>
+                <th scope="row"><span class="kp-kod">{ad}</span>İlk 12 ay</th>
+                {katkiListesi.map((k) => <td><strong>{yuzde(k.oranlar[i])}</strong><small>{i === 0 ? 'İlk satıştan itibaren' : `Aylık ciro ${tl(k.esikler[i - 1])} ve üstü`}</small></td>)}
+              </tr>
+            ))}
+            {katkilar.kapatir.sonraki.map((s, i) => (
+              <tr>
+                <th scope="row"><span class="kp-kod">{i + 2}. yıl</span>{s.donem}</th>
+                {katkiListesi.map((k) => <td>{k.sonraki[i] ? <><strong>{yuzde(k.sonraki[i].oran)}</strong><small>Müşteri ödemeye devam ederse</small></> : <><strong>Pay yok</strong><small>Bu dönemde pay oluşmaz</small></>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="kp-not"><strong>Mali müşavir, avukat ve OSGB için not.</strong> {MESLEK_NOTU} Uygunluk yazılı bildirilmeden pay konuşulmaz.</p>
+    </div>
+  </section>
+
+  <section class="bolum kp-ton--orta" aria-labelledby="kural-baslik">
+    <div class="kap">
+      <div class="bolum-baslik">
+        <p class="ust-etiket">Planın kuralları</p>
+        <h2 id="kural-baslik">Altı kural, <span class="gecis-yazi">sürpriz</span> yok.</h2>
+        <p>Kuralları başvurmadan önce okuyun. Yazılı ortaklık koşulları da bu kuralları taşır.</p>
+      </div>
+      <SeritKartlar kartlar={planKurallari.slice(0, 3).map((k) => ({ ad: k.baslik, ozet: k.metin, maddeler: [] }))} />
+      <div class="kp-ara"></div>
+      <SeritKartlar kartlar={planKurallari.slice(3).map((k, i) => ({ ad: k.baslik, ozet: k.metin, maddeler: [], etiket: String(i + 4).padStart(2, '0') }))} />
+    </div>
+  </section>
+
+  <section class="bolum kp-ton--sicak" aria-labelledby="devam-baslik">
+    <div class="kap">
+      <div class="bolum-baslik"><h2 id="devam-baslik">Sıradaki adım</h2></div>
+      <SimgeKartlari kartlar={[
+        { ad: 'Satış rehberi', ikon: 'belge', yol: '/is-ortakligi/satis-rehberi/', metin: 'Müşterinize ne söyleyeceğinizi hazır cümlelerle okuyun.', bag: 'Rehberi açın' },
+        { ad: 'Kurallar ve güvence', ikon: 'kalkan', yol: '/is-ortakligi/kurallar/', metin: 'Fiyat, ödeme, teşvik ve veri kurallarını okuyun.', bag: 'Kuralları okuyun' },
+        { ad: 'Ortaklık görüşmesi', ikon: 'telefon', yol: '/is-ortakligi/#form', metin: 'Formu doldurun. Ortaklık sorumlusu sizinle görüşür.', bag: 'Görüşme isteyin' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="bolum bolum--beyaz" aria-labelledby="sss-baslik"><div class="kap kp-sss"><h2 id="sss-baslik">Kazanç planı hakkında sorular</h2><Sss sorular={sorular} ad="kazanc-sss" /></div></section>
+</Taban>
+
+<style>
+  .kp-ton--acik { background: var(--ton-acik); }
+  .kp-ton--serin { background: var(--ton-serin); scroll-margin-top: 6rem; }
+  .kp-ton--orta { background: var(--ton-orta); }
+  .kp-ton--sicak { background: var(--ton-sicak); }
+  .kp-kaydir { overflow-x: auto; overscroll-behavior-x: contain; border-radius: var(--r-panel); background: var(--ton-acik); }
+  .kp-tablo { width: 100%; min-width: 40rem; border-collapse: collapse; }
+  .kp-tablo th, .kp-tablo td { padding: var(--b-4) var(--b-5); text-align: left; vertical-align: top; border-bottom: var(--cizgi); }
+  .kp-tablo tbody tr:last-child th, .kp-tablo tbody tr:last-child td { border-bottom: 0; }
+  .kp-tablo thead th { font-family: var(--yazi-es); font-size: var(--boy-kucuk); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--renk-turkuaz-koyu); }
+  .kp-tablo tbody th { font-weight: 500; color: var(--renk-soluk); white-space: nowrap; }
+  .kp-kod { display: block; font-family: var(--yazi-es); font-weight: 700; color: var(--renk-murekkep); }
+  .kp-tablo td strong { display: block; font-size: var(--boy-buyuk); font-weight: 800; color: var(--renk-murekkep); }
+  .kp-tablo td small { font-size: var(--boy-kucuk); color: var(--renk-soluk); }
+  .kp-not { max-width: 52rem; margin: var(--b-5) 0 0; padding: var(--b-4) var(--b-5); border-radius: var(--r-panel); background: var(--renk-bilgi-zemin); color: var(--renk-bilgi-yazi); }
+  .kp-ara { height: var(--b-4); }
+  .kp-sss h2 { margin-bottom: var(--b-5); }
+</style>
