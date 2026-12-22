@@ -1,0 +1,48 @@
+name: Zamanlı yayın
+
+# Yayın dalını belirlenen saatte main dalına taşır ve yayın akışını başlatır.
+# Zaman: 23 Aralık 2026 Çarşamba, saat 21:00 (Türkiye saati). Bu, 18:00 UTC demektir.
+# GitHub zamanlanmış işi birkaç dakika geç başlatabilir.
+# Yayın dalı yoksa iş hiçbir şey yapmaz. Bu yüzden sonraki yıllarda da zararsızdır.
+
+on:
+  schedule:
+    - cron: '0 18 23 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: zamanli-yayin
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    name: Yayın dalını main dalına taşı
+    runs-on: ubuntu-latest
+    env:
+      DAL: yayin/is-ortakligi
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Yayın dalını denetle ve main dalına taşı
+        run: |
+          if ! git ls-remote --exit-code --heads origin "$DAL" > /dev/null; then
+            echo "Yayın dalı yok. Yapılacak iş yok."
+            exit 0
+          fi
+          git fetch origin "$DAL"
+          # Yalnız ileri sarma yapılır. Yeni commit oluşmaz, yazar kimliği değişmez.
+          if ! git merge-base --is-ancestor origin/main FETCH_HEAD; then
+            echo "Yayın dalı main dalının ilerisinde değil. Yayın durduruldu."
+            exit 1
+          fi
+          git push origin "FETCH_HEAD:refs/heads/main"
+          # GITHUB_TOKEN ile yapılan push başka akışı başlatmaz. Yayın akışı elle tetiklenir.
+          gh workflow run pages.yml --ref main
+          git push origin --delete "$DAL"
