@@ -1,6 +1,6 @@
 ---
 import '../styles/temel.css';
-import { baslangicBetigi, baslangicBetigiOzeti, formBaglantiKurali } from '../lib/guvenlik.mjs';
+import { baslangicBetigi, baslangicBetigiOzeti, baglantiKurali, destekAdresi } from '../lib/guvenlik.mjs';
 import UstMenu from '../components/UstMenu.astro';
 import SiteIkonlari from '../components/SiteIkonlari.astro';
 import AltBilgi from '../components/AltBilgi.astro';
@@ -27,7 +27,8 @@ const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sayfaYolu = Astro.url.pathname.slice(taban.length) || '/';
 const seo = gecisSeo[sayfaYolu];
 Astro.csp?.insertScriptHash(baslangicBetigiOzeti);
-Astro.csp?.insertDirective(formBaglantiKurali(import.meta.env.PUBLIC_SEGIKA_CRM_FORM_URL ?? ''));
+const canliDestek = destekAdresi(import.meta.env.PUBLIC_SEGIKA_CANLI_DESTEK_URL);
+Astro.csp?.insertDirective(baglantiKurali(import.meta.env.PUBLIC_SEGIKA_CRM_FORM_URL, canliDestek));
 const tamBaslik = seo?.title ?? (baslik.includes('Segika') ? baslik : `${baslik} | Segika`);
 const metaAciklama = seo?.description ?? sayfaAyari?.aciklama ?? aciklama;
 const sosyalBaslik = seo?.ogTitle ?? tamBaslik;
@@ -145,6 +146,7 @@ const sema = dizine && seo?.schema ? {
     {!sade && <AltBilgi />}
     <slot name="alt" />
     <WhatsappDugmesi />
+    {canliDestek && <script is:inline async src={y('/canli-destek/kulakcik.js')} data-site="segika" data-sohbet={canliDestek} data-tema="acik" />}
     <script>
       import '../scripts/genel';
       import '../scripts/yazi-hareket';

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cspyiOneAl, htmlGuvenlikBulgulari, gizliBilgiBulgulari } from '../scripts/guvenlik-denetimi.mjs';
-import { formBaglantiKurali } from '../src/lib/guvenlik.mjs';
+import { baglantiKurali, destekAdresi } from '../src/lib/guvenlik.mjs';
 
 const betik = 'window.guvenli=true';
 const hash = createHash('sha256').update(betik).digest('base64');
@@ -36,10 +36,23 @@ test('anahtar taraması değerini döndürmeden anahtar türünü bildirir', () 
 });
 
 test('form CSP bağlantısı yalnız geçerli HTTPS veya yerel kökeni kullanır', () => {
-  assert.equal(formBaglantiKurali(''), "connect-src 'self'");
-  assert.equal(formBaglantiKurali('https://www.segika.com/api/segika/iletisim'), "connect-src 'self' https://www.segika.com");
-  assert.equal(formBaglantiKurali('http://127.0.0.1:8784/api/segika/iletisim'), "connect-src 'self' http://127.0.0.1:8784");
+  assert.equal(baglantiKurali(''), "connect-src 'self'");
+  assert.equal(baglantiKurali('https://www.segika.com/api/segika/iletisim'), "connect-src 'self' https://www.segika.com");
+  assert.equal(baglantiKurali('http://127.0.0.1:8784/api/segika/iletisim'), "connect-src 'self' http://127.0.0.1:8784");
   for (const adres of ['javascript:alert(1)', 'http://dis.example/api', 'https://kullanici:anahtar@dis.example/api', 'https://dis.example/api#parca']) {
-    assert.throws(() => formBaglantiKurali(adres));
+    assert.throws(() => baglantiKurali(adres));
   }
+});
+
+test('canlı destek adresi form adresinin yanına yalnız kökeniyle eklenir', () => {
+  assert.equal(baglantiKurali('https://api.segika.com/api/segika/iletisim', 'https://chat.ornek.com/raven'), "connect-src 'self' https://api.segika.com https://chat.ornek.com");
+  assert.equal(baglantiKurali('', 'https://chat.ornek.com'), "connect-src 'self' https://chat.ornek.com");
+  assert.equal(baglantiKurali('https://a.ornek.com/x', 'https://a.ornek.com/y'), "connect-src 'self' https://a.ornek.com");
+  assert.throws(() => baglantiKurali('', 'http://chat.ornek.com'));
+});
+
+test('canlı destek adresi boşsa kulakçık kapalı kalır', () => {
+  assert.equal(destekAdresi(''), '');
+  assert.equal(destekAdresi(undefined), '');
+  assert.equal(destekAdresi('https://chat.ornek.com/raven'), 'https://chat.ornek.com');
 });
