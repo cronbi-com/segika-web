@@ -36,6 +36,11 @@ test.describe('canlı destek açıkken', () => {
     expect(k!.width).toBeGreaterThanOrEqual(44);
     await kulakcik.click();
     await expect(page.locator('cronbi-destek textarea')).toBeVisible();
+    // Panel, sitenin gece rengini alır. Arkadaki sayfa yüzde 50 kararır ve 2 piksel bulanıklaşır.
+    await expect(page.locator('cronbi-destek .ust')).toHaveCSS('background-color', 'rgb(16, 39, 42)');
+    const ortu = page.locator('cronbi-destek .ortu');
+    await expect(ortu).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.5)');
+    await expect(ortu).toHaveCSS('backdrop-filter', 'blur(2px)');
     await page.keyboard.press('Escape');
     await expect(page.locator('cronbi-destek textarea')).toBeHidden();
   });

@@ -9,6 +9,9 @@
   --cronbi-destek-vurgu-ustu: var(--renk-yuzey);
   --cronbi-destek-zemin: var(--renk-yuzey);
   --cronbi-destek-metin: var(--renk-murekkep);
+  --cronbi-destek-baslik-zemin: var(--renk-gece);
+  --cronbi-destek-baslik-metin: var(--renk-gece-yazi);
+  --cronbi-destek-isaret: var(--renk-yesil); /* logodaki nokta */
   --cronbi-destek-yazi: var(--yazi-govde);
   --cronbi-destek-yaricap: var(--r-control);
   --cronbi-destek-katman: 45;       /* üst menünün (50) altında */
