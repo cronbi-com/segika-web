@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 // Kulakçık yalnız derlemede sohbet adresi verilirse sayfaya girer.
 const adres = process.env.PUBLIC_SEGIKA_CANLI_DESTEK_URL ?? '';
@@ -13,7 +13,7 @@ test('sohbet adresi yoksa sayfaya canlı destek girmez', async ({ page }) => {
 test.describe('canlı destek açıkken', () => {
   test.skip(!adres, 'Derlemede sohbet adresi verilmedi.');
 
-  const yanitla = (page, acik: boolean) =>
+  const yanitla = (page: Page, acik: boolean) =>
     page.route(`${new URL(adres || 'https://sohbet.example').origin}/**`, (rota) => {
       const basliklar = {
         'access-control-allow-origin': new URL(page.url()).origin,
