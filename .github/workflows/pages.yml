@@ -20,6 +20,7 @@ jobs:
     env:
       SITE_URL: ${{ vars.SITE_URL || 'https://cronbi-com.github.io' }}
       SITE_BASE: ${{ vars.SITE_BASE || '/segikaraca' }}
+      PUBLIC_SEGIKA_CANLI_DESTEK_URL: ${{ vars.SEGIKA_CANLI_DESTEK_URL }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7

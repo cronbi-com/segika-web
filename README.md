@@ -94,6 +94,17 @@ Servis varsayılan olarak `127.0.0.1:8784` üzerinde `http://127.0.0.1:8754` kö
 
 Aracı servis aynı sunucudaki OpenLiteSpeed ters vekilinin arkasında çalışıyorsa `SEGIKA_FORM_LOCAL_PROXY=1` ile istemci başına istek sınırını etkinleştirin. `SEGIKA_FORM_ORIGINS` değerine sitenin gerçek kökenini girin. GitHub Pages derlemesine herkese açık HTTPS form adresini `SEGIKA_CRM_FORM_URL` depo değişkeniyle verin. Siteyi yayımlamadan önce aracı servisi güncelleyin. Mevcut `/api/segika/iletisim` adresi tüm kayıtlı form kaynaklarını kabul eder.
 
+## Canlı destek
+
+Sağ kenardaki “Canlı destek” kulakçığı ziyaretçiyi ekibe bağlar. Ekip Raven kanalından yanıtlar.
+
+- Kulakçık, `SEGIKA_CANLI_DESTEK_URL` depo değişkeni doluysa görünür. Değer sohbet sitesinin adresidir. Örnek: `https://chat.cronbi.com`.
+- Değişken boşsa sayfaya hiçbir şey eklenmez.
+- Sohbet sitesi kapalıysa kulakçık görünmez.
+- Kulakçığın dosyaları `public/canli-destek/` klasöründedir. Dosyalar cronbi-com/cronbi-chat deposundan gelir. Dosyaları burada elle değiştirmeyin.
+- Dosyalar bu siteden sunulur. Sitenin güvenlik kuralı dış adresten kod yüklemez. Yalnız mesajlar sohbet sitesine gider.
+- Renkler ve yerleşim `src/styles/temel.css` dosyasındaki `--cronbi-destek-*` değişkenlerinden gelir.
+
 ## segika.com alan adına geçiş
 
 Site bugün `cronbi-com.github.io/segikaraca/` adresindedir. segika.com bu siteye bağlanırken alan adı, medya arşivi ve form servisi birlikte değerlendirilir.
