@@ -4,6 +4,6 @@ import { iletisim } from '../data/site';
 ---
 <a class="wa" href={iletisim.whatsapp} aria-label="WhatsApp ile yazın"><Ikon ad="whatsapp" boyut={26} /></a>
 <style>
-  .wa { position: fixed; right: var(--b-4); bottom: calc(var(--b-4) + env(safe-area-inset-bottom)); z-index: 40; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r-tam); background: var(--renk-yesil-koyu); color: var(--renk-yuzey); box-shadow: var(--golge-3); transition: transform var(--sure-kisa) var(--egri), background-color var(--sure-kisa) var(--egri); }
+  .wa { position: fixed; right: max(var(--b-4), env(safe-area-inset-right, 0px)); bottom: calc(var(--b-4) + env(safe-area-inset-bottom)); z-index: 40; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r-tam); background: var(--renk-yesil-koyu); color: var(--renk-yuzey); box-shadow: var(--golge-3); transition: transform var(--sure-kisa) var(--egri), background-color var(--sure-kisa) var(--egri); }
   .wa:hover { color: var(--renk-yuzey); background: var(--renk-murekkep); transform: translateY(-2px); }
 </style>

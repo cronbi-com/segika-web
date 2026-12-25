@@ -118,7 +118,7 @@ const p = Astro.props;
   .ks-son__bag { color: var(--renk-nane); min-height: var(--dokunma); display: inline-flex; align-items: center; }
   .ks-alt { padding-block: var(--b-5) calc(6rem + env(safe-area-inset-bottom)); font-size: var(--boy-kucuk); color: var(--renk-soluk); }
   .ks-alt__baglar { margin: 0; }
-  .ks-yapisik { position: fixed; left: var(--b-3); right: 5rem; bottom: calc(var(--b-3) + env(safe-area-inset-bottom)); z-index: 35; transform: translateY(0); transition: transform var(--sure-orta) var(--egri), opacity var(--sure-orta) var(--egri), visibility var(--sure-orta) var(--egri); }
+  .ks-yapisik { position: fixed; left: max(var(--b-3), env(safe-area-inset-left, 0px)); right: calc(5rem + env(safe-area-inset-right, 0px)); bottom: calc(var(--b-3) + env(safe-area-inset-bottom)); z-index: 35; transform: translateY(0); transition: transform var(--sure-orta) var(--egri), opacity var(--sure-orta) var(--egri), visibility var(--sure-orta) var(--egri); }
   .ks-yapisik[data-gizli] { transform: translateY(150%); opacity: 0; visibility: hidden; }
   @media (min-width: 64rem) { .ks-yapisik { display: none; } }
 </style>

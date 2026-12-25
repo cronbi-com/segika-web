@@ -75,14 +75,14 @@ html[data-klavye] a:focus-visible:not([class]) { text-decoration: underline; tex
 }
 
 .icerige-gec {
-  position: absolute; left: var(--b-4); top: -4rem; z-index: 100;
+  position: absolute; left: var(--kenar-sol); top: -4rem; z-index: 100;
   background: var(--renk-gece); color: var(--renk-gece-yazi);
   padding: var(--b-3) var(--b-4); border-radius: var(--r-control);
   transition: top var(--sure-kisa) var(--egri);
 }
 .icerige-gec:focus { top: var(--b-4); }
 
-.kap { min-width: 0; width: 100%; max-width: var(--icerik-genislik); margin-inline: auto; padding-inline: var(--kenar-bosluk); }
+.kap { min-width: 0; width: 100%; max-width: var(--icerik-genislik); margin-inline: auto; padding-inline: var(--kenar-sol) var(--kenar-sag); }
 .bolum { padding-block: var(--b-8); }
 .bolum--ince { padding-block: var(--b-6) var(--b-8); }
 .bolum--sik { padding-block: var(--b-7); }

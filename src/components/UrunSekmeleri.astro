@@ -43,7 +43,7 @@ const menuAdi: Record<string, string> = { tesvik: 'Teşvik', vizite: 'Vizite', k
 
 <style>
   .sk { display: grid; gap: var(--b-5); }
-  .sk__liste { display: flex; gap: var(--b-2); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: var(--b-2) var(--kenar-bosluk); margin-inline: calc(var(--kenar-bosluk) * -1); }
+  .sk__liste { display: flex; gap: var(--b-2); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: var(--b-2) var(--kenar-sag) var(--b-2) var(--kenar-sol); margin-inline: calc(var(--kenar-sol) * -1) calc(var(--kenar-sag) * -1); }
   .sk__liste::-webkit-scrollbar { display: none; }
   .sk__sekme { flex: none; display: inline-flex; align-items: center; gap: var(--b-2); min-height: var(--dokunma); padding: var(--b-2) var(--b-4); border: 0; border-radius: var(--r-control); background: var(--renk-yuzey); color: var(--renk-murekkep); font: inherit; font-weight: 600; cursor: pointer; scroll-snap-align: start; box-shadow: var(--golge-1); transition: background-color var(--sure-orta) var(--egri), color var(--sure-orta) var(--egri), box-shadow var(--sure-orta) var(--egri); }
   .sk__sekme[aria-selected='true'], .sk__sekme[aria-current='true'] { background: var(--renk-gece); color: var(--renk-gece-yazi); }

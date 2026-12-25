@@ -118,6 +118,9 @@
   --b-8: 4.5rem;
   --b-9: 7rem;
   --kenar-bosluk: 16px;
+  /* Yatay iPhone'da ekran çentiği yan kenardadır. İçerik çentiğin payı kadar içeriden başlar. */
+  --kenar-sol: max(var(--kenar-bosluk), env(safe-area-inset-left, 0px));
+  --kenar-sag: max(var(--kenar-bosluk), env(safe-area-inset-right, 0px));
   --icerik-genislik: 76rem;
 
   /* Köşe: eş merkezli yarıçap sistemi. Yönerge: /Users/w6x/Documents/rules ai/radius.md
