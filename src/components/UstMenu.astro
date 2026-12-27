@@ -250,7 +250,7 @@ const simdi = Astro.url.pathname;
   });
 
   // Menü açıkken sayfanın geri kalanı etkisiz olur. Odak menünün içinde kalır.
-  const disaridakiler = () => [...document.querySelectorAll<HTMLElement>('main, footer, .wa, .icerige-gec, .ust__logo')];
+  const disaridakiler = () => [...document.querySelectorAll<HTMLElement>('main, footer, [data-iletisim-cubugu], .icerige-gec, .ust__logo')];
   const mobilAyarla = (acik: boolean) => {
     mobilDugme.setAttribute('aria-expanded', String(acik));
     mobilEtiket.textContent = acik ? 'Menüyü kapat' : 'Menüyü aç';

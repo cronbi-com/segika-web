@@ -3,7 +3,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Canlı destek kulakçığı sitenin kimliğini bu değişkenlerden alır. */
+/* Canlı destek paneli sitenin kimliğini bu değişkenlerden alır. */
 :root {
   --cronbi-destek-vurgu: var(--renk-yesil-koyu);
   --cronbi-destek-vurgu-ustu: var(--renk-yuzey);
@@ -14,18 +14,14 @@
   --cronbi-destek-isaret: var(--renk-yesil); /* logodaki nokta */
   --cronbi-destek-yazi: var(--yazi-govde);
   --cronbi-destek-yaricap: var(--r-control);
-  --cronbi-destek-katman: 45;       /* üst menünün (50) altında */
   --cronbi-destek-panel-katman: 60; /* açık panel üst menünün üstünde */
-}
-/* Yan çevrilmiş telefon: kulakçık WhatsApp düğmesine değmesin diye yukarı alınır. */
-@media (max-height: 30rem) {
-  :root { --cronbi-destek-dikey: 42%; }
 }
 
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 5.5rem;
+  scroll-padding-bottom: var(--cubuk-alan);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -34,6 +30,7 @@ html {
 
 body {
   margin: 0;
+  padding-bottom: var(--cubuk-alan); /* sayfanın sonu çubuğun altında kalmaz */
   background: var(--renk-zemin);
   color: var(--renk-murekkep);
   font-family: var(--yazi-govde);

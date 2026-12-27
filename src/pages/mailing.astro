@@ -179,7 +179,7 @@ const kontroller = [
   .ml__form { display: grid; gap: var(--b-6); align-content: start; }
   @media (min-width: 72rem) {
     .ml__izgara { grid-template-columns: minmax(0, 1fr) 41rem; gap: var(--b-6); align-items: start; }
-    .ml__onizleme { position: sticky; top: var(--b-4); max-height: calc(100vh - var(--b-6)); overflow-y: auto; }
+    .ml__onizleme { position: sticky; top: var(--b-4); max-height: calc(100vh - var(--b-6) - var(--cubuk-alan)); overflow-y: auto; }
     .ml__git { display: none; }
   }
 
@@ -241,7 +241,7 @@ const kontroller = [
 
   .ml__onay { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--b-2); align-items: start; font-size: var(--boy-kucuk); color: var(--renk-soluk); cursor: pointer; }
   .ml__onay input { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; accent-color: var(--renk-yesil-koyu); }
-  .ml__git { position: sticky; bottom: var(--b-4); justify-self: start; box-shadow: var(--golge-2); }
+  .ml__git { position: sticky; bottom: calc(var(--b-4) + var(--cubuk-alan)); justify-self: start; box-shadow: var(--golge-2); }
 
   /* Önizleme paneli */
   .ml__onizleme { display: grid; gap: var(--b-4); align-content: start; padding: var(--b-4); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); scroll-margin-top: var(--b-4); }

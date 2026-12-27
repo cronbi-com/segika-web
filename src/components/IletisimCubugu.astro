@@ -1,0 +1,75 @@
+---
+// WhatsApp ve canlı destek düğmeleri. Dar ekranda altta tek çubuktur, geniş ekranda iki ayrı düğmedir.
+import Ikon from './Ikon.astro';
+import { iletisim } from '../data/site';
+import { y } from '../lib/yol';
+
+interface Props { destek?: string } // Sohbet sitesinin adresi. Boşsa yalnız WhatsApp görünür.
+const { destek = '' } = Astro.props;
+---
+<section class="ic" aria-label="Bize ulaşın" data-iletisim-cubugu>
+  <div class="ic__ic" data-destek-bekliyor={destek ? '' : undefined}>
+    <a class="wa" href={iletisim.whatsapp} aria-label="WhatsApp ile yazın"><Ikon ad="whatsapp" boyut={26} /><span class="wa__yazi">WhatsApp</span></a>
+    {destek && (
+      <button class="cd" type="button" aria-haspopup="dialog" aria-expanded="false" data-destek-ac data-sohbet={destek} hidden>
+        <span class="cd__simge"><Ikon ad="sohbet" boyut={24} /></span><span class="cd__yazi">Canlı destek</span><span class="cd__sayi" data-destek-sayi hidden></span>
+      </button>
+    )}
+  </div>
+</section>
+{destek && <script is:inline async src={y('/canli-destek/kulakcik.js')} data-destek-betigi />}
+{destek && <script>import '../scripts/canli-destek';</script>}
+
+<style>
+  .wa, .cd { background: var(--renk-yesil-koyu); color: var(--renk-yuzey); }
+  .wa:hover { color: var(--renk-yuzey); background: var(--renk-murekkep); }
+  .cd { margin: 0; border: 0; font: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color var(--sure-kisa) var(--egri), color var(--sure-kisa) var(--egri); }
+  .cd[hidden], .cd__sayi[hidden] { display: none; }
+  .cd__sayi { min-width: 1.5rem; padding-inline: var(--b-1); border-radius: var(--r-tam); font-size: var(--boy-kucuk); line-height: 1.5rem; text-align: center; }
+
+  /* Çubuk. Sınır 80rem'dir (1280 px): bu genişlikten sonra düğmeler sayfanın yan boşluğuna sığar.
+     Aynı sınır tokens.css dosyasındaki --cubuk-alan tokenında da yazar. */
+  @media (max-width: 79.99rem) {
+    .ic { position: fixed; inset: auto 0 0; z-index: 40; padding: var(--b-1) var(--kenar-sag) calc(var(--b-1) + env(safe-area-inset-bottom, 0px)) max(var(--kenar-sol), var(--cubuk-sol, 0px)); background: var(--renk-yuzey); box-shadow: var(--golge-2); }
+    .ic__ic { container-type: inline-size; display: flex; gap: var(--b-2); max-width: 40rem; margin-inline: auto; }
+    .wa, .cd { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: var(--b-2); min-width: 0; min-height: var(--cubuk-dugme); padding: 0 var(--b-1); border-radius: var(--r-control); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
+    /* Asıl düğmesi başka olan sayfa (Karsilama.astro) WhatsApp rengini bu iki değişkenle sakinleştirir. */
+    .wa { background: var(--cubuk-wa-zemin, var(--renk-yesil-koyu)); color: var(--cubuk-wa-yazi, var(--renk-yuzey)); transition: background-color var(--sure-kisa) var(--egri), color var(--sure-kisa) var(--egri); }
+    .wa:hover { background: var(--renk-murekkep); color: var(--renk-yuzey); }
+    .wa :global(svg) { flex: none; width: 1.5rem; height: 1.5rem; }
+    .cd { background: var(--renk-nane); color: var(--renk-murekkep); }
+    .cd:hover { background: var(--renk-murekkep); color: var(--renk-yuzey); }
+    /* Destek yanıt verene kadar yeri boş durur. Böylece WhatsApp düğmesi sonradan yer değiştirmez. */
+    @media (scripting: enabled) { .ic__ic[data-destek-bekliyor]::after { content: ''; flex: 1 1 0; padding: 0 var(--b-1); } }
+    .cd__simge { display: flex; flex: none; }
+    .cd__simge :global(svg) { width: 1.5rem; height: 1.5rem; }
+    /* Sayı, simgenin yerine geçer. Böylece yazı kaymaz. */
+    .cd__sayi { order: -1; flex: none; background: var(--renk-yesil-koyu); color: var(--renk-yuzey); }
+    .cd[data-okunmamis] .cd__simge { display: none; }
+    /* Yazı çok büyütülünce simgeler yerini yazıya bırakır. */
+    @container (max-width: 15rem) { .wa :global(svg), .cd__simge { display: none; } }
+    @container (max-width: 15rem) { .wa, .cd { flex-basis: auto; flex-wrap: wrap; min-width: min-content; padding-inline: 0; } }
+  }
+
+  @media (min-width: 80rem) {
+    .wa { position: fixed; right: max(var(--b-4), env(safe-area-inset-right, 0px)); bottom: calc(var(--b-4) + env(safe-area-inset-bottom)); z-index: 40; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r-tam); box-shadow: var(--golge-3); transition: transform var(--sure-kisa) var(--egri), background-color var(--sure-kisa) var(--egri); }
+    .wa:hover { transform: translateY(-2px); }
+    .wa__yazi, .cd__simge { display: none; }
+    /* Kulakçık. Ölçüler public/canli-destek/kulakcik.css dosyasıyla aynıdır. Ekran kenarına değen köşeler düzdür. */
+    .cd { --cd-dikey: 60%; position: fixed; right: 0; top: max(76px, min(var(--cd-dikey), calc(100% - 76px))); z-index: 45; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--b-2); width: calc(var(--dokunma) + env(safe-area-inset-right, 0px)); min-height: 136px; max-height: 152px; padding: var(--b-3) env(safe-area-inset-right, 0px) var(--b-3) 0; border-radius: var(--r-control) 0 0 var(--r-control); box-shadow: var(--golge-kulakcik); transform: translateY(-50%); }
+    .cd:hover { background: color-mix(in srgb, var(--renk-yesil-koyu) 88%, var(--renk-siyah)); }
+    .cd:active { background: color-mix(in srgb, var(--renk-yesil-koyu) 76%, var(--renk-siyah)); }
+    .cd[aria-expanded='true'] { visibility: hidden; }
+    .cd__yazi { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+    .cd__sayi { background: var(--renk-yuzey); color: var(--renk-yesil-koyu); }
+    /* Klavye işareti kulakçığın içindeki kısa çizgidir. Dış çizgi koyu bölümlerde seçilmez. */
+    :global(html[data-klavye]) .cd:focus-visible { box-shadow: var(--golge-kulakcik); border-bottom-left-radius: var(--r-control); }
+    :global(html[data-klavye]) .cd:focus-visible::after { content: ''; position: absolute; bottom: 5px; left: 50%; width: 24px; height: var(--odak-kalinlik); margin-left: -12px; background: currentColor; }
+  }
+  /* Yan boşluk burada 64 px'tir. Düğme yazıya değmesin diye kenara 8 px yaklaşır. */
+  @media (min-width: 80rem) and (max-width: 82.99rem) { .wa { right: max(var(--b-2), env(safe-area-inset-right, 0px)); } }
+  /* Alçak ekranda kulakçık, WhatsApp düğmesine değmesin diye yukarı alınır. */
+  @media (min-width: 80rem) and (max-height: 30rem) { .cd { --cd-dikey: 42%; } }
+
+  @media (forced-colors: active) { .wa, .cd { border: 1px solid ButtonText; } }
+</style>

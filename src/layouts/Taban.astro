@@ -4,7 +4,7 @@ import { baslangicBetigi, baslangicBetigiOzeti, baglantiKurali, destekAdresi } f
 import UstMenu from '../components/UstMenu.astro';
 import SiteIkonlari from '../components/SiteIkonlari.astro';
 import AltBilgi from '../components/AltBilgi.astro';
-import WhatsappDugmesi from '../components/WhatsappDugmesi.astro';
+import IletisimCubugu from '../components/IletisimCubugu.astro';
 import { y } from '../lib/yol';
 import { markaPaylasimGorseli, xKartTuru, type PaylasimGorseli } from '../data/paylasim-gorselleri';
 import type { SayfaSeo } from '../data/sayfa-seo';
@@ -145,8 +145,7 @@ const sema = dizine && seo?.schema ? {
     </main>
     {!sade && <AltBilgi />}
     <slot name="alt" />
-    <WhatsappDugmesi />
-    {canliDestek && <script is:inline async src={y('/canli-destek/kulakcik.js')} data-site="segika" data-sohbet={canliDestek} data-tema="acik" />}
+    <IletisimCubugu destek={canliDestek} />
     <script>
       import '../scripts/genel';
       import '../scripts/yazi-hareket';

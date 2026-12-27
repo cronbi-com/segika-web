@@ -144,8 +144,15 @@
   --golge-2: 0 6px 24px rgb(15 35 38 / 0.10);
   --golge-3: 0 18px 48px rgb(15 35 38 / 0.16);
 
+  --golge-kulakcik: 0 2px 10px rgb(0 0 0 / 0.22);
+
   /* Dokunma alanı */
   --dokunma: 44px;
+
+  /* Alttaki iletişim çubuğu. --cubuk-alan, çubuğun ekranda kapladığı yüksekliktir. */
+  --cubuk-dugme: max(var(--dokunma), 2.75rem);
+  --cubuk-yukseklik: calc(var(--cubuk-dugme) + 2 * var(--b-1));
+  --cubuk-alan: calc(var(--cubuk-yukseklik) + env(safe-area-inset-bottom, 0px));
 
   /* Hareket: zorunlu sözleşme. Varsayılan simetrik easeInOut Cubic. */
   --egri: cubic-bezier(.65, 0, .35, 1);
@@ -166,6 +173,12 @@
 
 @media (min-width: 48rem) {
   :root { --kenar-bosluk: 32px; }
+}
+
+/* Bu genişlikte sayfanın yan boşluğu iki düğmeye yeter ve çubuk kalkar.
+   Hesap: içerik 72rem, yanlarda 2 × (düğme 56 + kenar 8). */
+@media (min-width: 80rem) {
+  :root { --cubuk-alan: 0px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

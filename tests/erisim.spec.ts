@@ -191,7 +191,7 @@ test('şeritteki bütün kutular aynı zemini kullanır ve marka olmayanlarda si
 test('sayı sayacı gerçek değeri ekran okuyucuya verir', async ({ page }) => {
   await page.goto('is-ortakligi/');
   await expect(page.locator('.ip__deger .sayac__gercek').first()).toHaveText('650 milyon TL+');
-  await page.locator('.ip__izgara').first().scrollIntoViewIfNeeded();
+  await page.locator('.ip__deger').first().scrollIntoViewIfNeeded();
   await expect(page.locator('.ip__deger [data-sayac-kopya]').first()).toHaveText('650', { timeout: 4000 });
 });
 

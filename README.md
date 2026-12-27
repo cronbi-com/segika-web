@@ -96,14 +96,18 @@ Aracı servis aynı sunucudaki OpenLiteSpeed ters vekilinin arkasında çalış�
 
 ## Canlı destek
 
-Sağ kenardaki “Canlı destek” kulakçığı ziyaretçiyi ekibe bağlar. Ekip Raven kanalından yanıtlar.
+“Canlı destek” düğmesi ziyaretçiyi ekibe bağlar. Ekip Raven kanalından yanıtlar.
 
-- Kulakçık, `SEGIKA_CANLI_DESTEK_URL` depo değişkeni doluysa görünür. Değer sohbet sitesinin adresidir. Örnek: `https://chat.cronbi.com`.
-- Değişken boşsa sayfaya hiçbir şey eklenmez.
-- Sohbet sitesi kapalıysa kulakçık görünmez.
-- Kulakçığın dosyaları `public/canli-destek/` klasöründedir. Dosyalar cronbi-com/cronbi-chat deposundan gelir. Dosyaları burada elle değiştirmeyin.
+- Dar ekranda “WhatsApp” ve “Canlı destek” düğmeleri altta tek bir çubukta durur. Çubuk yazıların üstüne gelmez.
+- Ekran en az 80rem (1280 px) genişse çubuk kalkar. “Canlı destek” sağ kenarda, WhatsApp sağ alt köşede durur.
+- Düğmeler `src/components/IletisimCubugu.astro` dosyasındadır. Çubuğun yüksekliği `--cubuk-alan` tokenıdır.
+- Altta sabit duran yeni bir öğe eklerseniz öğeyi `--cubuk-alan` kadar yukarı alın.
+
+- “Canlı destek” düğmesi, `SEGIKA_CANLI_DESTEK_URL` depo değişkeni doluysa görünür. Değer sohbet sitesinin adresidir. Örnek: `https://chat.cronbi.com`.
+- Değişken boşsa ya da sohbet sitesi kapalıysa yalnız WhatsApp düğmesi görünür.
+- Panelin dosyaları `public/canli-destek/` klasöründedir. Dosyalar cronbi-com/cronbi-chat deposundan gelir. Dosyaları burada elle değiştirmeyin.
 - Dosyalar bu siteden sunulur. Sitenin güvenlik kuralı dış adresten kod yüklemez. Yalnız mesajlar sohbet sitesine gider.
-- Renkler ve yerleşim `src/styles/temel.css` dosyasındaki `--cronbi-destek-*` değişkenlerinden gelir.
+- Panelin renkleri `src/styles/temel.css` dosyasındaki `--cronbi-destek-*` değişkenlerinden gelir.
 
 ## segika.com alan adına geçiş
 

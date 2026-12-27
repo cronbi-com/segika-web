@@ -141,7 +141,7 @@ const kartVerisi = JSON.stringify(kartlar).replace(/</g, '\\u003c');
   @media (min-width: 64rem) { .lf { grid-template-columns: 22rem minmax(0, 1fr); gap: var(--b-6); } }
 
   .lf__panel { background: var(--renk-yuzey); border-radius: var(--r-panel); box-shadow: var(--golge-1); interpolate-size: allow-keywords; }
-  @media (min-width: 64rem) { .lf__panel { position: sticky; top: 5.5rem; max-height: calc(100dvh - 7rem); overflow: auto; } }
+  @media (min-width: 64rem) { .lf__panel { position: sticky; top: 5.5rem; max-height: calc(100dvh - 7rem - var(--cubuk-alan)); overflow: auto; } }
   .lf__panel-baslik { display: flex; align-items: center; gap: var(--b-3); min-height: var(--dokunma); padding: var(--b-4); cursor: pointer; list-style: none; font-weight: 600; font-size: var(--boy-orta); }
   .lf__panel-baslik::-webkit-details-marker { display: none; }
   .lf__secim-sayisi { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding-inline: var(--b-2); border-radius: var(--r-tam); background: var(--renk-gece); color: var(--renk-gece-yazi); font-size: var(--boy-kucuk); }
@@ -191,7 +191,7 @@ const kartVerisi = JSON.stringify(kartlar).replace(/</g, '\\u003c');
   .lf__cip input:checked + span { background: var(--renk-gece); color: var(--renk-gece-yazi); box-shadow: none; }
   :global(html[data-klavye]) .lf__cip input:focus-visible + span { box-shadow: 0 var(--odak-kalinlik) 0 0 var(--renk-odak); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
   .lf__eylemler { display: flex; flex-wrap: wrap; gap: var(--b-2); }
-  .lf__goster { position: sticky; bottom: var(--b-3); }
+  .lf__goster { position: sticky; bottom: calc(var(--b-3) + var(--cubuk-alan)); }
   @media (min-width: 64rem) { .lf__goster { display: none; } }
 
   .lf__sonuc { min-width: 0; }
