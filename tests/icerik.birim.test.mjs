@@ -33,3 +33,11 @@ test('denetim kısa, kaynaksız ve tutar içeren maddeyi reddeder', () => {
   assert.ok(hatalar.some((h) => h.includes('para tutarı')));
   fs.rmSync(gecici, { recursive: true });
 });
+
+test('site metinleri kaynağı olmayan “yüzlerce firma” sözünü taşımaz', () => {
+  const metinler = fs.readdirSync('src', { recursive: true })
+    .map((d) => path.join('src', d))
+    .filter((d) => /\.(astro|json|mjs|ts|tsx)$/.test(d));
+  assert.ok(metinler.length > 50);
+  assert.deepEqual(metinler.filter((d) => /yüzlerce (firma|şirket|muhasebe)/i.test(fs.readFileSync(d, 'utf8'))), []);
+});
