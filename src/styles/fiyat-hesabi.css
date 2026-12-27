@@ -2,6 +2,8 @@
 .fh__secici { display: grid; gap: var(--b-5); padding: var(--b-4); min-width: 0; border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); }
 @media (min-width: 64rem) { .fh__secici { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--b-7); } .fh__not { grid-column: 1 / -1; } }
 .fh__sayi { display: flex; align-items: center; gap: var(--b-3); justify-content: space-between; }
+/* Çok büyük yazıda değer üst satıra geçer. İki düğme alt satırda yan yana kalır. */
+@container sayfa (max-width: 16rem) { .fh__sayi { flex-wrap: wrap; } .fh__deger { order: -1; flex-basis: 100%; } }
 .fh__adim { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border: 0; border-radius: var(--r-control); background: var(--renk-gece); color: var(--renk-gece-yazi); cursor: pointer; transition: background-color var(--sure-kisa) var(--egri), transform var(--sure-kisa) var(--egri); }
 .fh__adim:hover { background: var(--renk-yesil-koyu); }
 .fh__adim:active { transform: scale(0.94); }

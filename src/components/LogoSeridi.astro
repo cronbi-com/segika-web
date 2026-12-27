@@ -67,5 +67,5 @@ const sira2: Oge[] = [
   }
   @keyframes ls-kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   /* Hareket azaltılınca şerit durur. Her logo bir kez görünür. */
-  @media (prefers-reduced-motion: reduce) { .ls__iz { flex-wrap: wrap; width: auto; justify-content: center; } .ls__sira:first-of-type .ls__iz > :nth-child(n + 7), .ls__sira--ters .ls__iz > :nth-child(n + 6) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .ls__oge--genel { max-width: 100%; white-space: normal; } .ls__iz { flex-wrap: wrap; width: auto; justify-content: center; } .ls__sira:first-of-type .ls__iz > :nth-child(n + 7), .ls__sira--ters .ls__iz > :nth-child(n + 6) { display: none; } }
 </style>

@@ -171,7 +171,7 @@ const adet = girisSlaytlari.length;
   .gs__dur { display: inline-flex; align-items: center; gap: var(--b-2); min-height: var(--dokunma); padding: 0 var(--b-3); border: 0; border-radius: var(--r-control); background: var(--renk-yuzey); color: var(--renk-murekkep); font: inherit; font-size: var(--boy-kucuk); font-weight: 700; cursor: pointer; box-shadow: var(--golge-1); }
   .gs__dur-simge { width: 0.75rem; height: 0.75rem; background: linear-gradient(90deg, currentColor 35%, transparent 35% 65%, currentColor 65%); }
   .gs[data-oynuyor='false'] .gs__dur-simge { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-  .gs__noktalar { display: flex; gap: var(--b-1); }
+  .gs__noktalar { display: flex; flex-wrap: wrap; gap: var(--b-1); }
   /* Görünen çizgi ince, dokunma alanı 44 px. */
   .gs__nokta { display: grid; align-items: center; width: 2.75rem; min-height: var(--dokunma); padding: 0; border: 0; background: none; cursor: pointer; }
   .gs__nokta::before { content: ''; grid-area: 1 / 1; height: 0.375rem; border-radius: var(--r-tam); background: var(--renk-siyah-18); }

@@ -349,3 +349,100 @@ test('alt menüde ok öğenin başındadır, zeminde iç boşluk vardır ve ok k
   expect(olcu.icinde).toBe(true);
   expect(olcu.solTasma).toBeGreaterThanOrEqual(0);
 });
+
+// Yazı iki kat büyüyünce sayfa yana taşmaz ve yazı kesilmez. Her sayfa türünden bir örnek denenir.
+const BUYUK_YAZI = [
+  ['', 'hakkimizda/', 'iletisim/', 'program-ozellikleri/fiyatlandirma/', 'program-ozellikleri/sgk-tesvik-hesaplama/', 'kariyer/', 'danismanlik-hizmetleri/', 'danismanlik/insan-kaynaklari-yonetimi/', 'kimlik-bildirimi-programi/', 'sgk-tesvik-programi/'],
+  ['blog/', 'blog/is-guvenligi-uzmani-ve-isyeri-hekimi-zorunlulugu/', 'wiki/', 'wiki/6331-sayili-is-sagligi-ve-guvenligi-kanunu/', 'sgk-tesvikleri/14857-sgk-tesvik/', 'sgk-isveren-rehberi/is-yeri-denetim-nedenleri/', 'sgk-isveren-rehberi/sgk-kontrol-listesi/', 'duyurular/', 'gizlilik/', 'sitemap.html'],
+  ['kampanya/tesvik/', 'kampanya/otomasyon/', 'is-ortakligi/', 'is-ortakligi/kazanc-plani/', 'is-ortakligi/satis-rehberi/', 'is-ortakligi/kurallar/', 'is-ortakligi/marka-elcisi/', 'mailing/'],
+];
+// Yazı ayarı sayfa açılmadan önce büyükse sığmayan kelime hecesinden ve tireyle bölünür.
+test('büyük yazıda sığmayan kelime hecesinden bölünür, normal yazıda metin değişmez', async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('masaustu'), 'Genişlik bu testte ayarlanır.');
+  await page.setViewportSize({ width: 320, height: 700 });
+  const baslik = page.locator('main h1');
+  await page.goto('kampanya/tesvik/');
+  await page.evaluate(() => document.fonts.ready.then(() => {}));
+  expect(await page.locator('body').innerText()).not.toContain('\u00AD');
+  await page.addInitScript(() => new MutationObserver((_, g) => {
+    if (!document.documentElement) return;
+    document.documentElement.style.fontSize = '200%';
+    g.disconnect();
+  }).observe(document, { childList: true }));
+  await page.reload();
+  await expect(baslik).toContainText('kaç\u00ADma\u00ADsın');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('büyük yazıda menü ekranı kaplar, kontrol listesi kendi kutusunda kayar, rehber araması çalışır', async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('masaustu'), 'Genişlik bu testte ayarlanır.');
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.addInitScript(() => new MutationObserver((_, g) => {
+    if (!document.documentElement) return;
+    document.documentElement.style.fontSize = '200%';
+    g.disconnect();
+  }).observe(document, { childList: true }));
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Sabit menünün atası kapsayıcı olursa bazı eski tarayıcılarda menü kapanır.
+  await page.goto('sgk-isveren-rehberi/sgk-kontrol-listesi/');
+  await page.locator('[data-mobil-dugme]').click();
+  // Açılış hareketi bitince ölçülür.
+  await expect.poll(async () => (await page.locator('[data-nav]').boundingBox())!.y + (await page.locator('[data-nav]').boundingBox())!.height).toBe(700);
+  const menu = await page.locator('[data-nav]').evaluate((e) => {
+    const atalar: string[] = [];
+    for (let a = e.parentElement; a; a = a.parentElement) atalar.push(getComputedStyle(a).containerType);
+    return { atalar: [...new Set(atalar)], genislik: e.clientWidth, tasma: e.scrollWidth - e.clientWidth, alt: e.getBoundingClientRect().bottom };
+  });
+  expect.soft(menu).toEqual({ atalar: ['normal'], genislik: 320, tasma: 0, alt: 700 });
+  await page.keyboard.press('Escape');
+
+  const tablo = await page.locator('[data-kontrol-tablosu]').evaluate((t) => ({
+    tasan: [...t.querySelectorAll('th, td')].filter((h) => h.scrollWidth > h.clientWidth + 1).length,
+    kayar: t.parentElement!.scrollWidth > t.parentElement!.clientWidth,
+    sayfa: document.documentElement.scrollWidth,
+  }));
+  expect.soft(tablo).toEqual({ tasan: 0, kayar: true, sayfa: 320 });
+
+  await page.goto('kategori/sgk-isveren-rehberi/');
+  const kartlar = page.locator('[data-rehber-kayitlari] > li');
+  await expect(kartlar.filter({ hasText: '\u00AD' }).first()).toBeAttached();
+  const kelime = await kartlar.evaluateAll((l) => l.map((k) => k.textContent!.match(/[\p{L}\u00AD]*\u00AD[\p{L}\u00AD]*/u)?.[0]).find(Boolean)!.replaceAll('\u00AD', ''));
+  const sayi = await kartlar.evaluateAll((l, k) => l.filter((e) => e.textContent!.replaceAll('\u00AD', '').includes(k)).length, kelime);
+  await page.locator('[data-rehber-arama] [type="search"]').fill(kelime);
+  expect(await kartlar.locator('visible=true').count()).toBeGreaterThan(0);
+  expect(await kartlar.evaluateAll((l) => l.filter((e) => !(e as HTMLElement).hidden).length)).toBeGreaterThanOrEqual(sayi);
+});
+
+BUYUK_YAZI.forEach((sayfalar, i) => test(`yazı iki kat büyüyünce sayfa 320 px ekranda taşmaz (${i + 1})`, async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('masaustu'), 'Genişlik bu testte ayarlanır.');
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const s of sayfalar) {
+    await page.goto(s || './', { waitUntil: 'domcontentloaded' });
+    const { genislik, kesik } = await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '200%';
+      await document.fonts.ready;
+      const kesik: string[] = [];
+      const gezgin = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let d = gezgin.nextNode(); d; d = gezgin.nextNode()) {
+        const e = d.parentElement!;
+        // Ekran okuyucu yazıları, süs maketleri ve kendi içinde kayan kutular sayılmaz.
+        if (!d.textContent!.trim() || e.closest('script, style, .panel, [aria-hidden="true"]') || !e.checkVisibility({ visibilityProperty: true })) continue;
+        let sinir = innerWidth, kayar = false, gorunur = true;
+        for (let a: HTMLElement | null = e; a && a !== document.body; a = a.parentElement) {
+          const tasma = getComputedStyle(a).overflowX;
+          if (/auto|scroll/.test(tasma)) kayar = true;
+          if (a.offsetWidth === 1 && tasma === 'hidden') gorunur = false;
+          if (/hidden|clip/.test(tasma)) sinir = Math.min(sinir, a.getBoundingClientRect().right);
+        }
+        const aralik = document.createRange();
+        aralik.selectNodeContents(d);
+        if (gorunur && !kayar && [...aralik.getClientRects()].some((k) => k.right > sinir + 1 || k.left < -1)) kesik.push(`${e.className || e.tagName}: ${d.textContent!.trim().slice(0, 40)}`);
+      }
+      return { genislik: document.documentElement.scrollWidth, kesik };
+    });
+    expect.soft(genislik, `/${s} genişliği`).toBeLessThanOrEqual(320);
+    expect.soft(kesik, `/${s} kesilen yazılar`).toEqual([]);
+  }
+}));

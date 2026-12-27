@@ -51,6 +51,7 @@ const { baslik, satirlar, menu = ['Teşvik', 'Vizite', 'Kimlik', 'İŞKUR', 'Ara
   .panel__metin { display: grid; gap: 2px; min-width: 0; line-height: 1.35; }
   .panel__metin strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .panel__metin small { color: var(--renk-soluk); font-size: var(--boy-kucuk); }
+  @container sayfa (max-width: 16rem) { .panel__satir { grid-template-columns: minmax(0, 1fr); justify-items: start; } .panel__metin strong { white-space: normal; } }
   @media (min-width: 40rem) { .panel__govde { grid-template-columns: 8.5rem 1fr; } .panel__menu { display: block; } }
 
   /* Satırlar panel göründüğünde sırayla gelir. */

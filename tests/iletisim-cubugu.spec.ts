@@ -19,6 +19,12 @@ async function ac(page: Page, yol: string) {
 
 const tasma = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
+/** Çubuk 320 × 700 ekranın içinde kalır. Telefonda innerWidth sayfayla genişler, bu yüzden ölçü sabittir. */
+async function cubukEkranda(page: Page) {
+  const kutu = () => page.locator('[data-iletisim-cubugu]').evaluate((e) => { const k = e.getBoundingClientRect(); return [k.left, k.right, Math.round(k.bottom)]; });
+  await expect.poll(kutu).toEqual([0, 320, 700]);
+}
+
 /** Ekranda görünen sabit öğeler. Üst menü ve ekran okuyucu yazıları sayılmaz. */
 const sabitler = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('body *')]
   .filter((e) => getComputedStyle(e).position === 'fixed' && getComputedStyle(e).visibility !== 'hidden' && !e.closest('.ust'))
@@ -116,6 +122,7 @@ test('yazı iki kat büyüyünce çubuk taşmaz', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await ac(page, '');
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await cubukEkranda(page);
   for (const dugme of await page.locator('[data-iletisim-cubugu]').locator('a, button:visible').all()) {
     expect(await dugme.evaluate((e) => e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight)).toBe(true);
   }
@@ -142,8 +149,9 @@ test.describe('canlı destek açıkken çubuk', () => {
     await page.goto('hakkimizda/');
     await expect(page.locator('[data-destek-sayi]')).toHaveText('2');
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await cubukEkranda(page);
     const kutu = (await page.locator('[data-destek-ac]').boundingBox())!;
-    expect(kutu.x + kutu.width).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+    expect(kutu.x + kutu.width).toBeLessThanOrEqual(320);
     expect(await page.locator('[data-destek-ac]').evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
   });
 

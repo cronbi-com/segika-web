@@ -14,10 +14,10 @@ const kimlik = `ara-${hedef.replace(/\W+/g, '-')}`;
   </div>
 </form>
 <style>
-  .ia { display: grid; gap: var(--b-2); max-width: 40rem; margin-top: var(--b-5); }
+  .ia { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--b-2); max-width: 40rem; margin-top: var(--b-5); }
   .ia__etiket { font-weight: 600; }
-  .ia__satir { display: flex; gap: var(--b-2); }
-  .ia__alan { flex: 1; min-width: 0; min-height: 3.25rem; padding: var(--b-3) var(--b-4); border: 1px solid var(--renk-cizgi); border-radius: var(--r-control); background: var(--renk-yuzey); color: var(--renk-murekkep); font: inherit; font-size: var(--boy-govde); }
+  .ia__satir { display: flex; flex-wrap: wrap; gap: var(--b-2); }
+  .ia__alan { flex: 1 1 8rem; min-width: 0; min-height: 3.25rem; padding: var(--b-3) var(--b-4); border: 1px solid var(--renk-cizgi); border-radius: var(--r-control); background: var(--renk-yuzey); color: var(--renk-murekkep); font: inherit; font-size: var(--boy-govde); }
   .ia__alan:hover { border-color: var(--renk-turkuaz); }
   .ia .dugme { flex: none; }
   @media (max-width: 26rem) { .ia .dugme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }

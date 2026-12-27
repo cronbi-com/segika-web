@@ -18,6 +18,7 @@ const { adimlar } = Astro.props;
 <style>
   .adm { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-2); }
   .adm__oge { display: grid; grid-template-columns: 2.75rem 1fr; gap: var(--b-4); padding: var(--b-5); border-radius: var(--r-panel); transition: background-color var(--sure-orta) var(--egri), box-shadow var(--sure-orta) var(--egri); }
+  @container sayfa (max-width: 16rem) { .adm__oge { grid-template-columns: minmax(0, 1fr); } }
   .adm__oge[data-etkin] { background: var(--renk-yuzey); box-shadow: var(--golge-2); }
   .adm__no { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--r-control); background: var(--renk-nane); color: var(--renk-yesil-koyu); font-weight: 700; transition: background-color var(--sure-orta) var(--egri), color var(--sure-orta) var(--egri); }
   .adm__oge[data-etkin] .adm__no { background: var(--renk-yesil-koyu); color: var(--renk-yuzey); }

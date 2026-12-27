@@ -36,7 +36,7 @@ const renkler = ['c', 'm', 'y', 'r', 'g', 'b', 'turuncu', 'mor'];
   .ya__panel--turuncu { --p-zemin: var(--pastel-turuncu); }
   .ya__panel--mor { --p-zemin: var(--pastel-mor); }
   .ya__dugme { display: flex; align-items: center; gap: var(--b-3); width: 100%; min-height: 3.5rem; padding: var(--b-3) var(--b-4); border: 0; background: none; color: inherit; font: inherit; font-weight: 600; font-size: var(--boy-orta); text-align: left; cursor: pointer; }
-  .ya__no { font-family: var(--yazi-es); font-size: var(--boy-kucuk); opacity: 0.8; }
+  .ya__no { flex: none; font-family: var(--yazi-es); font-size: var(--boy-kucuk); opacity: 0.8; }
   .ya__icerik { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--sure-orta) var(--egri); }
   .ya__ic { min-height: 0; overflow: hidden; padding-inline: var(--b-4); }
   .ya__panel[data-etkin] .ya__icerik { grid-template-rows: 1fr; }

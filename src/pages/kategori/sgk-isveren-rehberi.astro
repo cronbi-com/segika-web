@@ -41,10 +41,10 @@ const kategoriYolu = '/kategori/sgk-isveren-rehberi/';
   </section>
 </Taban>
 <style>
-  .rg__arama { display: grid; gap: var(--b-2); max-width: 31rem; margin-top: var(--b-5); }
+  .rg__arama { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--b-2); max-width: 31rem; margin-top: var(--b-5); }
   .rg__arama label { font-weight: 650; }
-  .rg__arama-satiri { display: flex; gap: var(--b-2); }
-  .rg__arama input { flex: 1; min-width: 0; min-height: var(--dokunma); padding: var(--b-3); border: var(--cizgi); border-radius: var(--r-control); background: var(--renk-yuzey); color: var(--renk-murekkep); font: inherit; }
+  .rg__arama-satiri { display: flex; flex-wrap: wrap; gap: var(--b-2); }
+  .rg__arama input { flex: 1 1 8rem; min-width: 0; min-height: var(--dokunma); padding: var(--b-3); border: var(--cizgi); border-radius: var(--r-control); background: var(--renk-yuzey); color: var(--renk-murekkep); font: inherit; }
   .rg__arama button { flex: none; }
   .rg__sonuc { color: var(--renk-soluk); }
 </style>
@@ -54,7 +54,7 @@ const kategoriYolu = '/kategori/sgk-isveren-rehberi/';
   const sonuc = document.querySelector<HTMLElement>('[data-rehber-sonuc]');
   const kartlar = document.querySelectorAll<HTMLElement>('[data-rehber-kayitlari] > li');
   const sade = (deger: string) => deger.toLocaleLowerCase('tr-TR').normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '').replace(/ı/g, 'i');
+    .replace(/[\p{Diacritic}\u00AD]/gu, '').replace(/ı/g, 'i');
   if (form && alan && sonuc) {
     const suz = () => {
       const sorgu = sade(alan.value).trim().split(/\s+/).filter(Boolean);

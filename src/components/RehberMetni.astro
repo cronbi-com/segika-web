@@ -38,6 +38,8 @@ const govde = kontrolListesiniDuzenle(metin);
     text-align: center;
     padding-inline: var(--b-1);
   }
+  /* Çok büyük yazıda sütun en uzun kelime kadar genişler. Tablo kendi kutusunda kayar. */
+  @container sayfa (max-width: 16rem) { .rehber-metni :global([data-kontrol-tablosu]) { table-layout: auto; } }
   .rehber-metni :global([data-kontrol-tablosu] thead th:last-child) { white-space: nowrap; }
   .rehber-metni :global([data-kontrol-tablosu] tbody td:last-child) { padding-block: var(--b-1); vertical-align: middle; }
   .rehber-metni :global([data-kontrol-tablosu] tbody tr:first-child td) {

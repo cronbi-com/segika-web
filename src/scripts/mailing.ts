@@ -40,7 +40,13 @@ export function mailingiBagla(form: HTMLFormElement) {
     gonderen: { ad: alan('gAd').value, unvan: alan('gUnvan').value, telefon: alan('gTelefon').value },
   });
 
+  let sonCizim = '';
   const onizlemeyiCiz = (g: Girdi) => {
+    onizleme.style.width = genislik === 'bilgisayar' ? '600px' : 'min(360px, 100%)';
+    // Alandan çıkınca aynı içerik yeniden çizilmez. Yoksa önizleme kayar ve basılan düğme imlecin altından kaçar.
+    const cizim = JSON.stringify([g, gorselsiz]);
+    if (cizim === sonCizim) return;
+    sonCizim = cizim;
     // Önizlemede logo siteden gelir. Güvenlik kuralı başka adresten görsel yüklemez.
     // Adres HTML yazılmadan önce değişir. Böylece tarayıcı uzak adrese hiç istek atmaz.
     golge.innerHTML = epostaHtml(g).replaceAll(`src="${LOGO_ADRESI}"`, `src="${onizleme.dataset.logo}"`); // şablon bütün kullanıcı metnini kaçışlar
@@ -54,7 +60,6 @@ export function mailingiBagla(form: HTMLFormElement) {
     }
     // Önizlemedeki bağlantılar iş yapmaz. Klavye durağı da olmazlar.
     for (const a of golge.querySelectorAll('a')) a.tabIndex = -1;
-    onizleme.style.width = genislik === 'bilgisayar' ? '600px' : 'min(360px, 100%)';
   };
 
   const ilerlemeyiYaz = (g: Girdi) => {

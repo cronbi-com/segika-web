@@ -212,6 +212,12 @@ const isler: { i: ReturnType<typeof istatistik>; etiket: string; metin: string; 
   .ip__cubuk-ad { display: inline-flex; gap: var(--b-2); align-items: baseline; color: var(--renk-murekkep); }
   .ip__cubuk-no { font-family: var(--yazi-es); font-size: var(--boy-kucuk); color: var(--renk-soluk); }
   .ip__cubuk-deger { font-size: var(--boy-buyuk); font-weight: 800; color: var(--renk-murekkep); white-space: nowrap; }
+  @container sayfa (max-width: 16rem) {
+    .ip__kaynak { flex-direction: column; }
+    .ip__cubuk { grid-template-columns: minmax(0, 1fr); }
+    .ip__cubuk-simge { grid-row: auto; }
+    .ip__cubuk-deger { white-space: normal; }
+  }
   .ip__cubuk-iz { grid-column: 1 / -1; height: 0.875rem; border-radius: var(--r-tam); background: var(--ton); overflow: hidden; }
   .ip__cubuk-dolgu { display: block; height: 100%; width: var(--oran); border-radius: var(--r-tam); background: var(--renk-yesil-koyu); transform-origin: left center; transition: transform var(--sure-uzun) var(--egri); }
   .ip--oyun .ip__cubuklar:not(.ip--dolu) .ip__cubuk-dolgu { transform: scaleX(0); }

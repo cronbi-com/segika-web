@@ -17,7 +17,7 @@ const { gece = false, kaynakGoster = true } = Astro.props;
 </div>
 
 <style>
-  .ob__liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--b-3); margin: 0 0 var(--b-4); }
+  .ob__liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--b-3); margin: 0 0 var(--b-4); }
   .ob__oge { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--b-1); padding: var(--b-5); border-radius: var(--r-panel); background: var(--renk-yuzey); }
   .ob--gece .ob__oge { background: var(--renk-gece-2); }
   .ob__oge dd { margin: 0; font-size: var(--boy-baslik-2); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }

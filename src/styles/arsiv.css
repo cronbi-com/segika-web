@@ -65,3 +65,9 @@
   .arsiv > li:not([hidden]) { padding: var(--b-5); }
   .arsiv__gorsel { width: 5rem; }
 }
+
+/* Çok büyük yazıda kart tek sütun olur. */
+@container sayfa (max-width: 16rem) {
+  .arsiv__kart { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .arsiv__kart > *, .arsiv--tanitim .arsiv__kart > * { grid-area: auto; }
+}

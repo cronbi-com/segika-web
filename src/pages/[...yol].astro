@@ -240,11 +240,12 @@ const capalar = yol === '/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/'
   .yontem span { font-family: var(--yazi-es); color: var(--renk-turkuaz-koyu); }
   .yontem h3 { font-size: var(--boy-orta); margin: var(--b-2) 0; }
   .yontem p { margin: 0; color: var(--renk-soluk); }
-  .tesvik-listesi { display: grid; gap: var(--b-5); }
+  .tesvik-listesi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--b-5); }
   @media (min-width: 48rem) { .tesvik-listesi { grid-template-columns: 1fr 1fr; } }
   .tesvik-listesi ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-2); }
   .tesvik-listesi a, .tesvik-listesi span { display: flex; gap: var(--b-3); align-items: baseline; padding: var(--b-3); border-radius: var(--r-surface-lg); background: var(--renk-yuzey); box-shadow: var(--golge-1); color: var(--renk-murekkep); text-decoration: none; }
   .tesvik-listesi a:hover { background: var(--renk-nane); }
   .tesvik-listesi code { flex: none; font-family: var(--yazi-es); font-size: var(--boy-kucuk); color: var(--renk-turkuaz-koyu); width: 9.5rem; }
+  @container sayfa (max-width: 16rem) { .tesvik-listesi :is(a, span) { flex-wrap: wrap; } .tesvik-listesi code { flex: 0 1 auto; width: auto; } }
   .form-dar { max-width: 44rem; }
 </style>

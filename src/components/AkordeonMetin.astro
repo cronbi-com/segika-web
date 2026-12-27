@@ -46,7 +46,7 @@ const bolumler = parcalar.map((p, i) => {
 </div>
 
 <style>
-  .ak-kap { display: grid; gap: var(--b-2); max-width: 46rem; }
+  .ak-kap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--b-2); max-width: 46rem; }
   .ak-dizin { padding: var(--b-4); margin-bottom: var(--b-3); border-radius: var(--r-panel); background: var(--renk-yuzey); box-shadow: var(--golge-1); scroll-margin-top: 6rem; }
   .ak-dizin__baslik { display: flex; gap: var(--b-3); align-items: center; }
   .ak-dizin__baslik h2 { font-size: var(--boy-baslik-3); margin: 0; }
@@ -61,6 +61,7 @@ const bolumler = parcalar.map((p, i) => {
   .ak { background: var(--renk-yuzey); border-radius: var(--r-surface-lg); /* işaret 5 + boşluk 12 */ box-shadow: var(--golge-1); scroll-margin-top: 6rem; }
   .ak__baslik { margin: 0; font-size: var(--boy-orta); }
   .ak__dugme { display: flex; align-items: center; justify-content: space-between; gap: var(--b-3); width: 100%; min-height: var(--dokunma); padding: var(--b-3) var(--b-4); border: 0; border-radius: var(--r-surface-lg); background: none; color: var(--renk-murekkep); font: inherit; font-weight: 600; line-height: 1.35; text-align: left; overflow-wrap: break-word; cursor: pointer; transition: background-color var(--sure-kisa) var(--egri); }
+  .ak__dugme > :first-child { min-width: 0; }
   .ak__dugme:hover { background: var(--renk-yuzey-2); }
   .ak__isaret { position: relative; flex: none; width: 1.75rem; height: 1.75rem; border-radius: var(--r-control); background: var(--renk-nane); }
   .ak__isaret::before, .ak__isaret::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.75rem; height: 2px; margin: -1px 0 0 -0.375rem; background: var(--renk-yesil-koyu); transition: transform var(--sure-orta) var(--egri); }

@@ -83,6 +83,8 @@ html[data-klavye] a:focus-visible:not([class]) { text-decoration: underline; tex
 .icerige-gec:focus { top: var(--b-4); }
 
 .kap { min-width: 0; width: 100%; max-width: var(--icerik-genislik); margin-inline: auto; padding-inline: var(--kenar-sol) var(--kenar-sag); }
+/* Üst menü kapsayıcı olmaz. Bazı eski tarayıcılarda içindeki sabit telefon menüsü ekrana değil bu kutuya göre yerleşir. */
+:is(main, footer) .kap { container: sayfa / inline-size; }
 .bolum { padding-block: var(--b-8); }
 .bolum--ince { padding-block: var(--b-6) var(--b-8); }
 .bolum--sik { padding-block: var(--b-7); }
@@ -229,3 +231,14 @@ html[data-js] .belir { transition: opacity var(--sure-uzun) var(--egri), transfo
 }
 /* Sayı sayacı: sayan kopya görünür, gerçek değer ekran okuyucuya kalır. */
 .sayac__gercek { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Çok büyük yazı ve dar ekran. rem kök yazıya bakar: 320 px ekranda yazı %112 olunca çalışır.
+   Uzun kelime Türkçe hecelenir. Hece bilgisi yoksa kelime yine bölünür. Tabloda kelime bölünmez. */
+@container sayfa (max-width: 16rem) {
+  /* Boşluk azalır, yazıya yer kalır. Yazı küçülmez. */
+  .kap > * { --b-4: 0.5rem; --b-5: 0.5rem; --b-6: 0.75rem; --b-7: 1.5rem; }
+  .kap > * { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 3 3; }
+  table { overflow-wrap: normal; -webkit-hyphens: manual; hyphens: manual; }
+  .rozet { white-space: normal; }
+  .ikon { flex: none; }
+}
