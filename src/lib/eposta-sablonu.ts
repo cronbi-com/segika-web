@@ -4,8 +4,10 @@
 // - Tek tablo vardır, iç içe tablo yoktur. Genişlik akışkandır, en çok 600 px olur.
 // - Her yazı en az 16 px olur.
 // - Outlook'a özel gizli kod (MSO koşulu, VML) yoktur. Posta editörü yapıştırırken o kodu silebilir.
+// - Dışarıdan resim yüklenmez. Logo e-postanın içindedir.
 // - Renkler burada sabit yazılır. E-postada CSS değişkeni çalışmaz. Değerler tokens.css ile aynıdır.
 import { iletisim, olcekKaynagi, sosyal, uygulama } from '../data/site.ts';
+import { EPOSTA_LOGOSU } from '../data/eposta-logo.ts';
 import { EN_COK_KART, SITE_ADRESI, kartlar as tumKartlar, talepTesekkuru, urunTanitimlari } from '../data/mailing.ts';
 
 export type Alici = { ad: string; soyad: string; unvan: string; firma: string };
@@ -22,7 +24,6 @@ export type Girdi = {
   gonderen: { ad: string; unvan: string; telefon: string };
 };
 
-export const LOGO_ADRESI = `${SITE_ADRESI}/gorsel/eposta/segika-logo.png`;
 export const ANA_DUGME = 'Ücretsiz deneyin';
 
 const RENK = { zemin: '#f5f7f5', yuzey: '#ffffff', kart: '#eef3f1', nane: '#d7f2e1', murekkep: '#0f2326', soluk: '#4a5a5c', yesil: '#126a36', bag: '#0b6f6c', cizgi: '#d9e2df' };
@@ -154,12 +155,20 @@ const altHtml = (g: Girdi) => {
   );
 };
 
+// Logo. Gmail ve eski Outlook gömülü resmi göstermez. O zaman altındaki yazı yukarı çıkar ve logonun yerine geçer.
+// Resme width ve height yazılmaz. Yazılırsa resim görünmeyince yerinde boş çerçeve kalır.
+// Resim görününce yazı 40 px yüksek kutunun dışında kalır ve görünmez. Ekran okuyucu adı bir kez okur.
+const logoHtml = () =>
+  `<a href="${SITE_ADRESI}/" style="display:block;height:40px;overflow:hidden;text-decoration:none">` +
+  `<img src="${EPOSTA_LOGOSU}" alt="" style="display:block;max-width:140px;max-height:40px;border:0">` +
+  `<span style="display:block;${YAZI};font-size:28px;line-height:40px;font-weight:bold;color:${RENK.murekkep}">Segika</span></a>`;
+
 // E-postanın gövdesi. Posta editörüne bu parça yapıştırılır.
 export const epostaHtml = (g: Girdi) => {
   const ust = aliciSatirlari(g.alici);
   const ic =
     satir(
-      `<a href="${SITE_ADRESI}/" style="text-decoration:none"><img src="${LOGO_ADRESI}" width="150" height="45" alt="Segika" style="display:block;border:0;width:150px;height:auto;${YAZI};font-size:22px;font-weight:bold;color:${RENK.murekkep}"></a>`,
+      logoHtml(),
       `padding:24px 24px 16px;border-bottom:1px solid ${RENK.cizgi}`,
     ) +
     (ust.length ? satir(ust.map(kacis).join('<br>'), `font-size:16px;line-height:25px;color:${RENK.soluk};padding:20px 24px 0`) : '') +

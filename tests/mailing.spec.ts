@@ -167,7 +167,7 @@ test('kopyalama panoya HTML ve düz metin yazar', async ({ page, context }, info
   expect(pano.turler).toEqual(expect.arrayContaining(['text/html', 'text/plain']));
   expect(pano.html).toContain('Merhaba Ayşe,');
   expect(pano.html).toContain('width="600"');
-  expect(pano.html).toContain('https://www.segika.com/gorsel/eposta/segika-logo.png');
+  expect(pano.html).toMatch(/<img[^>]+src="data:image\/png;base64,/);
   expect(pano.html).not.toMatch(/<script|<style|localhost/);
   expect(pano.metin).toMatch(/^Merhaba Ayşe,\n/);
   await expect(page.locator('[data-ilerleme-yazi]')).toHaveText('5 adımın 4 tanesi tamam.');
@@ -251,8 +251,8 @@ test('önizleme telefon ve bilgisayar genişliğini gösterir', async ({ page })
   });
   expect(olcum).toEqual({ tasan: 0, kucuk: 0 });
 
-  await expect(o.locator('img')).toHaveAttribute('alt', 'Segika');
-  await expect.poll(() => o.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(300);
+  await expect(o.locator('img')).toHaveAttribute('alt', '');
+  await expect.poll(() => o.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(280);
   await page.getByRole('button', { name: 'Görseller kapalı' }).click();
   await expect(o.locator('img')).toHaveCount(0);
   await expect(o.locator('a').first()).toHaveText('Segika');

@@ -1,7 +1,7 @@
 // /mailing sayfası: formu okur, önizlemeyi çizer, e-postayı kopyalar ya da indirir.
 // Alıcı bilgisi yalnız bellekte durur. Adres çubuğuna, sunucuya ve tarayıcı deposuna yazılmaz.
 // Yalnız gönderenin kendi bilgisi, kutu işaretliyse tarayıcı deposunda saklanır.
-import { epostaEml, epostaHtml, epostaMetin, guvenliBaglanti, randevuMetni, LOGO_ADRESI, type Girdi } from '../lib/eposta-sablonu.ts';
+import { epostaEml, epostaHtml, epostaMetin, guvenliBaglanti, randevuMetni, type Girdi } from '../lib/eposta-sablonu.ts';
 import { EN_COK_KART, kitleler, type KitleKodu } from '../data/mailing.ts';
 
 const DEPO_ANAHTARI = 'segika-mailing-gonderen';
@@ -47,17 +47,9 @@ export function mailingiBagla(form: HTMLFormElement) {
     const cizim = JSON.stringify([g, gorselsiz]);
     if (cizim === sonCizim) return;
     sonCizim = cizim;
-    // Önizlemede logo siteden gelir. Güvenlik kuralı başka adresten görsel yüklemez.
-    // Adres HTML yazılmadan önce değişir. Böylece tarayıcı uzak adrese hiç istek atmaz.
-    golge.innerHTML = epostaHtml(g).replaceAll(`src="${LOGO_ADRESI}"`, `src="${onizleme.dataset.logo}"`); // şablon bütün kullanıcı metnini kaçışlar
-    if (gorselsiz) {
-      for (const img of golge.querySelectorAll('img')) {
-        const yerine = document.createElement('span');
-        yerine.textContent = img.alt;
-        yerine.setAttribute('style', `${img.getAttribute('style') ?? ''};display:inline-block;width:auto;padding:8px 12px;border:1px dashed #4a5a5c`);
-        img.replaceWith(yerine);
-      }
-    }
+    golge.innerHTML = epostaHtml(g); // şablon bütün kullanıcı metnini kaçışlar
+    // Resim göstermeyen posta programı böyle görünür: resim kalkar, yerine Segika yazısı geçer.
+    if (gorselsiz) for (const img of golge.querySelectorAll('img')) img.remove();
     // Önizlemedeki bağlantılar iş yapmaz. Klavye durağı da olmazlar.
     for (const a of golge.querySelectorAll('a')) a.tabIndex = -1;
   };

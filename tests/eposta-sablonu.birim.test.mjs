@@ -1,7 +1,7 @@
 // E-posta şablonu: boş alanlar şablonu ve cümleyi bozmaz. Çıktı posta programlarına uygundur.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { selam, aliciSatirlari, firmaCumlesi, randevuMetni, guvenliBaglanti, kacis, epostaHtml, epostaBelge, epostaMetin, epostaEml, LOGO_ADRESI } from '../src/lib/eposta-sablonu.ts';
+import { selam, aliciSatirlari, firmaCumlesi, randevuMetni, guvenliBaglanti, kacis, epostaHtml, epostaBelge, epostaMetin, epostaEml } from '../src/lib/eposta-sablonu.ts';
 import { kitleler, kartlar, urunTanitimlari, varsayilanGirdi, EN_COK_KART, talepTesekkuru } from '../src/data/mailing.ts';
 import { istatistikler, sosyal, olcekKaynagi } from '../src/data/site.ts';
 
@@ -34,7 +34,8 @@ test('16 boş-dolu birleşimin hiçbiri bozuk metin üretmez', () => {
   for (let m = 0; m < 16; m++) {
     const alici = Object.fromEntries(alanlar.map((a, i) => [a, m & (1 << i) ? dolu[a] : '']));
     const g = girdi({ alici });
-    for (const cikti of [epostaHtml(g), epostaMetin(g)]) {
+    // Logonun base64 yazısı rastgele harflerdir. İçinde “NaN” geçebilir, bu yüzden aranmaz.
+    for (const cikti of [epostaHtml(g).replace(/base64,[^"]+/, ''), epostaMetin(g)]) {
       const ad = `birleşim ${m}`;
       assert.doesNotMatch(cikti, /undefined|null|NaN|\{[a-z]+\}/, ad);
       assert.doesNotMatch(cikti, / ,|,,|, ,|Sayın ,|Merhaba ,|\(\)|  için/, ad);
@@ -126,12 +127,6 @@ test('HTML posta programlarına uygundur', () => {
   assert.equal(html.match(/<table/g).length, 1);
   assert.match(html, /^<table[^>]*width="600"[^>]*style="width:100%;max-width:600px;/);
   for (const tablo of html.match(/<table[^>]*>/g)) assert.match(tablo, /role="presentation"/, tablo);
-  for (const img of html.match(/<img[^>]*>/g)) {
-    assert.match(img, /alt="[^"]+"/, img);
-    assert.match(img, /width="\d+"/, img);
-    assert.match(img, /src="https:\/\/www\.segika\.com\//, img);
-  }
-  assert.ok(html.includes(`src="${LOGO_ADRESI}"`));
   // Bütün bağlantılar mutlak ve güvenlidir.
   for (const a of html.match(/<a [^>]*>/g)) assert.match(a, /href="(https:\/\/|tel:\+|mailto:)[^"]+"/, a);
   for (const s of sosyal) assert.ok(html.includes(`href="${s.href}"`), s.ad);
@@ -141,6 +136,30 @@ test('HTML posta programlarına uygundur', () => {
   for (const boy of html.match(/font-size:(\d+)px/g)) assert.ok(Number(boy.match(/\d+/)[0]) >= 16, boy);
   assert.ok(Buffer.byteLength(epostaBelge(g)) < 100 * 1024, 'Gmail 102 KB üstünü keser.');
   assert.match(epostaBelge(g), /^<!doctype html>\s*<html lang="tr"/);
+});
+
+// Dışarıdan resim yüklenirse alıcı “resimler görünmüyor” uyarısı görür.
+test('hiçbir e-posta dışarıdan resim yüklemez, logo e-postanın içindedir', () => {
+  const hepsi = { alici: dolu, kartlar: kartlar.slice(0, 3).map((k) => k.kod), urunler: urunTanitimlari.map((u) => u.kod), randevu: { tarih: '2026-12-18', saat: '14:30', tur: 'Telefon görüşmesi', baglanti: 'https://meet.example.com/abc' } };
+  const girdiler = Object.keys(kitleler).flatMap((kod) => [varsayilanGirdi(kod), { ...varsayilanGirdi(kod), ...hepsi }]);
+  for (const g of girdiler) {
+    for (const html of [epostaHtml(g), epostaBelge(g)]) {
+      assert.doesNotMatch(html, /\sbackground\s*=|url\s*\(|@import|<link|<svg|\ssrcset\s*=|cid:|<(picture|source|video|audio|iframe|object|embed)\b/i);
+      const resimler = html.match(/<img[^>]*>/g);
+      assert.equal(resimler.length, 1);
+      const [resim] = resimler;
+      assert.match(resim, /\ssrc="data:image\/png;base64,[A-Za-z0-9+/=]+"/);
+      const veri = Buffer.from(resim.match(/base64,([^"]+)/)[1], 'base64');
+      assert.equal(veri.subarray(1, 4).toString(), 'PNG');
+      // Resim iki kat büyüktür: 280x80.
+      assert.deepEqual([veri.readUInt32BE(16), veri.readUInt32BE(20)], [280, 80]);
+      // Ekran okuyucu resmi atlar. Sabit ölçü yazılırsa resim görünmeyince boş çerçeve kalır.
+      assert.match(resim, /\salt=""/);
+      assert.doesNotMatch(resim, /\s(width|height)=|(?<!max-)(width|height)\s*:/);
+      // Resim silinince yerinde marka adı kalır.
+      assert.match(html.replace(resim, ''), /height:40px;overflow:hidden[^>]*><span[^>]*>Segika<\/span><\/a>/);
+    }
+  }
 });
 
 test('düz metin sürümü aynı bilgiyi taşır', () => {
