@@ -159,7 +159,7 @@ const altHtml = (g: Girdi) => {
 // Windows'taki Outlook CSS ölçüsüne bakmaz. width ve height yazılmazsa logoyu iki kat büyük gösterir.
 const logoHtml = (resim: string) =>
   `<a href="${SITE_ADRESI}/" style="display:block;text-decoration:none">` +
-  `<img src="${resim}" width="140" height="40" alt="Segika" style="display:block;border:0;${YAZI};font-size:28px;line-height:40px;font-weight:bold;color:${RENK.murekkep}"></a>`;
+  `<img src="${resim}" width="144" height="56" alt="Segika" style="display:block;border:0;${YAZI};font-size:28px;line-height:56px;font-weight:bold;color:${RENK.murekkep}"></a>`;
 
 // E-postanın gövdesi. Posta editörüne bu parça yapıştırılır.
 // Pano ek parça taşıyamaz. Bu yüzden kopyada resim HTML'in içindedir. SOGo gönderirken onu CID parçasına çevirir.
@@ -168,7 +168,8 @@ export const epostaHtml = (g: Girdi, logo = EPOSTA_LOGOSU) => {
   const ic =
     satir(
       logoHtml(logo),
-      `padding:24px 24px 16px;border-bottom:1px solid ${RENK.cizgi}`,
+      // Resmin kendi boşluğu 16 ve 12 pikseldir. Logo yine yazıyla aynı hizada başlar.
+      `padding:12px 8px 4px;border-bottom:1px solid ${RENK.cizgi}`,
     ) +
     (ust.length ? satir(ust.map(kacis).join('<br>'), `font-size:16px;line-height:25px;color:${RENK.soluk};padding:20px 24px 0`) : '') +
     satir(kacis(selam(g.alici)), `${govde};font-weight:bold;padding:20px 24px 8px`) +

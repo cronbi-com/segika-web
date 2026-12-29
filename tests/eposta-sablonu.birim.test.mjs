@@ -146,7 +146,7 @@ const logoyuDenetle = (html, adres) => {
   assert.equal(resimler.length, 1);
   assert.match(resimler[0], adres);
   // Resim görünmezse yerinde marka adı yazar. Ölçü yazılmazsa Windows'taki Outlook logoyu iki kat büyük gösterir.
-  assert.match(resimler[0], /\swidth="140" height="40" alt="Segika"/);
+  assert.match(resimler[0], /\swidth="144" height="56" alt="Segika"/);
   // Marka adı logonun yanında ikinci kez yazılmaz.
   assert.match(html, /<img[^>]*><\/a><\/td>/);
 };
@@ -179,7 +179,7 @@ test('hiçbir e-posta dışarıdan resim yüklemez, logo dosyada ek parçadır',
     assert.equal(veri.subarray(1, 4).toString(), 'PNG');
     assert.ok(veri.length < 40_000);
     // Resim iki kat büyüktür: 280x80.
-    assert.deepEqual([veri.readUInt32BE(16), veri.readUInt32BE(20)], [280, 80]);
+    assert.deepEqual([veri.readUInt32BE(16), veri.readUInt32BE(20)], [288, 112]);
   }
 });
 

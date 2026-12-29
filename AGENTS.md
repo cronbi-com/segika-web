@@ -45,7 +45,7 @@ Bu dosya bu depoda çalışan herkes içindir. Ajanlar da bu dosyaya uyar.
 - E-posta dışarıdan resim yüklemez. Yalnız logo resmi vardır. Logo PNG'dir ve `src/data/eposta-logo.ts` dosyasındadır.
 - İndirilen `.eml` dosyasında logo ek parçadır (CID). HTML'in içine yazılan resmi Outlook engeller ve uyarı verir.
 - Pano ek parça taşıyamaz. Bu yüzden kopyalanan görünümde logo HTML'in içindedir. SOGo gönderirken onu CID parçasına çevirir.
-- Logonun `alt` yazısı “Segika” olur. Posta programı resmi göstermezse bu yazı logonun yerine geçer.
+- Logonun `alt` yazısı “Segika” olur. Posta programı resmi göstermezse bu yazı logonun yerine geçer. Safari ailesi bu yazı yerine boş çerçeve gösterir.
 - `public/gorsel/eposta/segika-logo.png` silinmez. Eskiden gönderilmiş e-postalar bu resmi kullanır.
 - E-posta tek tablodur. İç içe tablo kullanılmaz, çünkü posta editörü iç tabloyu sağa kaydırıp taşırır.
 - E-postadaki her yazı en az 16 px olur. Bu, kullanıcının 15 Aralık 2026 Salı günkü kararıdır.
