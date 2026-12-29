@@ -48,8 +48,8 @@ export function mailingiBagla(form: HTMLFormElement) {
     if (cizim === sonCizim) return;
     sonCizim = cizim;
     golge.innerHTML = epostaHtml(g); // şablon bütün kullanıcı metnini kaçışlar
-    // Resim göstermeyen posta programı böyle görünür: resim kalkar, yerine Segika yazısı geçer.
-    if (gorselsiz) for (const img of golge.querySelectorAll('img')) img.remove();
+    // Resim göstermeyen posta programı böyle görünür: resim kalkar, yerinde alt yazısı durur.
+    if (gorselsiz) for (const img of golge.querySelectorAll('img')) img.replaceWith(Object.assign(document.createElement('span'), { textContent: img.alt, style: img.style.cssText }));
     // Önizlemedeki bağlantılar iş yapmaz. Klavye durağı da olmazlar.
     for (const a of golge.querySelectorAll('a')) a.tabIndex = -1;
   };

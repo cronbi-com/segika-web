@@ -188,6 +188,7 @@ test('taslak dosyası iner', async ({ page }) => {
   const icerik = fs.readFileSync(await inen.path(), 'utf8');
   expect(icerik).toMatch(/^MIME-Version: 1\.0\r\nX-Unsent: 1\r\nSubject: =\?UTF-8\?B\?/);
   expect(icerik).toContain('multipart/alternative');
+  expect(icerik).toContain('Content-ID: <segika-logo>');
   await expect(page.locator('[data-durum]')).toContainText('Taslak dosyası indi.');
 });
 
@@ -251,7 +252,7 @@ test('önizleme telefon ve bilgisayar genişliğini gösterir', async ({ page })
   });
   expect(olcum).toEqual({ tasan: 0, kucuk: 0 });
 
-  await expect(o.locator('img')).toHaveAttribute('alt', '');
+  await expect(o.locator('img')).toHaveAttribute('alt', 'Segika');
   await expect.poll(() => o.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(280);
   await page.getByRole('button', { name: 'Görseller kapalı' }).click();
   await expect(o.locator('img')).toHaveCount(0);

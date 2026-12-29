@@ -139,26 +139,47 @@ test('HTML posta programlarına uygundur', () => {
 });
 
 // Dışarıdan resim yüklenirse alıcı “resimler görünmüyor” uyarısı görür.
-test('hiçbir e-posta dışarıdan resim yüklemez, logo e-postanın içindedir', () => {
+const YASAK = /\sbackground\s*=|url\s*\(|@import|<link|<svg|\ssrcset\s*=|<(picture|source|video|audio|iframe|object|embed)\b/i;
+const logoyuDenetle = (html, adres) => {
+  assert.doesNotMatch(html, YASAK);
+  const resimler = html.match(/<img[^>]*>/g);
+  assert.equal(resimler.length, 1);
+  assert.match(resimler[0], adres);
+  // Resim görünmezse yerinde marka adı yazar. Ölçü yazılmazsa Windows'taki Outlook logoyu iki kat büyük gösterir.
+  assert.match(resimler[0], /\swidth="140" height="40" alt="Segika"/);
+  // Marka adı logonun yanında ikinci kez yazılmaz.
+  assert.match(html, /<img[^>]*><\/a><\/td>/);
+};
+// .eml dosyasının parçaları: tür, başlıklar ve çözülmüş içerik.
+const parcalariAyir = (eml) =>
+  eml
+    .split(/\r\n--[^\r\n]+/)
+    .filter((p) => /base64/i.test(p))
+    .map((p) => {
+      const [baslik, govde] = p.split('\r\n\r\n');
+      return { tur: baslik.match(/Content-Type: ([^;\r\n]+)/)[1], baslik, icerik: Buffer.from(govde.replace(/\r\n/g, ''), 'base64') };
+    });
+
+test('hiçbir e-posta dışarıdan resim yüklemez, logo dosyada ek parçadır', () => {
   const hepsi = { alici: dolu, kartlar: kartlar.slice(0, 3).map((k) => k.kod), urunler: urunTanitimlari.map((u) => u.kod), randevu: { tarih: '2026-12-18', saat: '14:30', tur: 'Telefon görüşmesi', baglanti: 'https://meet.example.com/abc' } };
   const girdiler = Object.keys(kitleler).flatMap((kod) => [varsayilanGirdi(kod), { ...varsayilanGirdi(kod), ...hepsi }]);
   for (const g of girdiler) {
-    for (const html of [epostaHtml(g), epostaBelge(g)]) {
-      assert.doesNotMatch(html, /\sbackground\s*=|url\s*\(|@import|<link|<svg|\ssrcset\s*=|cid:|<(picture|source|video|audio|iframe|object|embed)\b/i);
-      const resimler = html.match(/<img[^>]*>/g);
-      assert.equal(resimler.length, 1);
-      const [resim] = resimler;
-      assert.match(resim, /\ssrc="data:image\/png;base64,[A-Za-z0-9+/=]+"/);
-      const veri = Buffer.from(resim.match(/base64,([^"]+)/)[1], 'base64');
-      assert.equal(veri.subarray(1, 4).toString(), 'PNG');
-      // Resim iki kat büyüktür: 280x80.
-      assert.deepEqual([veri.readUInt32BE(16), veri.readUInt32BE(20)], [280, 80]);
-      // Ekran okuyucu resmi atlar. Sabit ölçü yazılırsa resim görünmeyince boş çerçeve kalır.
-      assert.match(resim, /\salt=""/);
-      assert.doesNotMatch(resim, /\s(width|height)=|(?<!max-)(width|height)\s*:/);
-      // Resim silinince yerinde marka adı kalır.
-      assert.match(html.replace(resim, ''), /height:40px;overflow:hidden[^>]*><span[^>]*>Segika<\/span><\/a>/);
-    }
+    // Kopyalanan HTML. Pano ek parça taşıyamaz. Resim burada HTML'in içindedir, SOGo gönderirken onu ek parçaya çevirir.
+    logoyuDenetle(epostaHtml(g), /\ssrc="data:image\/png;base64,[A-Za-z0-9+/=]+"/);
+
+    // İndirilen dosya bir e-postadır. HTML'in içine yazılan resmi Outlook engeller ve uyarı verir.
+    const parcalar = parcalariAyir(epostaEml(g));
+    assert.deepEqual(parcalar.map((p) => p.tur), ['text/plain', 'text/html', 'image/png']);
+    const html = parcalar[1].icerik.toString();
+    assert.doesNotMatch(html, /data:image/);
+    logoyuDenetle(html, /\ssrc="cid:[^"]+"/);
+    const { baslik, icerik: veri } = parcalar[2];
+    assert.equal(baslik.match(/Content-ID: <([^>]+)>/)[1], html.match(/src="cid:([^"]+)"/)[1]);
+    assert.match(baslik, /Content-Disposition: inline/);
+    assert.equal(veri.subarray(1, 4).toString(), 'PNG');
+    assert.ok(veri.length < 40_000);
+    // Resim iki kat büyüktür: 280x80.
+    assert.deepEqual([veri.readUInt32BE(16), veri.readUInt32BE(20)], [280, 80]);
   }
 });
 
@@ -187,9 +208,11 @@ test('.eml taslağı iki sürümü de taşır', () => {
   assert.match(eml, /\r\nContent-Type: multipart\/alternative; boundary="([^"]+)"\r\n/);
   const konu = eml.match(/\r\nSubject: =\?UTF-8\?B\?([^?]+)\?=\r\n/);
   assert.equal(Buffer.from(konu[1], 'base64').toString(), 'Teşvik notu: şğüöçı');
-  const parcalar = eml.split(/\r\n--[^\r\n]+/).slice(1, 3).map((p) => Buffer.from(p.split('\r\n\r\n')[1].replace(/\r\n/g, ''), 'base64').toString());
-  assert.equal(parcalar[0], epostaMetin(g));
-  assert.equal(parcalar[1], epostaBelge(g));
+  const [metin, belge] = parcalariAyir(eml).map((p) => p.icerik.toString());
+  assert.equal(metin, epostaMetin(g));
+  assert.equal(belge.replace(/src="[^"]+"/, ''), epostaBelge(g).replace(/src="[^"]+"/, ''));
+  // Resim HTML'in ekidir. Bu yüzden ikisi aynı kabın içindedir ve resim ayrı bir ek gibi görünmez.
+  assert.match(eml, /multipart\/related; type="text\/html"; boundary="[^"]+"\r\n\r\n--[^\r\n]+\r\nContent-Type: text\/html/);
   assert.match(eml, /text\/plain; charset=UTF-8[\s\S]*text\/html; charset=UTF-8/);
   for (const satir of eml.split('\r\n')) assert.ok(satir.length <= 78, 'satır 78 karakteri aşmaz');
   assert.doesNotMatch(eml, /\r\n(To|From|Bcc):/);

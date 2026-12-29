@@ -42,8 +42,10 @@ Bu dosya bu depoda çalışan herkes içindir. Ajanlar da bu dosyaya uyar.
 - Alıcı bilgisi yalnız tarayıcının belleğinde durur. Adres çubuğuna, sunucuya ve tarayıcı deposuna yazılmaz.
 - E-posta şablonu `src/lib/eposta-sablonu.ts` dosyasındadır. Hazır metinler `src/data/mailing.ts` dosyasındadır.
 - E-posta HTML'i tabloyla kurulur ve bütün stiller satır içidir. `<style>`, `<script>`, `class` ve `<div>` kullanılmaz.
-- E-posta dışarıdan resim yüklemez. Yalnız logo resmi vardır. Logo PNG'dir ve `src/data/eposta-logo.ts` dosyasından e-postanın içine yazılır.
-- Logonun altında “Segika” yazısı durur. Posta programı resmi göstermezse bu yazı logonun yerine geçer.
+- E-posta dışarıdan resim yüklemez. Yalnız logo resmi vardır. Logo PNG'dir ve `src/data/eposta-logo.ts` dosyasındadır.
+- İndirilen `.eml` dosyasında logo ek parçadır (CID). HTML'in içine yazılan resmi Outlook engeller ve uyarı verir.
+- Pano ek parça taşıyamaz. Bu yüzden kopyalanan görünümde logo HTML'in içindedir. SOGo gönderirken onu CID parçasına çevirir.
+- Logonun `alt` yazısı “Segika” olur. Posta programı resmi göstermezse bu yazı logonun yerine geçer.
 - `public/gorsel/eposta/segika-logo.png` silinmez. Eskiden gönderilmiş e-postalar bu resmi kullanır.
 - E-posta tek tablodur. İç içe tablo kullanılmaz, çünkü posta editörü iç tabloyu sağa kaydırıp taşırır.
 - E-postadaki her yazı en az 16 px olur. Bu, kullanıcının 15 Aralık 2026 Salı günkü kararıdır.

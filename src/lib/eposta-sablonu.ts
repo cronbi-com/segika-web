@@ -4,7 +4,7 @@
 // - Tek tablo vardır, iç içe tablo yoktur. Genişlik akışkandır, en çok 600 px olur.
 // - Her yazı en az 16 px olur.
 // - Outlook'a özel gizli kod (MSO koşulu, VML) yoktur. Posta editörü yapıştırırken o kodu silebilir.
-// - Dışarıdan resim yüklenmez. Logo e-postanın içindedir.
+// - Dışarıdan resim yüklenmez. Logo e-postaya ek parça (CID) olarak girer.
 // - Renkler burada sabit yazılır. E-postada CSS değişkeni çalışmaz. Değerler tokens.css ile aynıdır.
 import { iletisim, olcekKaynagi, sosyal, uygulama } from '../data/site.ts';
 import { EPOSTA_LOGOSU } from '../data/eposta-logo.ts';
@@ -155,20 +155,19 @@ const altHtml = (g: Girdi) => {
   );
 };
 
-// Logo. Gmail ve eski Outlook gömülü resmi göstermez. O zaman altındaki yazı yukarı çıkar ve logonun yerine geçer.
-// Resme width ve height yazılmaz. Yazılırsa resim görünmeyince yerinde boş çerçeve kalır.
-// Resim görününce yazı 40 px yüksek kutunun dışında kalır ve görünmez. Ekran okuyucu adı bir kez okur.
-const logoHtml = () =>
-  `<a href="${SITE_ADRESI}/" style="display:block;height:40px;overflow:hidden;text-decoration:none">` +
-  `<img src="${EPOSTA_LOGOSU}" alt="" style="display:block;max-width:140px;max-height:40px;border:0">` +
-  `<span style="display:block;${YAZI};font-size:28px;line-height:40px;font-weight:bold;color:${RENK.murekkep}">Segika</span></a>`;
+// Logo. Resim görünmezse yerinde "Segika" yazısı (alt) durur. Ekran okuyucu adı bir kez okur.
+// Windows'taki Outlook CSS ölçüsüne bakmaz. width ve height yazılmazsa logoyu iki kat büyük gösterir.
+const logoHtml = (resim: string) =>
+  `<a href="${SITE_ADRESI}/" style="display:block;text-decoration:none">` +
+  `<img src="${resim}" width="140" height="40" alt="Segika" style="display:block;border:0;${YAZI};font-size:28px;line-height:40px;font-weight:bold;color:${RENK.murekkep}"></a>`;
 
 // E-postanın gövdesi. Posta editörüne bu parça yapıştırılır.
-export const epostaHtml = (g: Girdi) => {
+// Pano ek parça taşıyamaz. Bu yüzden kopyada resim HTML'in içindedir. SOGo gönderirken onu CID parçasına çevirir.
+export const epostaHtml = (g: Girdi, logo = EPOSTA_LOGOSU) => {
   const ust = aliciSatirlari(g.alici);
   const ic =
     satir(
-      logoHtml(),
+      logoHtml(logo),
       `padding:24px 24px 16px;border-bottom:1px solid ${RENK.cizgi}`,
     ) +
     (ust.length ? satir(ust.map(kacis).join('<br>'), `font-size:16px;line-height:25px;color:${RENK.soluk};padding:20px 24px 0`) : '') +
@@ -186,8 +185,8 @@ export const epostaHtml = (g: Girdi) => {
 };
 
 // Tam belge. .eml taslağı ve indirilen dosya bu sürümü kullanır.
-export const epostaBelge = (g: Girdi) =>
-  `<!doctype html>\n<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${kacis(t(g.konu))}</title></head><body style="margin:0;padding:0;background-color:${RENK.zemin}">${epostaHtml(g)}</body></html>`;
+export const epostaBelge = (g: Girdi, logo?: string) =>
+  `<!doctype html>\n<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${kacis(t(g.konu))}</title></head><body style="margin:0;padding:0;background-color:${RENK.zemin}">${epostaHtml(g, logo)}</body></html>`;
 
 // --- Düz metin ---
 export const epostaMetin = (g: Girdi) => {
@@ -239,13 +238,19 @@ const konuBasligi = (konu: string) => {
 
 // Outlook ve Thunderbird bu dosyayı gönderilmemiş taslak olarak açar (X-Unsent).
 // Alıcı ve gönderen adresi dosyaya yazılmaz. Gönderen kişi adresi posta programında yazar.
+// Logo HTML'in ekidir (multipart/related). HTML'in içine yazılan resmi Outlook engeller ve uyarı verir.
+const LOGO_CID = 'segika-logo';
 export const epostaEml = (g: Girdi) => {
   const sinir = '=_segika_eposta_sinir';
-  const parca = (tur: string, icerik: string) => `--${sinir}\r\nContent-Type: ${tur}; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${sar(base64(icerik))}\r\n`;
+  const icSinir = '=_segika_govde';
+  const parca = (sinirAdi: string, basliklar: string[], icerik: string) =>
+    `--${sinirAdi}\r\n${[...basliklar, 'Content-Transfer-Encoding: base64'].join('\r\n')}\r\n\r\n${sar(icerik)}\r\n`;
   return (
     `MIME-Version: 1.0\r\nX-Unsent: 1\r\nSubject: ${konuBasligi(g.konu)}\r\nContent-Type: multipart/alternative; boundary="${sinir}"\r\n\r\n` +
-    parca('text/plain', epostaMetin(g)) +
-    parca('text/html', epostaBelge(g)) +
-    `--${sinir}--\r\n`
+    parca(sinir, ['Content-Type: text/plain; charset=UTF-8'], base64(epostaMetin(g))) +
+    `--${sinir}\r\nContent-Type: multipart/related; type="text/html"; boundary="${icSinir}"\r\n\r\n` +
+    parca(icSinir, ['Content-Type: text/html; charset=UTF-8'], base64(epostaBelge(g, `cid:${LOGO_CID}`))) +
+    parca(icSinir, ['Content-Type: image/png; name="segika.png"', 'Content-Disposition: inline; filename="segika.png"', `Content-ID: <${LOGO_CID}>`], EPOSTA_LOGOSU.split(',')[1]) +
+    `--${icSinir}--\r\n--${sinir}--\r\n`
   );
 };
