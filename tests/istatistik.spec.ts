@@ -19,7 +19,7 @@ test('ana sayfanın ilk ekranı en güçlü sayıları öne çıkarır', async (
 
 test('sitede eski istatistik kalmadı', () => {
   const kok = path.resolve('dist');
-  const eski = ['1,7 milyon', '1.7 milyon', '61 bin+', '20 bin+', '360 milyon', '16 bin+', '21 bin+', '60.000’in üzerinde', '20.000’den fazla'];
+  const eski = ['1,7 milyon', '1.7 milyon', '1.7 Milyon', '61 bin+', '20 bin+', '360 milyon', '16 bin+', '21 bin+', '60.000’in üzerinde', '20.000’den fazla'];
   const bulunan: string[] = [];
   const gez = (d: string) => {
     for (const f of fs.readdirSync(d, { withFileTypes: true })) {
