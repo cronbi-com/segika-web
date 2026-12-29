@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import seo from '../src/icerik/gecis-seo.json' with { type: 'json' };
 import { gecisRobots, gecisSeo } from '../src/lib/gecis';
 import { konuArsivleri } from '../src/data/konu-arsivleri';
+import { istatistik } from '../src/data/site';
 import canli from '../src/icerik/canli-icerik.json' with { type: 'json' };
 import arsivler from '../src/icerik/gecis-arsiv.json' with { type: 'json' };
 
@@ -180,7 +181,8 @@ test('Türkiye Lideri canlı görselle açılır ve arşivden kendi adresine ba�
   await page.getByRole('link', { name: 'Segika’nın işlem hacmi' }).click();
   await expect(page).toHaveURL(/\/portfolio-items\/ab-turkiye-lideri\/$/);
   await expect(page.getByRole('heading', { name: 'Segika’nın işlem hacmi', level: 1 })).toBeVisible();
-  await expect(page.getByText('1.7 Milyon Çalışan', { exact: true })).toBeVisible();
+  await expect(page.locator('.lider__sayi')).toHaveText(`${istatistik('calisan').deger} ${istatistik('calisan').aciklama}.`);
+  await expect(page.locator('main')).not.toContainText(/1[.,]7 milyon|en büyük|zirvede/i);
   const gorsel = page.locator('main img[src$="/sgk-lider.svg"]');
   await expect.poll(() => gorsel.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
