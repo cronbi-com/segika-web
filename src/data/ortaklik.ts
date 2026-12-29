@@ -230,7 +230,7 @@ export const isBolumuNotu = 'Arkadaşını getir ve marka elçisi yollarında ü
 
 // Her yolun kazancı. Çözüm ortağı ve marka elçisi kazanç planını kullanır. Arkadaşını getir yolunun ödülü ücretsiz kullanımdır (tavsiye.ts).
 export const yolKazanci: Record<string, { katki: 'tanistir' | 'kapatir' | null; baslik: string; metin: string }> = {
-  cozum: { katki: 'kapatir', baslik: 'Satışı kapatan ortağın seviyeleri', metin: 'Ürünü siz gösterir ve desteği siz verirsiniz. Bu yüzden satışı kapatma oranları geçerlidir. Kazancınızı Segika’ya fatura keserek alırsınız.' },
+  cozum: { katki: 'kapatir', baslik: 'Satışı kapatan ortağın seviyeleri', metin: 'Ürünü siz gösterir ve desteği siz verirsiniz. Bu yüzden satışı kapatma oranları geçerlidir. Kazancınızı vergi durumunuza uygun belgeyle alırsınız.' },
   elci: { katki: 'tanistir', baslik: 'Tanıştıran ortağın seviyeleri', metin: 'Bağlantınızdan gelen müşteri ödeme yaparsa pay kazanırsınız. Satışı Segika kapatır. Bu yüzden tanıştırma oranları geçerlidir.' },
   tavsiye: { katki: null, baslik: 'Ödülünüz ücretsiz kullanımdır.', metin: 'Yeni müşteri yıllık paket alır ve 60 gün kullanmaya devam ederse Segika ücretsiz kullanımı hesabınıza yazar. Ödül nakit ödeme değildir.' },
 };
