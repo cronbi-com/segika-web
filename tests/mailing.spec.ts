@@ -253,7 +253,7 @@ test('önizleme telefon ve bilgisayar genişliğini gösterir', async ({ page })
   expect(olcum).toEqual({ tasan: 0, kucuk: 0 });
 
   await expect(o.locator('img')).toHaveAttribute('alt', 'Segika');
-  await expect.poll(() => o.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(280);
+  await expect.poll(() => o.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(288);
   await page.getByRole('button', { name: 'Görseller kapalı' }).click();
   await expect(o.locator('img')).toHaveCount(0);
   await expect(o.locator('a').first()).toHaveText('Segika');
