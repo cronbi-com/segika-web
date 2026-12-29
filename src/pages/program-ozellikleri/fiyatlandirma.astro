@@ -14,9 +14,9 @@ const kaynak = canliIcerik['/program-ozellikleri/fiyatlandirma/'];
 const ekBolumler = kaynak.bolumler.filter(({ tur }) => tur !== 'paketler');
 
 const sorular = [
-  { s: 'Fiyat neye göre değişir?', c: 'Fiyat paketinize ve çalışan sayınıza göre değişir. Kaydırıcıyla çalışan sayınızı seçin. Üç paketin fiyatı birlikte görünür.' },
+  { s: 'Fiyat neye göre değişir?', c: 'Fiyat pakete ve çalışan sayısına göre değişir. Kaydırıcıdan çalışan sayınızı seçin. 500 çalışana kadar üç paketin aylık fiyatını görün.' },
   { s: '500’den fazla çalışanım var. Ne yapmalıyım?', c: 'Segika 500’den fazla çalışan için yazılı teklif verir. Teklif formunu doldurun ya da bizi arayın.' },
-  { s: 'Fiyatlara KDV dahil mi?', c: 'segika.com fiyat sayfası KDV durumunu yazmıyor. Güncel fiyatı ve KDV durumunu Segika’dan yazılı isteyin.' },
+  { s: 'Fiyatlara KDV dahil mi?', c: 'Bu sayfa KDV durumunu yazmaz. Segika’dan yazılı teklif isteyin. Teklifte KDV’nin fiyata dahil olup olmadığını sorun.' },
   { s: 'Hangi paketi seçmeliyim?', c: 'Teşvik hesabı istiyorsanız SGK Teşvik paketini seçin. Bildirimlerin kendiliğinden yapılmasını istiyorsanız SGK Otomasyon paketini seçin. İkisini de istiyorsanız Teşvik ve Otomasyon paketini seçin.' },
   { s: 'Bordro entegrasyonu hangi pakette var?', c: 'Luca, Mikro, ETA ve özel entegrasyon SGK Teşvik ve Otomasyon paketindedir.' },
 ];

@@ -1,7 +1,7 @@
 {
   "/": {
-    "title": "SGK Teşvik ve Otomasyon Programı | Segika",
-    "description": "SGK teşviklerini hesaplayın, sağlık raporlarını takip edin, kimlik bildirimlerini ve İŞKUR işgücü çizelgelerini Segika ile yönetin.",
+    "title": "SGK Teşvik ve Otomasyon Programı: Teşvik Kaçmasın | Segika",
+    "description": "Kaçan SGK teşviki, fazladan ödenen primdir. Segika teşviki hesaplar, raporu onaylar, kimlik bildirimini yapar. 34 bin+ firma Segika’yı her ay kullanır.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageSecure": true,
@@ -14,10 +14,10 @@
     "schemaPublished": "2025-08-06T09:16:42-03:00"
   },
   "/author/admin/": {
-    "title": "Segika Yönetici Hesabının Yazıları",
-    "description": "Segika’nın program özellikleri, SGK işveren rehberi ve danışmanlık yazılarını bu yazar arşivinde inceleyin.",
+    "title": "Segika Ekibinin SGK ve İK Yazıları",
+    "description": "Segika ekibi program özelliklerini, SGK işveren rehberini ve danışmanlık yazılarını burada topladı. Bildirim sürelerini kaçırmamak için okuyun.",
     "ogType": "profile",
-    "ogTitle": "Segika Yönetici Hesabının Yazıları",
+    "ogTitle": "Segika Ekibinin SGK ve İK Yazıları",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -28,7 +28,7 @@
   },
   "/author/ahmet-seker/": {
     "title": "Ahmet Şeker Yazı Arşivi | Segika",
-    "description": "Ahmet Şeker’in Segika’daki yazar arşivi. Bu arşivde yayımlanmış yazı bulunmuyor.",
+    "description": "Ahmet Şeker’in Segika’daki yazar arşivi. Bu arşivde henüz yazı yok. SGK ve İK rehberleri için bloga geçin.",
     "ogType": "profile",
     "ogTitle": "Ahmet Şeker Yazı Arşivi | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
@@ -40,8 +40,8 @@
     "ogImageAlt": "Segika logosu"
   },
   "/blog/": {
-    "title": "Blog SGK Otomasyon Yazılımı",
-    "description": "Şirket kurmaktan işten çıkışa kadar 220 sade rehber. İşverenler, İK çalışanları ve mali müşavirler için.",
+    "title": "SGK, İK ve Bordro Rehberleri | Segika Blog",
+    "description": "Şirket kurmaktan işten çıkışa kadar 220 sade rehber. İşveren, İK ve mali müşavir bir sonraki adımı gözden kaçırmasın.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -52,8 +52,8 @@
     "ogImageAlt": "Segika logosu"
   },
   "/cerez-politikasi-ab/": {
-    "title": "Çerez Politikası (AB) SGK Otomasyon Yazılımı",
-    "description": "Avrupa Ekonomik Alanı ve İsviçre için Segika çerez politikası.",
+    "title": "Çerez Politikası (AB) | Segika",
+    "description": "Avrupa Ekonomik Alanı ve İsviçre’den gelen ziyaretçiler için Segika’nın çerez politikası.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -62,8 +62,8 @@
     "ogImageAlt": "Segika logosu"
   },
   "/danismanlik-hizmetleri/": {
-    "title": "Danışmanlık Hizmetleri SGK Otomasyon Yazılımı",
-    "description": "Danışmanlık Hizmetleri; İş ve Sosyal Güvenlik Hukuku danışmanlığımız, İnsan Kaynakları Yönetimi çözümlerimiz ve Personel Bulma ve İşe Alım hizmetlerimiz birbiriyle entegre çalışarak işletmenizin hem yasal güvenceye hem de sürdürülebilir insan kaynağına kavuşmasını sağlar.",
+    "title": "İş Hukuku, İK ve İşe Alım Danışmanlığı | Segika",
+    "description": "İş ve sosyal güvenlik hukuku, İK yönetimi ve işe alım danışmanlığı tek ekipte. Riski büyümeden görün. Doğru kişiyi zamanında bulun.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/insan-kaynaklari-yonetimi-danismanligi-800.jpg",
     "ogImageSecure": true,
@@ -74,8 +74,8 @@
     "ogUpdatedTime": "2025-08-09T17:50:30-03:00"
   },
   "/danismanlik/insan-kaynaklari-yonetimi/": {
-    "title": "İnsan Kaynakları Yönetimi SGK Otomasyon Yazılımı",
-    "description": "İnsan kaynakları yönetimi ile, kurumunuzun yapısına uygun çözümlerle hem çalışan memnuniyetini hem de verimliliği artırın.",
+    "title": "İnsan Kaynakları Yönetimi Danışmanlığı | Segika",
+    "description": "İK düzeninizi firmanıza göre kurun. Kadro, ücret, performans ve mevzuatta danışmanlık alın. Aynı sorunu her ay baştan çözmeyin.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-insan-kaynaklari-yonetimi-800.jpg",
     "ogImageSecure": true,
@@ -87,8 +87,8 @@
     "author": "admin"
   },
   "/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/": {
-    "title": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı SGK Otomasyon Yazılımı",
-    "description": "İş ve Sosyal Güvenlik Hukuku danışmanlığı hizmeti, şirketinizin yasal mevzuata tam uyumunu sağlar, riskleri önceden tespit eder ve çözüm odaklı öneriler sunar.",
+    "title": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı | Segika",
+    "description": "İş ve sosyal güvenlik hukukunda riski erken görün. Fesih, denetim ve SGK uyuşmazlığında danışmanlık alın. Sorunu büyümeden çözün.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-is-ve-sosyal-guvenlik-hukuku-danismanligi-800.jpg",
     "ogImageSecure": true,
@@ -100,8 +100,8 @@
     "author": "admin"
   },
   "/danismanlik/personel-bulma-ve-ise-alim/": {
-    "title": "Personel Bulma ve İşe Alım SGK Otomasyon Yazılımı",
-    "description": "Personel bulma ve işe alım danışmanlığı hizmetlerimiz; şirketinizin kültürüne, ihtiyaçlarına ve sektörel dinamiklerine uygun, nitelikli insan kaynağına ulaşmanızı sağlar.",
+    "title": "Personel Bulma ve İşe Alım Danışmanlığı | Segika",
+    "description": "Doğru kişiyi zamanında bulun. Mavi yaka, beyaz yaka ve üst düzey işe alımda danışmanlık alın. Yanlış işe alımın maliyetinden kaçının.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-personel-bulma-ise-alim-800.jpg",
     "ogImageSecure": true,
@@ -113,8 +113,8 @@
     "author": "admin"
   },
   "/duyurular/": {
-    "title": "Duyurular | Segika",
-    "description": "Segika’nın duyuru arşivinde program özellikleri, teşvikler ve SGK işveren rehberi yazıları.",
+    "title": "Segika Duyuruları | SGK, Teşvik ve Program Haberleri",
+    "description": "Segika’nın yeni özelliklerini, teşvik haberlerini ve SGK işveren rehberlerini burada bulun. Sizi etkileyen değişikliği zamanında öğrenin.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -125,8 +125,8 @@
     "schema": "CollectionPage"
   },
   "/duyurular/page/2/": {
-    "title": "Duyurular, Sayfa 2 | Segika",
-    "description": "Segika’nın duyuru arşivinde program özellikleri, teşvikler ve SGK işveren rehberi yazıları. Sayfa 2.",
+    "title": "Segika Duyuruları, Sayfa 2",
+    "description": "Segika duyuru arşivinin 2. sayfası. Önceki özellik, teşvik ve SGK işveren rehberi duyurularını burada bulun.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -138,8 +138,8 @@
     "schema": "CollectionPage"
   },
   "/duyurular/page/3/": {
-    "title": "Duyurular, Sayfa 3 | Segika",
-    "description": "Segika’nın duyuru arşivinde program özellikleri, teşvikler ve SGK işveren rehberi yazıları. Sayfa 3.",
+    "title": "Segika Duyuruları, Sayfa 3",
+    "description": "Segika duyuru arşivinin 3. sayfası. Önceki özellik, teşvik ve SGK işveren rehberi duyurularını burada bulun.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -151,8 +151,8 @@
     "schema": "CollectionPage"
   },
   "/duyurular/page/4/": {
-    "title": "Duyurular, Sayfa 4 | Segika",
-    "description": "Segika’nın duyuru arşivinde program özellikleri, teşvikler ve SGK işveren rehberi yazıları. Sayfa 4.",
+    "title": "Segika Duyuruları, Sayfa 4",
+    "description": "Segika duyuru arşivinin 4. sayfası. Önceki özellik, teşvik ve SGK işveren rehberi duyurularını burada bulun.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -164,8 +164,8 @@
     "schema": "CollectionPage"
   },
   "/duyurular/page/5/": {
-    "title": "Duyurular, Sayfa 5 | Segika",
-    "description": "Segika’nın duyuru arşivinde program özellikleri, teşvikler ve SGK işveren rehberi yazıları. Sayfa 5.",
+    "title": "Segika Duyuruları, Sayfa 5",
+    "description": "Segika duyuru arşivinin 5. sayfası. Önceki özellik, teşvik ve SGK işveren rehberi duyurularını burada bulun.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -177,7 +177,7 @@
   },
   "/gizlilik/": {
     "title": "Gizlilik ve Kişisel Veriler | Segika",
-    "description": "Segika’nın site ziyaretçilerine ve müşterilerine ait kişisel verileri nasıl topladığını, kullandığını ve koruduğunu inceleyin.",
+    "description": "Segika kişisel verilerinizi nasıl toplar, kullanır ve korur? Bu sayfa site ziyaretçileri ve müşteriler için yazıldı.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -187,8 +187,8 @@
     "ogImageAlt": "Segika logosu"
   },
   "/hakkimizda/": {
-    "title": "Hakkımızda SGK Otomasyon Yazılımı",
-    "description": "Türkiye genelinde firmaların ve muhasebe ofislerinin insan kaynakları süreçlerini dijitalleştiriyoruz.",
+    "title": "Hakkımızda | 34 Bin+ Firmanın SGK Yazılımı Segika",
+    "description": "34 bin+ firma her ay Segika kullanır. Segika her ay 2,4 milyon+ çalışanın SGK işini yürütür. Sayılar Segika’nın kendi işlem kayıtlarıdır.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -200,8 +200,8 @@
     "schema": "AboutPage"
   },
   "/iletisim/": {
-    "title": "İletişim | Segika",
-    "description": "Segika’ya telefonla ulaşın veya iletişim formunu doldurarak ekibimize mesaj gönderin.",
+    "title": "İletişim | Segika SGK Teşvik ve Otomasyon",
+    "description": "Segika’ya telefonla ya da WhatsApp ile ulaşın. Formu doldurun. Ekibimiz hafta içi 09:00 ile 18:00 arası sizi arar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -213,8 +213,8 @@
     "schema": "ContactPage"
   },
   "/iskur-bildirimi-programi/": {
-    "title": "İŞKUR Bildirimi Programı SGK Otomasyon Yazılımı",
-    "description": "İŞKUR Bildirimi Programı ile SGK verilerini kullanarak İŞKUR işgücü çizelgesi bildirimi yapmak, artık dakikalar alıyor ve hatasız gerçekleşiyor.",
+    "title": "İŞKUR Bildirimi Programı | İşgücü Çizelgesi | Segika",
+    "description": "Segika İŞKUR işgücü çizelgesini SGK verinizden hazırlar. Siz onay verirsiniz. Bütün işyerleri tek seferde gider. İŞKUR sitesine şifre yazmazsınız.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-iskur-isgucu-cizelgesi-raporu-1000x815-1.jpg",
     "ogImageSecure": true,
@@ -225,10 +225,10 @@
     "ogUpdatedTime": "2026-02-07T18:41:03-03:00"
   },
   "/kategori/danismanlik/": {
-    "title": "Danışmanlık – SGK Otomasyon Yazılımı",
-    "description": "İnsan kaynakları yönetimi, işe alım ve iş hukuku danışmanlığı hakkında Segika’nın hizmetlerini inceleyin.",
+    "title": "Danışmanlık: İş Hukuku, İK ve İşe Alım | Segika",
+    "description": "İş hukuku, İK yönetimi ve işe alım danışmanlığı hakkında Segika’nın hizmetleri. Riski büyümeden görün. Doğru kişiyi zamanında bulun.",
     "ogType": "website",
-    "ogTitle": "Danışmanlık",
+    "ogTitle": "Danışmanlık: İş Hukuku, İK ve İşe Alım | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -237,10 +237,10 @@
     "schema": "CollectionPage"
   },
   "/kategori/duyurular/": {
-    "title": "Duyurular – SGK Otomasyon Yazılımı",
-    "description": "Duyurular kategorisinin arşivi. Segika’nın genel duyuru akışına ayrıca ulaşabilirsiniz.",
+    "title": "Duyurular | Segika SGK Otomasyon Yazılımı",
+    "description": "Segika duyurular kategorisinin arşivi. Yeni özellikleri ve SGK haberlerini kaçırmamak için genel duyuru akışını da izleyin.",
     "ogType": "website",
-    "ogTitle": "Duyurular",
+    "ogTitle": "Duyurular | Segika SGK Otomasyon Yazılımı",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -249,10 +249,10 @@
     "ogImageAlt": "Segika logosu"
   },
   "/kategori/kurallar/": {
-    "title": "Kurallar – SGK Otomasyon Yazılımı",
-    "description": "Segika’nın kullanım koşulları, gizlilik politikası ve çerez ayarlarına buradan ulaşabilirsiniz.",
+    "title": "Kurallar: Koşullar, Gizlilik ve Çerezler | Segika",
+    "description": "Segika’nın kullanım koşullarını, gizlilik politikasını ve çerez ayarlarını tek yerde bulun.",
     "ogType": "website",
-    "ogTitle": "Kurallar",
+    "ogTitle": "Kurallar: Koşullar, Gizlilik ve Çerezler | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -261,10 +261,10 @@
     "schema": "CollectionPage"
   },
   "/kategori/program-ozellikleri/": {
-    "title": "Program Özellikleri – SGK Otomasyon Yazılımı",
-    "description": "SGK teşvik hesaplama, sağlık raporu takibi, kimlik bildirimi ve İK araçları hakkında Segika’nın program özelliklerini inceleyin.",
+    "title": "Program Özellikleri | SGK Teşvik ve Otomasyon | Segika",
+    "description": "Teşvik hesabı, sağlık raporu onayı, kimlik bildirimi ve İK araçları. Ekibinizin hâlâ elle yaptığı işi Segika’ya bırakın.",
     "ogType": "website",
-    "ogTitle": "Program Özellikleri",
+    "ogTitle": "Program Özellikleri | SGK Teşvik ve Otomasyon | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -273,10 +273,10 @@
     "schema": "CollectionPage"
   },
   "/kategori/sgk-isveren-rehberi/": {
-    "title": "SGK İşveren Rehberi – SGK Otomasyon Yazılımı",
-    "description": "İş yeri tescili, sigortalı bildirimleri, iş kazası, prim ödeme, denetim ve itiraz konularını SGK işveren rehberiyle inceleyin.",
+    "title": "SGK İşveren Rehberi: Bildirim, Prim ve Denetim | Segika",
+    "description": "İşyeri tescili, sigortalı bildirimi, iş kazası, prim, denetim ve itiraz. Süre kaçmadan SGK işveren rehberini okuyun.",
     "ogType": "website",
-    "ogTitle": "SGK İşveren Rehberi",
+    "ogTitle": "SGK İşveren Rehberi: Bildirim, Prim ve Denetim | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -285,10 +285,10 @@
     "schema": "CollectionPage"
   },
   "/kategori/sgk-tesvikleri/": {
-    "title": "SGK Teşvikleri – SGK Otomasyon Yazılımı",
-    "description": "SGK teşvikleri hakkında kaynak metinler: 5510, 6322, 5746, 2828, 3294, 14857 ve 6111. Güncel yararlanma koşulları ayrıca doğrulanmalıdır.",
+    "title": "SGK Teşvikleri: 6111, 5510 ve Diğer Teşvikler | Segika",
+    "description": "5510, 6322, 5746, 2828, 3294, 14857 ve 6111 teşviklerinin kaynak metinleri. Hakkınız olan teşviki kaçırmayın. Güncel koşulları ayrıca doğrulayın.",
     "ogType": "website",
-    "ogTitle": "SGK Teşvikleri",
+    "ogTitle": "SGK Teşvikleri: 6111, 5510 ve Diğer Teşvikler | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -298,7 +298,7 @@
   },
   "/kategori/uncategorized/": {
     "title": "Kategorisiz Yazılar | Segika",
-    "description": "Bu arşiv, kategori atanmamış Segika yazıları için ayrılmıştır. Arşivde yayımlanmış yazı bulunmuyor.",
+    "description": "Kategori atanmamış Segika yazılarının arşivi. Bu arşivde henüz yazı yok. SGK rehberleri için bloga geçin.",
     "ogType": "website",
     "ogTitle": "Kategorisiz Yazılar | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
@@ -309,8 +309,8 @@
     "ogImageAlt": "Segika logosu"
   },
   "/kimlik-bildirimi-programi/": {
-    "title": "Kimlik Bildirimi Programı SGK Otomasyon Yazılımı",
-    "description": "Kimlik bildirimi programı, SGK verilerini çekerek personel hareketlerinizi izler ve kimlik bildirimlerini otomatik olarak gerçekleştirir.",
+    "title": "Kimlik Bildirimi Programı: Her Gece Otomatik | Segika",
+    "description": "Bildirilmeyen çalışan ceza riski doğurur. Segika işe giren ve çıkan çalışanı her gece Emniyete ya da Jandarmaya bildirir.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-otomatik-kimlik-bildirimi-1280x781-1.png",
     "ogImageSecure": true,
@@ -321,10 +321,10 @@
     "ogUpdatedTime": "2026-02-07T18:42:06-03:00"
   },
   "/konu/insan-kaynaklari-araclari/": {
-    "title": "İnsan Kaynakları Araçları – SGK Otomasyon Yazılımı",
-    "description": "Maaş, tazminat, deneme süresi ve insan kaynakları raporları hakkında yazılar.",
+    "title": "İK Araçları: Maaş, Tazminat ve Deneme Süresi | Segika",
+    "description": "Maaş, tazminat ve deneme süresi hesabında tek hata pahalıya mal olur. Segika’nın İK araçlarıyla ilgili yazılar burada.",
     "ogType": "website",
-    "ogTitle": "İnsan Kaynakları Araçları",
+    "ogTitle": "İK Araçları: Maaş, Tazminat ve Deneme Süresi | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -333,10 +333,10 @@
     "schema": "CollectionPage"
   },
   "/konu/iskur-araclari/": {
-    "title": "İŞKUR Araçları – SGK Otomasyon Yazılımı",
-    "description": "İŞKUR işgücü çizelgesi hazırlama ve otomatik bildirim hakkında yazılar.",
+    "title": "İŞKUR İşgücü Çizelgesi ve Araçları | Segika",
+    "description": "İŞKUR işgücü çizelgesini elle hazırlamayın. Segika çizelgeyi hazırlar. Siz onaylarsınız. Segika gönderir. İlgili yazılar burada.",
     "ogType": "website",
-    "ogTitle": "İŞKUR Araçları",
+    "ogTitle": "İŞKUR İşgücü Çizelgesi ve Araçları | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -345,10 +345,10 @@
     "schema": "CollectionPage"
   },
   "/konu/myk-belge-sorgulama/": {
-    "title": "MYK Belge Sorgulama – SGK Otomasyon Yazılımı",
-    "description": "Mesleki yeterlilik belgesi sorgulama, belge süresi ve işyeri bazlı MYK analizi hakkında yazılar.",
+    "title": "MYK Belge Sorgulama ve Takibi | Segika",
+    "description": "Süresi dolan MYK belgesini iş aksamadan fark edin. Segika belgeleri sorgular ve süre sonlarını raporlar. İlgili yazılar burada.",
     "ogType": "website",
-    "ogTitle": "MYK Belge Sorgulama",
+    "ogTitle": "MYK Belge Sorgulama ve Takibi | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -357,10 +357,10 @@
     "schema": "CollectionPage"
   },
   "/konu/raporlar/": {
-    "title": "Raporlar – SGK Otomasyon Yazılımı",
-    "description": "SGK ve insan kaynakları raporları hakkında yazılar.",
+    "title": "SGK ve İnsan Kaynakları Raporları | Segika",
+    "description": "SGK ve İK raporlarını tek tek toplamayın. Segika bütün işyerlerinizin raporunu tek ekranda hazırlar. İlgili yazılar burada.",
     "ogType": "website",
-    "ogTitle": "Raporlar",
+    "ogTitle": "SGK ve İnsan Kaynakları Raporları | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -369,10 +369,10 @@
     "schema": "CollectionPage"
   },
   "/konu/sgk-otomasyon/": {
-    "title": "SGK Otomasyon – SGK Otomasyon Yazılımı",
-    "description": "Kimlik bildirimi, rapor onayı, İŞKUR ve belge takibi hakkında yazılar.",
+    "title": "SGK Otomasyonu: Kimlik, Rapor ve İŞKUR | Segika",
+    "description": "Elle yapılan bildirim kolayca gecikir. Segika kimlik bildirimini ve rapor onayını yapar. İŞKUR çizelgesini sizin onayınızla gönderir.",
     "ogType": "website",
-    "ogTitle": "SGK Otomasyon",
+    "ogTitle": "SGK Otomasyonu: Kimlik, Rapor ve İŞKUR | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -381,10 +381,10 @@
     "schema": "CollectionPage"
   },
   "/konu/sgk-tesvik-hesaplama/": {
-    "title": "SGK Teşvik Hesaplama – SGK Otomasyon Yazılımı",
-    "description": "SGK teşvik hesaplama, raporlar, simülasyon, potansiyel teşvik, sektörler ve fiyatlandırma yazıları.",
+    "title": "SGK Teşvik Hesaplama Rehberi | Segika",
+    "description": "Hak ettiğiniz prim indirimini gözden kaçırmayın. SGK teşvik hesaplama, simülasyon, potansiyel teşvik ve fiyat yazıları burada.",
     "ogType": "website",
-    "ogTitle": "SGK Teşvik Hesaplama",
+    "ogTitle": "SGK Teşvik Hesaplama Rehberi | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -393,10 +393,10 @@
     "ogImageAlt": "Segika logosu"
   },
   "/konu/sgk-vizite-sistemi/": {
-    "title": "SGK Vizite Sistemi – SGK Otomasyon Yazılımı",
-    "description": "SGK Vizite Sistemi: sağlık raporu otomatik onaylama, iş kazası takibi ve sağlık raporu takibi yazıları.",
+    "title": "SGK Vizite Sistemi: Rapor Onayı ve Kaza Takibi | Segika",
+    "description": "Bekleyen raporu ve kaza kaydını zamanında görün. Sağlık raporu onayı, rapor takibi ve iş kazası takibi yazıları burada.",
     "ogType": "website",
-    "ogTitle": "SGK Vizite Sistemi",
+    "ogTitle": "SGK Vizite Sistemi: Rapor Onayı ve Kaza Takibi | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -405,10 +405,10 @@
     "schema": "CollectionPage"
   },
   "/konu/sgk-yardimci-araclar/": {
-    "title": "SGK Yardımcı Araçlar – SGK Otomasyon Yazılımı",
-    "description": "SGK yardımcı araçları, hizmet listesi, işe giriş–çıkış ve tahakkuk raporları hakkında yazılar.",
+    "title": "SGK Yardımcı Araçlar: Hizmet Listesi ve Tahakkuk | Segika",
+    "description": "SGK ekranlarında tek tek dolaşmayın. Hizmet listesi, işe giriş çıkış listesi ve tahakkuk raporu yazıları burada.",
     "ogType": "website",
-    "ogTitle": "SGK Yardımcı Araçlar",
+    "ogTitle": "SGK Yardımcı Araçlar: Hizmet Listesi ve Tahakkuk | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -417,8 +417,8 @@
     "schema": "CollectionPage"
   },
   "/kurallar/cerez-ayarlari/": {
-    "title": "Çerez Ayarları SGK Otomasyon Yazılımı",
-    "description": "SGK Teşvik Çerez Ayarları",
+    "title": "Çerez Ayarları | Segika",
+    "description": "Segika’nın çerez metnini okuyun. Bu sitenin tarayıcınızda ne sakladığını öğrenin.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -430,8 +430,8 @@
     "author": "admin"
   },
   "/kurallar/gizlilik-politikasi/": {
-    "title": "Gizlilik Politikası | Segika",
-    "description": "Segika’nın kişisel verileri hangi amaçlarla işlediğini ve KVKK kapsamındaki haklarınızı nasıl kullanabileceğinizi öğrenin.",
+    "title": "Gizlilik Politikası ve KVKK Haklarınız | Segika",
+    "description": "Segika’nın kişisel verilerinizi neden işlediğini öğrenin. KVKK kapsamındaki haklarınızı nasıl kullanacağınızı okuyun.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -444,7 +444,7 @@
   },
   "/kurallar/kullanim-kosullari/": {
     "title": "Kullanım Koşulları | Segika",
-    "description": "Segika’nın web sitesi, mobil uygulaması ve ilgili hizmetlerine yönelik kullanım kurallarını, hakları ve yükümlülükleri inceleyin.",
+    "description": "Segika sitesini, mobil uygulamasını ve hizmetlerini kullanma kurallarını okuyun. Haklarınızı ve yükümlülüklerinizi öğrenin.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -456,8 +456,8 @@
     "author": "admin"
   },
   "/portfolio-items/ab-otomatik-kimlik-bildirimi/": {
-    "title": "AB Otomatik Kimlik Bildirimi SGK Otomasyon Yazılımı",
-    "description": "SGK verileriyle otomatik kimlik bildirimi. Segika, personel hareketlerini izler ve kimlik bildirimlerini Emniyet veya Jandarmaya gönderir.",
+    "title": "Otomatik Kimlik Bildirimi Tanıtımı | Segika",
+    "description": "İşe giren çalışan aynı gece bildirilsin. Segika SGK verisini izler ve bildirimi Emniyete ya da Jandarmaya gönderir.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-otomatik-kimlik-bildirimi-1280x781-1.png",
     "ogImageWidth": 1280,
@@ -467,8 +467,8 @@
     "ogImageAlt": "Segika’da otomatik kimlik bildirimi kayıtlarının listelendiği ekran"
   },
   "/portfolio-items/ab-otomatik-saglik-raporu-onaylama/": {
-    "title": "AB Otomatik Sağlık Raporu Onaylama SGK Otomasyon Yazılımı",
-    "description": "Sağlık raporu süreçlerinde otomatik konfor. SGK sağlık raporlarını SMS onayı beklemeden otomatik onaylayın.",
+    "title": "Otomatik Sağlık Raporu Onayı Tanıtımı | Segika",
+    "description": "Ekibiniz her rapor için SMS kodu beklemesin. Segika SGK sağlık raporunu kuralınıza göre kendiliğinden onaylar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-saglik-raporu-otomatik-onaylama-800.jpg",
     "ogImageWidth": 800,
@@ -478,8 +478,8 @@
     "ogImageAlt": "İki sağlık çalışanı ve Segika sağlık raporu ekranı"
   },
   "/portfolio-items/ab-turkiye-lideri/": {
-    "title": "AB Türkiye Lideri SGK Otomasyon Yazılımı",
-    "description": "Segika’nın SGK otomasyonu için yayımladığı işlem hacmi tanıtımını ve bu tanıtımda yer alan program özelliklerini inceleyin.",
+    "title": "Segika’nın İşlem Hacmi | SGK Otomasyon Yazılımı",
+    "description": "Segika’nın yürüttüğü SGK işlerini ve bu işlerin hacmini görün. Bu sayılar SGK’nın değil, Segika’nın kendi kayıtlarıdır.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -489,10 +489,10 @@
     "ogImageAlt": "Segika logosu"
   },
   "/portfolio_category/banner/": {
-    "title": "Tanıtım Kartları Kategorisi | Segika",
-    "description": "Segika tanıtım kartları kategorisinde kimlik bildirimi, sağlık raporu onayı ve işlem hacmiyle ilgili kartları inceleyin.",
+    "title": "Segika Tanıtım Kartları | SGK Otomasyonu",
+    "description": "Segika’nın tanıtım kartlarını inceleyin. Kartlar kimlik bildirimini, sağlık raporu onayını ve aylık işlem hacmini anlatır.",
     "ogType": "website",
-    "ogTitle": "Tanıtım Kartları Kategorisi | Segika",
+    "ogTitle": "Segika Tanıtım Kartları | SGK Otomasyonu",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -502,7 +502,7 @@
   },
   "/portfolio_skills/anasayfa-banner/": {
     "title": "Ana Sayfa Tanıtım Kartları | Segika",
-    "description": "Segika’nın ana sayfası için hazırlanan kartlarda otomatik kimlik bildirimi, sağlık raporu onayı ve işlem hacmini inceleyin.",
+    "description": "Ana sayfadaki tanıtım kartları burada. Kartlar otomatik kimlik bildirimini, sağlık raporu onayını ve Segika’nın işlem hacmini anlatır.",
     "ogType": "website",
     "ogTitle": "Ana Sayfa Tanıtım Kartları | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
@@ -513,10 +513,10 @@
     "ogImageAlt": "Segika logosu"
   },
   "/portfolio_skills/banner/": {
-    "title": "Tanıtım Kartı Etiketi | Segika",
-    "description": "Tanıtım kartı etiketiyle gruplanan Segika görsellerini ve bu görsellerde anlatılan SGK otomasyonu özelliklerini keşfedin.",
+    "title": "Tanıtım Kartları Etiketi | Segika",
+    "description": "Segika’nın tanıtım kartı görsellerini inceleyin. Görseller SGK otomasyonunun hangi işleri üstlendiğini gösterir.",
     "ogType": "website",
-    "ogTitle": "Tanıtım Kartı Etiketi | Segika",
+    "ogTitle": "Tanıtım Kartları Etiketi | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
     "ogImageHeight": 512,
@@ -525,8 +525,8 @@
     "ogImageAlt": "Segika logosu"
   },
   "/program-ozellikleri/calisan-maas-hesaplama/": {
-    "title": "Çalışan Maaş Hesaplama SGK Otomasyon Yazılımı",
-    "description": "Çalışan maaş hesaplama için brüt ya da net tutarı girin ve maaş hesaplamasını anında oluşturun.",
+    "title": "Çalışan Maaş Hesaplama: Brütten Nete | Segika",
+    "description": "Brüt ya da net tutarı girin. Segika çalışan maaşını anında hesaplar. Yanlış tutarı bordroyu kapatmadan fark edin.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-calisan-maas-hesaplama-800.jpg",
     "ogImageSecure": true,
@@ -538,8 +538,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/calisan-tazminat-hesaplama/": {
-    "title": "Çalışan Tazminat Hesaplama SGK Otomasyon Yazılımı",
-    "description": "Çalışan tazminat hesaplama ile istediğiniz işyerinin birden fazla çalışan seçerek tazminat hesaplamasını kolaylıkla yapmanızı sağlar.",
+    "title": "Çalışan Tazminat Hesaplama: Toplu ve Hızlı | Segika",
+    "description": "Birden çok çalışanın tazminatını tek seferde hesaplayın. İşyerini ve çalışanları seçin. Segika tazminat tablosunu anında hazırlar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-calisan-tazminat-hesaplama-800.jpg",
     "ogImageSecure": true,
@@ -551,8 +551,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/deneme-ve-is-guvencesi-takibi/": {
-    "title": "Deneme ve İş Güvencesi Takibi SGK Otomasyon Yazılımı",
-    "description": "İş Kanunu'ndaki 2 aylık deneme ve 6 aylık iş güvencesi sürelerini otomatik takip edin.",
+    "title": "Deneme Süresi ve İş Güvencesi Takibi | Segika",
+    "description": "2 aylık deneme ve 6 aylık iş güvencesi süresini takip edin. Segika son 10 güne girenleri bulur ve yöneticiye e-postayla bildirir.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/deneme-suresi-takibi-veis-guvencesi-takibi-800.jpg",
     "ogImageSecure": true,
@@ -564,8 +564,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/fiyatlandirma/": {
-    "title": "Fiyatlandırma SGK Otomasyon Yazılımı",
-    "description": "Şirketinize nasıl fayda sağlayacağımızı öğrenmek ve uygun planı seçmek için bizimle iletişime geçin.",
+    "title": "SGK Otomasyon ve Teşvik Programı Fiyatları | Segika",
+    "description": "Çalışan sayınızı seçin ve aylık fiyatı görün. 500’den fazla çalışanınız varsa yazılı teklif isteyin.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -576,8 +576,8 @@
     "ogImageAlt": "Segika logosu"
   },
   "/program-ozellikleri/insan-kaynaklari-raporlari/": {
-    "title": "İnsan Kaynakları Raporları SGK Otomasyon Yazılımı",
-    "description": "İnsan kaynakları raporları sayesinde verileri derlemek yerine strateji geliştirmeye odaklanın.",
+    "title": "İnsan Kaynakları Raporları ve Çalışan Devir Hızı | Segika",
+    "description": "Binlerce satırlık Excel ile uğraşmayın. Aktif çalışan, çalışan devir hızı ve demografi raporu birkaç tıkla hazır olur.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-insan-kaynaklari-raporlari-800.jpg",
     "ogImageSecure": true,
@@ -589,8 +589,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/iskur-isgucu-cizelgesi-otomatik-bildirimi/": {
-    "title": "İŞKUR İşgücü Çizelgesi Otomatik Bildirimi SGK Otomasyon Yazılımı",
-    "description": "SGK verilerini kullanarak İŞKUR işgücü çizelgesi otomatik bildirimi yapmak, artık dakikalar alıyor ve hatasız gerçekleşiyor. “SGK’dan İŞKUR’a Tek Tuş” avantajıyla manuel yükünüzü hafifletin, yasal uyum ve işgücü yönetiminde yeni bir çağa adım atın.",
+    "title": "İŞKUR İşgücü Çizelgesi Otomatik Bildirimi | Segika",
+    "description": "Segika işgücü çizelgesini SGK verisinden hazırlar. Siz onay verirsiniz. Segika çizelgeyi tek tuşla İŞKUR’a gönderir. Şifre yazmazsınız.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-iskur-isgucu-cizelgesi-raporu-otomatik-bildirimi-800.jpg",
     "ogImageSecure": true,
@@ -602,8 +602,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/iskur-isgucu-cizelgesi/": {
-    "title": "İŞKUR İşgücü Çizelgesi SGK Otomasyon Yazılımı",
-    "description": "SGK’dan alınan güvenilir verilerle, İŞKUR’un istediği biçimde otomatik işgücü çizelgesi oluşturmak hiç bu kadar kolay olmamıştı.",
+    "title": "İŞKUR İşgücü Çizelgesi Hazırlama | Segika",
+    "description": "İşgücü çizelgesini elle doldurmayın. Segika çizelgeyi SGK verisinden İŞKUR’un istediği biçimde hazırlar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-iskur-isgucu-cizelgesi-raporu-800.jpg",
     "ogImageSecure": true,
@@ -615,8 +615,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/myk-analizi-ve-takibi/": {
-    "title": "MYK Analizi ve Takibi SGK Otomasyon Yazılımı",
-    "description": "MYK Analizi ve Takibi, Mesleki Yeterlilik Kurumu belge sorgulama sistemi ile çalışanlarınızın mesleki yeterlilik belgelerini otomatik takip edin.",
+    "title": "MYK Analizi ve Belge Takibi | Segika",
+    "description": "Belgesi biten çalışanı son anda öğrenmeyin. Segika her çalışanın MYK belgesini sorgular. Süre sonlarını ve belgesizleri raporlar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2026/02/segika-mesleki-yeterlilik-kurumu-belge-sorgulama-800x800-1.jpg",
     "ogImageSecure": true,
@@ -628,8 +628,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/otomatik-kimlik-bildirimi/": {
-    "title": "Otomatik Kimlik Bildirimi SGK Otomasyon Yazılımı",
-    "description": "Segika, SGK verilerini kullanarak işe giren ve işten çıkan personelin kimlik bildirimlerini Emniyet veya Jandarmaya otomatik gönderir.",
+    "title": "Otomatik Kimlik Bildirimi: Emniyet ve Jandarma | Segika",
+    "description": "Kapıdan giren her çalışan aynı gece bildirilsin. Segika SGK verisini izler ve bildirimi Emniyete ya da Jandarmaya gönderir.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-otomatik-kimlik-bildirimi-800.jpg",
     "ogImageSecure": true,
@@ -641,8 +641,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sektorler/": {
-    "title": "Sektörler SGK Otomasyon Yazılımı",
-    "description": "Tekstil, inşaat, teknoloji, lojistik, turizm, sağlık, eğitim, gıda, üretim, restoran ve kafe, perakende ve tüm sektörler için SGK teşvik hesaplama programı kolay, hızlı ve güvenilir mükellef bir yazılımdır.",
+    "title": "Sektörlere Göre SGK Teşvikleri | Segika",
+    "description": "Tekstilden turizme, şartları sağlayan işletme SGK teşvikinden yararlanabilir. Sektörünüzde kaçan prim indirimini Segika ile bulun.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-tesvik-sektorler-800.jpg",
     "ogImageSecure": true,
@@ -654,8 +654,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-entegrasyonu/": {
-    "title": "SGK Entegrasyonu SGK Otomasyon Yazılımı",
-    "description": "SGK Otomasyon yazılımımız, Luca, Logo, Mikro ve Eta gibi yaygın bordro programlarıyla tam entegrasyon sunarken; web API altyapısı sayesinde tüm diğer yazılımlarınıza da sorunsuz bağlanır.",
+    "title": "SGK Entegrasyonu: Luca, Logo, Mikro, ETA | Segika",
+    "description": "Verileri iki kez girmeyin. Segika Luca, Logo, Mikro ve ETA bordro programlarıyla çalışır. Web API ile diğer yazılımlarınıza da bağlanır.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-entegrasyon-800.jpg",
     "ogImageSecure": true,
@@ -667,8 +667,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-hizmet-listesi/": {
-    "title": "SGK Hizmet Listesi SGK Otomasyon Yazılımı",
-    "description": "SGK Hizmet Listesi sayesinde yalnızca bir işyeri değil, aynı anda tüm işyerlerinizin hizmet listelerine tek panelden ulaşabilir, toplu olarak rapor alabilir ve ihtiyaç halinde Excel formatında dışa aktarım gerçekleştirebilirsiniz.",
+    "title": "SGK Hizmet Listesi: Tüm İşyerleri Tek Panelde | Segika",
+    "description": "Her işyeri için SGK’ya ayrı ayrı girmeyin. Segika bütün işyerlerinizin hizmet listesini tek panelde toplar. Listeyi Excel’e aktarırsınız.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-hizmet-listesi-800.jpg",
     "ogImageSecure": true,
@@ -680,8 +680,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-is-kazasi-takibi/": {
-    "title": "SGK İş Kazası Takibi SGK Otomasyon Yazılımı",
-    "description": "Artık iş kazası bildirimleri için ajanda tutmanıza, SGK sistemini manuel olarak takip etmenize gerek yok. Otomatik SGK İş Kazası Takibi ve bilgilendirme altyapımızla, yasal süreçleri zamanında yönetin, işletmenizi güvence altına alın.",
+    "title": "SGK İş Kazası Takibi: 3 İş Günü Kaçmasın | Segika",
+    "description": "İş kazası SGK’ya en geç 3 iş günü içinde bildirilmelidir. Segika yeni kaydı bulur ve yetkiliye hemen e-posta gönderir.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-is-kazasi-takibi-800.jpg",
     "ogImageSecure": true,
@@ -693,8 +693,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-ise-giris-cikis-listesi/": {
-    "title": "SGK İşe Giriş Çıkış Listesi SGK Otomasyon Yazılımı",
-    "description": "SGK işe giriş çıkış listesi; tüm işyerlerinizin personel hareketlerini tek bir panelden, hızlı ve eksiksiz şekilde raporlayın. Aylık sicil bazlı raporlamadan TC kimlik numarası ile bireysel takibe, PDF ve Excel formatlarında çıktı almaya kadar her şey tek sistemde.",
+    "title": "SGK İşe Giriş Çıkış Listesi: Tüm İşyerleri | Segika",
+    "description": "Bütün işyerlerinizin giriş ve çıkışlarını tek panelde görün. Sicil ya da TC kimlik numarasıyla arayın. PDF ve Excel çıktısı alın.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-ise-giris-cikis-listesi-800.jpg",
     "ogImageSecure": true,
@@ -706,8 +706,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-potansiyel-tesvik-sorgulama/": {
-    "title": "SGK Potansiyel Teşvik Sorgulama SGK Otomasyon Yazılımı",
-    "description": "SGK potansiyel teşvik sorgulama, personel işe almadan önce hangi teşvikten ne tutarda yararlanabileceğini öğrenebilmenizi sağlar. Böylelikle aday değerlendirmenizi SGK teşvik kazancına göre de yapabilirsiniz.",
+    "title": "SGK Potansiyel Teşvik Sorgulama: İşe Almadan Önce | Segika",
+    "description": "Adayı işe almadan önce teşvik kazancını görün. Segika hangi teşvikten ne kadar yararlanacağınızı önceden hesaplar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-potansiyel-tesvik-sorgulama-i01-800.jpg",
     "ogImageSecure": true,
@@ -719,8 +719,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-saglik-raporu-otomatik-onaylama/": {
-    "title": "SGK Sağlık Raporu Otomatik Onaylama SGK Otomasyon Yazılımı",
-    "description": "SGK sağlık raporlarını manuel olarak onaylamaya gerek kalmadan sağlık raporu otomasyon sistemimiz sayesinde, işletmeler hem zaman kazanıyor hem de insan hatasını minimize ediyor. Üstelik, SMS onay sürecine gerek kalmadan tüm SGK sağlık raporları sistem tarafından otomatik olarak gerçekleştiriliyor.",
+    "title": "SGK Sağlık Raporu Otomatik Onaylama | Segika",
+    "description": "Gece gelen rapor sabahı beklemesin. Segika SGK sağlık raporunu SMS kodunu beklemeden onaylar. Her ay 19 binden fazla raporu onaylar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-saglik-raporu-otomatik-onaylama-800.jpg",
     "ogImageSecure": true,
@@ -732,8 +732,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-saglik-raporu-takibi/": {
-    "title": "SGK Sağlık Raporu Takibi SGK Otomasyon Yazılımı",
-    "description": "SGK sağlık raporu takip programı ile tüm sicilleriniz için SGK’dan tek tek girip takip ve işlem yapmanıza gerek bırakmadan personellere ait iş görmezlik raporlarını tek panelden almanızı sağlar.",
+    "title": "SGK Sağlık Raporu Takibi: Tüm Siciller Tek Panelde | Segika",
+    "description": "Raporlar için her sicilde SGK’ya ayrı girmeyin. Segika onaylı ve onaysız bütün raporları tek panelde listeler.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-saglik-raporu-takibi-800.jpg",
     "ogImageSecure": true,
@@ -745,8 +745,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-tahakkuk-raporu/": {
-    "title": "SGK Tahakkuk Raporu SGK Otomasyon Yazılımı",
-    "description": "SGK Tahakkuk Raporu Modülü, zaman kazandırır, hata riskini azaltır ve iş süreçlerinizi profesyonelce yönetmenizi sağlar. Tüm SGK yükümlülüklerinizi tek sistemden takip edin, işinize odaklanın.",
+    "title": "SGK Tahakkuk Raporu: Tüm İşyerleri Tek Tuşla | Segika",
+    "description": "Tahakkuk raporlarını işyeri işyeri toplamayın. Segika tek ya da çok işyeri için raporu saniyeler içinde hazırlar. Excel çıktısı alırsınız.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tahakkuk-raporu-800.jpg",
     "ogImageSecure": true,
@@ -758,8 +758,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-tesvik-hesaplama/": {
-    "title": "SGK Teşvik Hesaplama SGK Otomasyon Yazılımı",
-    "description": "SGK Teşvik Hesaplama Programı, sadece birkaç tıkla dakikalar içinde eksiksiz ve hatasız teşvik hesaplaması yapar ve raporlar. Sistem hataları otomatik ortadan kaldırır, her zaman günceldir ve sınırsız sistem desteği sunar.",
+    "title": "SGK Teşvik Hesaplama: Kaçan Teşvik Kalmasın | Segika",
+    "description": "Kaçan teşvik, fazladan ödenen primdir. Segika her çalışanı tek tek kontrol eder. Her ay 650 milyon TL’den fazla teşviki hesaplar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-hesaplama-i02-800.jpg",
     "ogImageSecure": true,
@@ -771,8 +771,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-tesvik-raporlari/": {
-    "title": "SGK Teşvik Raporları SGK Otomasyon Yazılımı",
-    "description": "SGK teşvik raporları, verilerinizi zahmetsizce yakalamak ve analiz etmek için işlerinizi kolaylaştırır. Verilere dayalı kararlar almanızı sağlar.",
+    "title": "SGK Teşvik Raporları: Personel Bazında | Segika",
+    "description": "Her çalışanın hangi teşvike girdiğini raporda görün. Segika cari ay teşvikini personel bazında raporlar. Borç ve emanet raporları da hazır.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-raporlari-i01-800.jpg",
     "ogImageSecure": true,
@@ -784,8 +784,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-tesvik-simulasyonu/": {
-    "title": "SGK Teşvik Simülasyonu SGK Otomasyon Yazılımı",
-    "description": "Personel ortalamanızdan sgk teşvik kayıplarınız var mı? Yeni personel alımınızda sgk teşvik kazancınız nedir? Ya da personel çıkartırsanız ne kadar sgk teşvik kaybınız var? Tüm bu soruların cevabını SGK teşvik simülasyonu ile alabilirsiniz ve size planlama yapmanıza yardımcı olur.",
+    "title": "SGK Teşvik Simülasyonu: Kararı Önce Hesaplayın | Segika",
+    "description": "İşe alım ya da işten çıkış teşvikinizi nasıl etkiler? SGK teşvik simülasyonu kazancı ve kaybı önceden gösterir.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-simulasyonu-i01-800.jpg",
     "ogImageSecure": true,
@@ -797,8 +797,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/sgk-yardimci-araclar-ve-raporlar/": {
-    "title": "SGK Yardımcı Araçlar ve Raporlar SGK Otomasyon Yazılımı",
-    "description": "SGK yardımcı araçlar ve raporlar, borç sorgulamadan teşvik denetimine, asgari ücret desteğinden e-borcu yoktur belgesine kadar birçok işlemi kolaylıkla yapmanızı sağlar. SGK’nın karmaşık yapısına entegre çözümlerimizle yanınızdayız.",
+    "title": "SGK Borç Sorgulama ve Yardımcı Raporlar | Segika",
+    "description": "Vadesi geçen SGK borcu teşviki durdurabilir. Segika bütün sicillerin borcunu ve e-borcu yoktur belgesini tek panelde gösterir.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-yardimci-araclar-ve-raporlar-800.jpg",
     "ogImageSecure": true,
@@ -810,8 +810,8 @@
     "author": "admin"
   },
   "/program-ozellikleri/tanitim-videolari-ve-brosur/": {
-    "title": "Tanıtım Videoları ve Broşür SGK Otomasyon Yazılımı",
-    "description": "Segika’nın yedi tanıtım videosunu izleyin ve PDF tanıtım broşürünü indirin.",
+    "title": "SGK Otomasyonu Tanıtım Videoları ve Broşür | Segika",
+    "description": "Segika’nın yedi tanıtım videosunu izleyin. Teşvik, rapor onayı ve kimlik bildirimini iş başında görün. PDF broşürü indirin.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,
@@ -822,8 +822,8 @@
     "ogImageAlt": "Segika logosu"
   },
   "/sgk-araclari-ve-raporlar/": {
-    "title": "SGK Araçları ve Raporlar SGK Otomasyon Yazılımı",
-    "description": "SGK yardımcı araçlar ve raporlar, borç sorgulamadan teşvik denetimine, asgari ücret desteğinden e-borcu yoktur belgesine kadar birçok işlemi kolaylıkla yapmanızı sağlar.",
+    "title": "SGK Araçları ve Raporlar: Borç ve Teşvik Denetimi | Segika",
+    "description": "Gözden kaçan SGK borcu teşviki durdurabilir. Borç sorgulama, teşvik denetimi ve e-borcu yoktur belgesi tek panelde.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-ise-giris-cikis-listesi-1280x824-1.png",
     "ogImageSecure": true,
@@ -834,8 +834,8 @@
     "ogUpdatedTime": "2025-08-09T04:32:04-03:00"
   },
   "/sgk-isveren-rehberi/alt-isverenle-calismak/": {
-    "title": "Alt İşverenle Çalışmak SGK Otomasyon Yazılımı",
-    "description": "Asıl işveren, alt işverenle çalışmak ile sigortalı personellerin, alt işverende işe girmiş ve bunlarla sözleşme yapmış olsalar dahi, alt işverenle birlikte SGK ile ilgili yükümlülükleri bulunmaktadır.",
+    "title": "Alt İşverenle Çalışmak ve SGK Sorumluluğu | Segika",
+    "description": "Taşeronla çalışmak SGK yükünüzü kaldırmaz. Asıl işveren, alt işverenle birlikte sorumludur.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -850,8 +850,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/gecici-is-devri/": {
-    "title": "Geçici İş Devri SGK Otomasyon Yazılımı",
-    "description": "İşveren olarak çalıştırdığınız sigortalıyı, başka bir işverene iş görme edimini yerine getirmek üzere geçici işçi devri yapabilirsiniz.",
+    "title": "Geçici İş Devri ve SGK Sorumluluğu | Segika",
+    "description": "Çalışanınızı geçici olarak başka işverene verebilirsiniz. SGK sorumluluğunuz yine de sürer. İki işveren birlikte sorumludur.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -866,8 +866,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/": {
-    "title": "Hastalık ve Geçici İş Göremezlik SGK Otomasyon Yazılımı",
-    "description": "Hastalık ve Geçici İş Göremezlik; sigortalının iş kazası, meslek hastalığı, hastalık ve analık hallerinde SGK tarafından yetkilendirilen hekim veya sağlık kurulu raporlarında belirtilen istirahat süresince geçici olarak çalışamama halidir.",
+    "title": "Hastalık ve Geçici İş Göremezlik Raporu | Segika",
+    "description": "Çalışan raporluysa bildirimi zamanında yapın. Geç bildirim ödeneği geciktirebilir ve idari para cezası getirebilir.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -880,8 +880,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/": {
-    "title": "İş Kazası ve Meslek Hastalığı SGK Otomasyon Yazılımı",
-    "description": "İşveren, iş kazası ve meslek hastalığı için işçinin sağlık durumunun gerektirdiği sağlık hizmetini sağlamakla yükümlüdür.",
+    "title": "İş Kazası ve Meslek Hastalığı Bildirimi | Segika",
+    "description": "İş kazasını ve meslek hastalığını SGK’ya 3 iş günü içinde bildirin. Rehber, işverenin sağlık hizmeti ve bildirim görevlerini açıklar.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -896,8 +896,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/is-yeri-denetim-nedenleri/": {
-    "title": "İş Yeri Denetim Nedenleri SGK Otomasyon Yazılımı",
-    "description": "İş yeriniz pek çok nedenle denetlenebilir. İş yeri denetim nedenleri kaçak istihdam ya da iş kazası gibi nedenler olabilir.",
+    "title": "SGK İş Yeri Denetim Nedenleri | Segika",
+    "description": "İş kazası ya da kayıt dışı çalışma iş yerinizi denetime taşıyabilir. SGK’nın denetim nedenlerini önceden öğrenin.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -912,8 +912,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/is-yeri-denetim-sekilleri/": {
-    "title": "İş Yeri Denetim Şekilleri SGK Otomasyon Yazılımı",
-    "description": "İşyeri denetimleri, SGK denetim elemanları tarafından fiili denetim yapılması, iş yeri kayıtlarının incelenmesi, soruşturma ve asgari işçilik uygulaması gibi iş yeri denetim şekilleri ile gerçekleşebilir.",
+    "title": "SGK İş Yeri Denetim Şekilleri | Segika",
+    "description": "SGK iş yerinizi yerinde denetler ve kayıtlarınızı inceler. Soruşturma ve asgari işçilik incelemesi de yapar. Hazırlıklı olun.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -926,8 +926,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/": {
-    "title": "İş Yeri Denetim Sonuçlarına İtiraz SGK Otomasyon Yazılımı",
-    "description": "İş yeri denetimlerinde, prim borçlarına ve idari para cezaları gibi gerçekleşen denetim sonuçlarına itiraz etme hakkınız bulunmaktadır.",
+    "title": "SGK Denetim Sonuçlarına İtiraz | Segika",
+    "description": "Denetimde çıkan prim borcuna ve idari para cezasına itiraz edebilirsiniz. Başvuru yollarını bu rehberde bulun.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -942,8 +942,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/is-yeri-denetimi/": {
-    "title": "İş Yeri Denetimi SGK Otomasyon Yazılımı",
-    "description": "İşverenlerin ve sigortalıların SGK mevzuatına uygun hareket edip etmediklerini belirlemek SGK denetleme memurları iş yeri denetimi yaparlar.",
+    "title": "SGK İş Yeri Denetimi ve Hazırlık | Segika",
+    "description": "SGK iş yerinizi ve kayıtlarınızı her zaman denetleyebilir. Kayıtlarınızı denetim gelmeden düzenli tutun.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -956,8 +956,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/": {
-    "title": "İş Yerini Bildirme Yükümlülüğü SGK Otomasyon Yazılımı",
-    "description": "İşverenlerin sosyal güvenlik mevzuatı açısından yükümlülükleri işçi çalıştırmakla başlar. Eğer işçi çalıştırmaya başlamış iseniz sosyal güvenlik mevzuatı açısından artık bir işverensiniz demektir. İş yerini bildirme yükümlülüğü çalışanın işe başladığı gün başlar.",
+    "title": "İş Yerini Bildirme Yükümlülüğü | Segika",
+    "description": "İlk çalışanı aldığınız gün işveren olursunuz. İş yerini bildirme yükümlülüğü de o gün başlar.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -972,8 +972,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/sgk-idari-para-cezalari/": {
-    "title": "SGK İdari Para Cezaları SGK Otomasyon Yazılımı",
-    "description": "İşverenler SGK mevzuatına uygun hareket etmedikleri durumda, SGK idari para cezaları ödemek zorunda kalırlar.",
+    "title": "SGK İdari Para Cezaları ve Korunma Yolları | Segika",
+    "description": "İşe giriş bildirgesi gecikirse SGK idari para cezası kesebilir. Eksik bildirim de ceza getirebilir. Riskleri önceden görün.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -988,8 +988,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/sgk-kontrol-listesi/": {
-    "title": "SGK Kontrol Listesi SGK Otomasyon Yazılımı",
-    "description": "İdari para cezası ve diğer yaptırımlarla karşılaşmamak için, SGK kontrol listesi ile yapılan her işlemin kontrol etmeniz faydalı olacaktır.",
+    "title": "İşveren için SGK Kontrol Listesi | Segika",
+    "description": "Küçük bir ihmal idari para cezası getirebilir. SGK kontrol listesiyle her işlemi sırayla kontrol edin.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1004,8 +1004,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/sgk-rehberi/": {
-    "title": "SGK Rehberi SGK Otomasyon Yazılımı",
-    "description": "SGK teşviklerinden eksik faydalanmamak için ve cezalı duruma düşmemek için işverenlerin dikkat etmesi gereken önemli hususlar var. İşverenler için ve insan kaynakları için SGK rehberi size bu konuda yardımcı olacaktır.",
+    "title": "İşveren ve İK için SGK Rehberi | Segika",
+    "description": "Teşviki kaybetmeyin, cezaya düşmeyin. İşveren ve İK için SGK rehberi dikkat etmeniz gereken noktaları anlatır.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1018,8 +1018,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/": {
-    "title": "Sigorta Primleri Ödeme Yükümlülüğü SGK Otomasyon Yazılımı",
-    "description": "İşverenlerin Sigorta Primleri Ödeme Yükümlülüğü; çalışanların sağlık hizmetlerinden faydalanması ve emeklilik hakkı kazanması için çalışan adına SGK’ya sigorta primleri için ödeme yapar.",
+    "title": "Sigorta Primi Ödeme Yükümlülüğü | Segika",
+    "description": "Sigorta primini zamanında ödeyin. Geciken prim teşviki durdurabilir. Çalışanınızın sağlık ve emeklilik hakkı da bu primle korunur.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1034,8 +1034,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/": {
-    "title": "Sigortalının İşten Ayrılması SGK Otomasyon Yazılımı",
-    "description": "Sigortalılığı sona eren çalışanı ile ilgili olarak sigortalının işten ayrılması durumunda işten çıkış bildirgesi düzenleyerek SGK’ya verilmesi, işveren yükümlülüklerindendir.",
+    "title": "Sigortalının İşten Ayrılması ve SGK Bildirimi | Segika",
+    "description": "Çalışan işten ayrılınca SGK’ya 10 gün içinde işten ayrılış bildirgesi verin. Yanlış kod çalışanın hakkını etkileyebilir.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1050,8 +1050,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/": {
-    "title": "Sigortalıyı Bildirme Yükümlülüğü SGK Otomasyon Yazılımı",
-    "description": "Sosyal güvenlik mevzuatı uyarınca, işverenin sigortalıyı bildirme yükümlülüğü vardır. Kayıt dışı işçi çalıştırdığı tespit edilen işverenlere, verilmesi gereken belgelere göre çeşitli idari para cezaları uygulanır.",
+    "title": "Sigortalıyı Bildirme Yükümlülüğü | Segika",
+    "description": "Sigortasız çalışan size primden pahalıya gelebilir. Kayıt dışı çalıştırmaya idari para cezası uygulanır. Çalışanı zamanında bildirin.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1066,8 +1066,8 @@
     "articleSection": "SGK İşveren Rehberi"
   },
   "/sgk-tesvik-programi/": {
-    "title": "SGK Teşvik Programı SGK Otomasyon Yazılımı",
-    "description": "SGK Teşvik Programı, sadece birkaç tıkla dakikalar içinde eksiksiz ve hatasız teşvik hesaplaması yapar ve raporlar. Sistem hataları otomatik ortadan kaldırır, her zaman günceldir ve sınırsız sistem desteği sunar.",
+    "title": "SGK Teşvik Programı: Kaçan Teşviki Bulun | Segika",
+    "description": "SGK teşvik programı her çalışanın prim indirimini gösterir. Kaçan teşvik, kasanızdan çıkan fazladan primdir. Hesap birkaç tıkla biter.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-hesaplama-ozeti-1000x983-1.jpg",
     "ogImageSecure": true,
@@ -1078,8 +1078,8 @@
     "ogUpdatedTime": "2025-08-09T16:28:17-03:00"
   },
   "/sgk-tesvikleri/14857-sgk-tesvik/": {
-    "title": "14857 SGK Teşvik SGK Otomasyon Yazılımı",
-    "description": "Engelli Sigortalı İstihdamına Yönelik Sigorta Primi Teşviki (14857 SGK Teşvik)",
+    "title": "14857 SGK Teşviki: Engelli Çalışan Desteği | Segika",
+    "description": "Engelli çalışanınız varsa 14857 SGK teşvikini kaçırmayın. Rehberde yararlanma şartlarını okuyun. Güncel koşulları ayrıca doğrulayın.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1094,8 +1094,8 @@
     "articleSection": "SGK Teşvikleri"
   },
   "/sgk-tesvikleri/2828-sgk-tesvik/": {
-    "title": "2828 SGK Teşvik SGK Otomasyon Yazılımı",
-    "description": "Sosyal Hizmetlerden Yararlanan Çocuklar Teşviki (2828 SGK Teşvik)",
+    "title": "2828 SGK Teşviki: Sosyal Hizmetler İstihdamı | Segika",
+    "description": "Sosyal hizmetlerden yararlanan birini işe aldıysanız 2828 SGK teşvikini kontrol edin. Güncel koşulları ayrıca doğrulayın.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1110,8 +1110,8 @@
     "articleSection": "SGK Teşvikleri"
   },
   "/sgk-tesvikleri/3294-sgk-tesvik/": {
-    "title": "3294 SGK Teşvik SGK Otomasyon Yazılımı",
-    "description": "Sosyal Yardım Alanların İstihdamı Teşviki (3294 SGK Teşvik)",
+    "title": "3294 SGK Teşviki: Sosyal Yardım Alanlar | Segika",
+    "description": "Sosyal yardım alan birini işe aldıysanız 3294 SGK teşvikini kontrol edin. Güncel koşulları ayrıca doğrulayın.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1126,8 +1126,8 @@
     "articleSection": "SGK Teşvikleri"
   },
   "/sgk-tesvikleri/5510-sgk-tesvik/": {
-    "title": "5510 SGK Teşvik SGK Otomasyon Yazılımı",
-    "description": "5510 kapsamındaki prim indirimi hakkında kaynak içerik. Güncel oran, sektör kapsamı ve yararlanma koşulları ayrıca doğrulanmalıdır.",
+    "title": "5510 SGK Teşviki: Sigorta Primi İndirimi | Segika",
+    "description": "5510 SGK teşviki işveren priminde indirim sağlar. Primi zamanında ödemezseniz indirimi kaybedebilirsiniz. Güncel oranı ayrıca doğrulayın.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1140,8 +1140,8 @@
     "articleSection": "SGK Teşvikleri"
   },
   "/sgk-tesvikleri/5746-sgk-tesvik/": {
-    "title": "5746 SGK Teşvik SGK Otomasyon Yazılımı",
-    "description": "Araştırma, Geliştirme ve Tasarım Faaliyetlerine İlişkin Sigorta Primi Desteği ( 05746 – 15746 SGK Teşvik )",
+    "title": "5746 SGK Teşviki: Ar-Ge ve Tasarım Desteği | Segika",
+    "description": "Ar-Ge ve tasarım personeliniz için 5746 SGK teşvikini kontrol edin. 05746 ve 15746 kodlarının güncel koşullarını doğrulayın.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1154,8 +1154,8 @@
     "articleSection": "SGK Teşvikleri"
   },
   "/sgk-tesvikleri/6111-sgk-tesvik/": {
-    "title": "6111 SGK Teşvik SGK Otomasyon Yazılımı",
-    "description": "Genç, Kadın ve Mesleki Belge Sahibi Olanların İstihdamına Yönelik Sigorta Primi Desteği (6111 SGK Teşvik)",
+    "title": "6111 SGK Teşviki: Genç ve Kadın İstihdamı | Segika",
+    "description": "Genç, kadın ya da meslek belgesi olan birini işe aldıysanız 6111 SGK teşvikini kontrol edin. Güncel şartları ayrıca doğrulayın.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1170,8 +1170,8 @@
     "articleSection": "SGK Teşvikleri"
   },
   "/sgk-tesvikleri/6322-sgk-tesvik/": {
-    "title": "6322 SGK Teşvik SGK Otomasyon Yazılımı",
-    "description": "Yatırım ve İstihdama Bağlı Prim Desteği (16322 – 26322 SGK Teşvik )",
+    "title": "6322 SGK Teşviki: Yatırım Teşvik Belgesi | Segika",
+    "description": "Yatırım teşvik belgeniz varsa 6322 SGK teşviki prim yükünüzü azaltabilir. 16322 ve 26322 kodlarının güncel koşullarını doğrulayın.",
     "ogType": "article",
     "ogImage": "/wp-content/uploads/2025/07/sgk-tesvik-logo-512b.png",
     "ogImageSecure": true,
@@ -1186,8 +1186,8 @@
     "articleSection": "SGK Teşvikleri"
   },
   "/sgk-vizite-programi/": {
-    "title": "SGK Vizite Programı SGK Otomasyon Yazılımı",
-    "description": "SGK Vizite Programı ile tüm sicilleriniz için SGK’dan tek tek girip takip ve işlem yapmanıza gerek bırakmadan personellere ait iş görmezlik raporlarını tek panelden almanızı sağlar.",
+    "title": "SGK Vizite Programı: Rapor Onayı Otomatik | Segika",
+    "description": "Bekleyen rapor siciller arasında kaybolmasın. Segika her ay 19 bin+ sağlık raporunu SMS kodu beklemeden onaylar.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/08/sgk-vizite-programi-1280x629-1.png",
     "ogImageSecure": true,
@@ -1198,8 +1198,8 @@
     "ogUpdatedTime": "2026-02-07T18:43:18-03:00"
   },
   "/portfolio-items/": {
-    "title": "Portfolio Archive SGK Otomasyon Yazılımı",
-    "description": "Segika’nın tanıtım arşivinde otomatik kimlik bildirimi, SGK sağlık raporu onayı ve işlem hacmiyle ilgili yayınları inceleyin.",
+    "title": "Segika Tanıtım Arşivi | SGK Otomasyon Yazılımı",
+    "description": "Segika’nın eski tanıtım kartları burada. Otomatik kimlik bildirimi ve sağlık raporu onayı tanıtımlarını inceleyin.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
     "ogImageWidth": 512,

@@ -177,9 +177,9 @@ test('duyuru sayfalaması ve arşiv üyeleri kaynak sırasını korur', async ({
 
 test('Türkiye Lideri canlı görselle açılır ve arşivden kendi adresine bağlanır', async ({ page }) => {
   await page.goto('portfolio_category/banner/');
-  await page.getByRole('link', { name: 'AB Türkiye Lideri' }).click();
+  await page.getByRole('link', { name: 'Segika’nın işlem hacmi' }).click();
   await expect(page).toHaveURL(/\/portfolio-items\/ab-turkiye-lideri\/$/);
-  await expect(page.getByRole('heading', { name: 'AB Türkiye Lideri', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Segika’nın işlem hacmi', level: 1 })).toBeVisible();
   await expect(page.getByText('1.7 Milyon Çalışan', { exact: true })).toBeVisible();
   const gorsel = page.locator('main img[src$="/sgk-lider.svg"]');
   await expect.poll(() => gorsel.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

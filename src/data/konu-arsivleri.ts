@@ -79,7 +79,7 @@ export const konuArsivleri: Record<string, KonuArsivi> = {
     ]
   },
   "raporlar": {
-    "baslik": "Raporlar",
+    "baslik": "SGK ve İK Raporları",
     "giris": "SGK ve insan kaynakları raporları hakkında yazılar.",
     "yazilar": [
       {

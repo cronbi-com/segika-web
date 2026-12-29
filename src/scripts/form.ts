@@ -25,7 +25,7 @@ export const dogrula = (v: FormVerisi & { onay: boolean }) => {
   const hatalar: Record<string, string> = {};
   if (v.ad.trim().length < 3) hatalar.ad = 'Adınızı ve soyadınızı yazın.';
   if (!telefonGecerli(v.telefon)) hatalar.telefon = 'Telefon numaranızı alan koduyla yazın. Örneğin 0555 142 71 71.';
-  if (!epostaGecerli(v.eposta.trim())) hatalar.eposta = 'E-posta adresini kontrol edin. Örneğin adiniz@firma.com.';
+  if (!epostaGecerli(v.eposta.trim())) hatalar.eposta = 'E-posta adresinizi kontrol edin. Örneğin adiniz@firma.com.';
   if (!v.onay) hatalar.onay = 'Devam etmek için onay kutusunu işaretleyin.';
   return hatalar;
 };
@@ -111,11 +111,11 @@ export const formuBagla = (form: HTMLFormElement) => {
       return;
     }
     if (!adres) {
-      yedekSecenek(v, 'Form şu an veriyi kendisi göndermiyor. Hazır mesajı WhatsApp veya e-postayla gönderin.');
+      yedekSecenek(v, 'Başvurunuz henüz gönderilmedi. Hazır mesajı WhatsApp ya da e-postayla bize gönderin.');
       return;
     }
     dugme.disabled = true;
-    sonuc.textContent = 'Gönderiliyor.';
+    sonuc.textContent = 'Başvurunuz gönderiliyor.';
     try {
       const icerik = JSON.stringify(v);
       if (basvuru?.icerik !== icerik) basvuru = { icerik, id: crypto.randomUUID() };
@@ -130,9 +130,9 @@ export const formuBagla = (form: HTMLFormElement) => {
       if (kayit?.ok !== true || kayit.basvuruId !== basvuru.id) throw new Error('Geçersiz başvuru yanıtı');
       if (JSON.stringify(oku()) === icerik) form.reset();
       basvuru = undefined;
-      sonuc.textContent = `Bilgileriniz ulaştı. Segika ekibi sizi arayacak. Başvuru kodunuz ${kayit.basvuruId}.`;
+      sonuc.textContent = `Başvurunuz bize ulaştı. Segika ekibi sizi arayacak. Başvuru kodunuz ${kayit.basvuruId}.`;
     } catch {
-      yedekSecenek(v, 'Başvurunuzu doğrulayamadık. Tekrar deneyin veya hazır mesajı WhatsApp ya da e-postayla gönderin.');
+      yedekSecenek(v, 'Başvurunuzun ulaştığını doğrulayamadık. Yeniden deneyin ya da hazır mesajı WhatsApp veya e-postayla gönderin.');
     } finally {
       dugme.disabled = false;
     }

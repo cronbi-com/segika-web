@@ -1,6 +1,6 @@
 {
   "/portfolio-items/ab-turkiye-lideri/": {
-    "baslik": "AB Türkiye Lideri",
+    "baslik": "Segika’nın işlem hacmi",
     "bolumler": [
       {
         "tur": "",
@@ -9,15 +9,15 @@
     ]
   },
   "/portfolio_category/banner/": {
-    "baslik": "Banner",
+    "baslik": "Tanıtım kartları",
     "bolumler": []
   },
   "/portfolio_skills/anasayfa-banner/": {
-    "baslik": "Anasayfa Banner",
+    "baslik": "Ana sayfa tanıtım kartları",
     "bolumler": []
   },
   "/portfolio_skills/banner/": {
-    "baslik": "Banner",
+    "baslik": "Segika tanıtım kartları",
     "bolumler": []
   },
   "/": {
@@ -42,7 +42,7 @@
     ]
   },
   "/hakkimizda/": {
-    "baslik": "İnsan Kaynakları Süreçlerinde Dijital Dönüşümün Güvencesi.",
+    "baslik": "Her ay 34 bin+ firmanın SGK işi Segika’da yürür.",
     "etiket": "Hakkımızda",
     "giris": "Türkiye genelinde firmaların ve muhasebe ofislerinin insan kaynakları süreçlerini dijitalleştiriyoruz. Kuruluşumuzdan bu yana amacımız, İK ve bordro operasyonlarını mümkün olduğunca otomatikleştirerek hem işverenlerin hem de çalışanların hayatını kolaylaştırmaktır. İş ve Sosyal Güvenlik Hukuku danışmanlığından İnsan Kaynakları Yönetimi’ne, Personel Bulma ve İşe Alım çözümlerinden SGK otomasyonuna kadar geniş hizmet yelpazemizle şirketlerin yanındayız.",
     "bolumler": [
@@ -65,7 +65,7 @@
     ]
   },
   "/iletisim/": {
-    "baslik": "Bize Ulaşın.",
+    "baslik": "Bize ulaşın.",
     "etiket": "İletişim",
     "giris": "SGK otomasyon yazılımı ile ilgileniyor musunuz? Bugün uzmanlarımızla konuşun.",
     "bolumler": [
@@ -76,13 +76,13 @@
     ]
   },
   "/kategori/program-ozellikleri/": {
-    "baslik": "Program Özellikleri",
+    "baslik": "Segika’nın program özellikleri",
     "bolumler": []
   },
   "/program-ozellikleri/fiyatlandirma/": {
-    "baslik": "Şirketinize Uygun Planı Seçin.",
+    "baslik": "Çalışan sayınıza göre fiyatı görün.",
     "etiket": "Fiyatlandırma",
-    "giris": "Şirketinize nasıl fayda sağlayacağımızı öğrenmek ve uygun planı seçmek için bizimle iletişime geçin.",
+    "giris": "Kaydırıcıdan çalışan sayınızı seçin. 500’den fazla çalışan için teklif isteyin.",
     "bolumler": [
       {
         "tur": "paketler",
@@ -103,49 +103,49 @@
     ]
   },
   "/author/admin/": {
-    "baslik": "admin",
+    "baslik": "Segika ekibinin yazıları",
     "bolumler": []
   },
   "/author/ahmet-seker/": {
-    "baslik": "ahmet.seker",
+    "baslik": "Ahmet Şeker",
     "bolumler": []
   },
   "/blog/": {
-    "baslik": "Blog.",
+    "baslik": "SGK ve İK işinizi kolaylaştıran rehberler.",
     "etiket": "Blog",
     "bolumler": []
   },
   "/duyurular/": {
-    "baslik": "Duyurular.",
+    "baslik": "Segika duyuruları.",
     "etiket": "Duyurular",
     "bolumler": []
   },
   "/duyurular/page/2/": {
-    "baslik": "Duyurular.",
+    "baslik": "Segika duyuruları, 2. sayfa.",
     "etiket": "Duyurular",
     "bolumler": []
   },
   "/duyurular/page/3/": {
-    "baslik": "Duyurular.",
+    "baslik": "Segika duyuruları, 3. sayfa.",
     "etiket": "Duyurular",
     "bolumler": []
   },
   "/duyurular/page/4/": {
-    "baslik": "Duyurular.",
+    "baslik": "Segika duyuruları, 4. sayfa.",
     "etiket": "Duyurular",
     "bolumler": []
   },
   "/duyurular/page/5/": {
-    "baslik": "Duyurular.",
+    "baslik": "Segika duyuruları, 5. sayfa.",
     "etiket": "Duyurular",
     "bolumler": []
   },
   "/kategori/duyurular/": {
-    "baslik": "Duyurular",
+    "baslik": "Duyurular kategorisi",
     "bolumler": []
   },
   "/danismanlik-hizmetleri/": {
-    "baslik": "Danışmanlık Hizmetleri",
+    "baslik": "İş hukuku, İK ve işe alım danışmanlığı",
     "giris": "İş ve Sosyal Güvenlik Hukuku danışmanlığımız, İnsan Kaynakları Yönetimi çözümlerimiz ve Personel Bulma ve İşe Alım hizmetlerimiz birbiriyle entegre çalışarak işletmenizin hem yasal güvenceye hem de sürdürülebilir insan kaynağına kavuşmasını sağlar. Hukuki danışmanlıkla iş sözleşmelerinden denetim süreçlerine, fesih ve ihtar uygulamalarından SGK uyuşmazlıklarına kadar riskleri önceden tespit edip çözümler sunar; İK yönetimi ile organizasyon yapısı, performans, eğitim ve ücret politikalarını kurumsallaştırırız. Aynı zamanda doğru yeteneği doğru pozisyona yerleştiren işe alım süreçlerimiz; pozisyon profili, aday havuzu oluşturma, yapılandırılmış mülakat ve psikometrik değerlendirmelerle ihtiyaçlarınıza uygun insan kaynağını hızlı ve güvenilir şekilde temin eder.",
     "bolumler": [
       {
@@ -167,7 +167,7 @@
     ]
   },
   "/danismanlik/insan-kaynaklari-yonetimi/": {
-    "baslik": "İnsan Kaynakları Yönetimi.",
+    "baslik": "İnsan kaynaklarınız firmanızla birlikte büyüsün.",
     "etiket": "İnsan Kaynakları Yönetimi",
     "giris": "İnsan kaynakları yönetimi ile, kurumunuzun yapısına uygun çözümlerle hem çalışan memnuniyetini hem de verimliliği artırın.",
     "bolumler": [
@@ -194,7 +194,7 @@
     ]
   },
   "/danismanlik/is-ve-sosyal-guvenlik-hukuku-danismanligi/": {
-    "baslik": "İş ve Sosyal Güvenlik Hukuku.",
+    "baslik": "İş ve sosyal güvenlik hukukunda riski erken görün.",
     "etiket": "İş ve Sosyal Güvenlik Hukuku Danışmanlığı",
     "giris": "İş ve Sosyal Güvenlik Hukuku danışmanlığı hizmeti, şirketinizin yasal mevzuata tam uyumunu sağlar, riskleri önceden tespit eder ve çözüm odaklı öneriler sunar.",
     "bolumler": [
@@ -221,7 +221,7 @@
     ]
   },
   "/danismanlik/personel-bulma-ve-ise-alim/": {
-    "baslik": "Personel Bulma ve İşe Alım.",
+    "baslik": "Doğru kişiyi zamanında işe alın.",
     "etiket": "Personel Bulma ve İşe Alım",
     "giris": "Personel bulma ve işe alım danışmanlığı hizmetlerimiz; şirketinizin kültürüne, ihtiyaçlarına ve sektörel dinamiklerine uygun, nitelikli insan kaynağına ulaşmanızı sağlar.",
     "bolumler": [
@@ -248,7 +248,7 @@
     ]
   },
   "/kategori/danismanlik/": {
-    "baslik": "Danışmanlık",
+    "baslik": "Danışmanlık hizmetleri",
     "bolumler": []
   },
   "/cerez-politikasi-ab/": {
@@ -257,7 +257,7 @@
     "bolumler": []
   },
   "/gizlilik/": {
-    "baslik": "Gizlilik.",
+    "baslik": "Gizlilik ve kişisel veriler.",
     "etiket": "Gizlilik",
     "bolumler": [
       {
@@ -279,11 +279,11 @@
     ]
   },
   "/kategori/kurallar/": {
-    "baslik": "Kurallar",
+    "baslik": "Kullanım kuralları ve politikalar",
     "bolumler": []
   },
   "/kategori/uncategorized/": {
-    "baslik": "Uncategorized",
+    "baslik": "Kategorisiz yazılar",
     "bolumler": []
   },
   "/kurallar/cerez-ayarlari/": {
@@ -354,7 +354,7 @@
     "bolumler": []
   },
   "/sgk-isveren-rehberi/alt-isverenle-calismak/": {
-    "baslik": "Alt İşverenle Çalışmak.",
+    "baslik": "Alt işverenle çalışmak sorumluluğunuzu bitirmez.",
     "etiket": "Alt İşverenle Çalışmak",
     "giris": "Asıl işveren, alt işverenle çalışmak ile sigortalı personellerin, alt işverende işe girmiş ve bunlarla sözleşme yapmış olsalar dahi, alt işverenle birlikte SGK ile ilgili yükümlülükleri bulunmaktadır.",
     "bolumler": [
@@ -385,7 +385,7 @@
     ]
   },
   "/sgk-isveren-rehberi/gecici-is-devri/": {
-    "baslik": "Geçici İş Devri.",
+    "baslik": "Geçici iş devri sorumluluğunuzu bitirmez.",
     "etiket": "Geçici İş Devri",
     "giris": "İşveren olarak çalıştırdığınız sigortalıyı, başka bir işverene iş görme edimini yerine getirmek üzere geçici işçi devri yapabilirsiniz.",
     "bolumler": [
@@ -412,7 +412,7 @@
     ]
   },
   "/sgk-isveren-rehberi/hastalik-ve-gecici-is-goremezlik/": {
-    "baslik": "Hastalık ve Geçici İş Göremezlik.",
+    "baslik": "Hastalık ve geçici iş göremezlikte bildirimi kaçırmayın.",
     "etiket": "Hastalık ve Geçici İş Göremezlik",
     "giris": "Hastalık ve Geçici İş Göremezlik; sigortalının iş kazası, meslek hastalığı, hastalık ve analık hallerinde SGK tarafından yetkilendirilen hekim veya sağlık kurulu raporlarında belirtilen istirahat süresince geçici olarak çalışamama halidir.",
     "bolumler": [
@@ -443,7 +443,7 @@
     ]
   },
   "/sgk-isveren-rehberi/is-kazasi-ve-meslek-hastaligi/": {
-    "baslik": "İş Kazası ve Meslek Hastalığı.",
+    "baslik": "İş kazası ve meslek hastalığında süreyi kaçırmayın.",
     "etiket": "İş Kazası ve Meslek Hastalığı",
     "giris": "İşveren, iş kazası ve meslek hastalığı için işçinin sağlık durumunun gerektirdiği sağlık hizmetini sağlamakla yükümlüdür.",
     "bolumler": [
@@ -474,7 +474,7 @@
     ]
   },
   "/sgk-isveren-rehberi/is-yeri-denetim-nedenleri/": {
-    "baslik": "İş Yeri Denetim Nedenleri.",
+    "baslik": "SGK iş yerini neden denetler?",
     "etiket": "İş Yeri Denetim Nedenleri",
     "giris": "İş yeriniz pek çok nedenle denetlenebilir. İş yeri denetim nedenleri kaçak istihdam ya da iş kazası gibi nedenler olabilir.",
     "bolumler": [
@@ -505,7 +505,7 @@
     ]
   },
   "/sgk-isveren-rehberi/is-yeri-denetim-sekilleri/": {
-    "baslik": "İş Yeri Denetim Şekilleri.",
+    "baslik": "SGK iş yerini hangi yollarla denetler?",
     "etiket": "İş Yeri Denetim Şekilleri",
     "giris": "İşyeri denetimleri, SGK denetim elemanları tarafından fiili denetim yapılması, iş yeri kayıtlarının incelenmesi, soruşturma ve asgari işçilik uygulaması gibi iş yeri denetim şekilleri ile gerçekleşebilir.",
     "bolumler": [
@@ -536,7 +536,7 @@
     ]
   },
   "/sgk-isveren-rehberi/is-yeri-denetim-sonuclarina-itiraz/": {
-    "baslik": "İş Yeri Denetim Sonuçlarına İtiraz.",
+    "baslik": "İş yeri denetim sonuçlarına itiraz edebilirsiniz.",
     "etiket": "İş Yeri Denetim Sonuçlarına İtiraz",
     "giris": "İş yeri denetimlerinde, prim borçlarına ve idari para cezaları gibi gerçekleşen denetim sonuçlarına itiraz etme hakkınız bulunmaktadır.",
     "bolumler": [
@@ -567,7 +567,7 @@
     ]
   },
   "/sgk-isveren-rehberi/is-yeri-denetimi/": {
-    "baslik": "İş Yeri Denetimi.",
+    "baslik": "SGK iş yerinizi her zaman denetleyebilir.",
     "etiket": "İş Yeri Denetimi",
     "giris": "İşverenlerin ve sigortalıların SGK mevzuatına uygun hareket edip etmediklerini belirlemek SGK denetleme memurları iş yeri denetimi yaparlar.",
     "bolumler": [
@@ -598,7 +598,7 @@
     ]
   },
   "/sgk-isveren-rehberi/is-yerini-bildirme-yukumlulugu/": {
-    "baslik": "İş Yerini Bildirme Yükümlülüğü.",
+    "baslik": "İş yerini bildirme yükümlülüğü ilk çalışanla başlar.",
     "etiket": "İş Yerini Bildirme Yükümlülüğü",
     "giris": "İşverenlerin sosyal güvenlik mevzuatı açısından yükümlülükleri işçi çalıştırmakla başlar. Eğer işçi çalıştırmaya başlamış iseniz sosyal güvenlik mevzuatı açısından artık bir işverensiniz demektir. İş yerini bildirme yükümlülüğü çalışanın işe başladığı gün başlar.",
     "bolumler": [
@@ -633,7 +633,7 @@
     ]
   },
   "/sgk-isveren-rehberi/sgk-idari-para-cezalari/": {
-    "baslik": "SGK İdari Para Cezaları.",
+    "baslik": "SGK idari para cezalarından korunun.",
     "etiket": "SGK İdari Para Cezaları",
     "giris": "İşverenler SGK mevzuatına uygun hareket etmedikleri durumda, SGK idari para cezaları ödemek zorunda kalırlar.",
     "bolumler": [
@@ -664,7 +664,7 @@
     ]
   },
   "/sgk-isveren-rehberi/sgk-kontrol-listesi/": {
-    "baslik": "SGK Kontrol Listesi.",
+    "baslik": "SGK kontrol listesiyle küçük hatayı büyümeden yakalayın.",
     "etiket": "SGK Kontrol Listesi",
     "giris": "İdari para cezası ve diğer yaptırımlarla karşılaşmamak için, SGK kontrol listesi ile yapılan her işlemin kontrol etmeniz faydalı olacaktır.",
     "bolumler": [
@@ -691,7 +691,7 @@
     ]
   },
   "/sgk-isveren-rehberi/sgk-rehberi/": {
-    "baslik": "SGK Rehberi.",
+    "baslik": "SGK rehberiyle teşviki kaybetmeyin.",
     "etiket": "SGK Rehberi",
     "giris": "SGK teşviklerinden eksik faydalanmamak için ve cezalı duruma düşmemek için işverenlerin dikkat etmesi gereken önemli hususlar var. İşverenler için ve insan kaynakları için SGK rehberi size bu konuda yardımcı olacaktır.",
     "bolumler": [
@@ -730,7 +730,7 @@
     ]
   },
   "/sgk-isveren-rehberi/sigorta-primleri-odeme-yukumlulugu/": {
-    "baslik": "Sigorta Primleri Ödeme Yükümlülüğü.",
+    "baslik": "Sigorta primini zamanında ödemek teşvikinizi korur.",
     "etiket": "Sigorta Primleri Ödeme Yükümlülüğü",
     "giris": "İşverenlerin Sigorta Primleri Ödeme Yükümlülüğü; çalışanların sağlık hizmetlerinden faydalanması ve emeklilik hakkı kazanması için çalışan adına SGK’ya sigorta primleri için ödeme yapar.",
     "bolumler": [
@@ -761,7 +761,7 @@
     ]
   },
   "/sgk-isveren-rehberi/sigortalinin-isten-ayrilmasi/": {
-    "baslik": "Sigortalının İşten Ayrılması.",
+    "baslik": "Sigortalının işten ayrılmasını 10 gün içinde bildirin.",
     "etiket": "Sigortalının İşten Ayrılması",
     "giris": "Sigortalılığı sona eren çalışanı ile ilgili olarak sigortalının işten ayrılması durumunda işten çıkış bildirgesi düzenleyerek SGK’ya verilmesi, işveren yükümlülüklerindendir.",
     "bolumler": [
@@ -792,7 +792,7 @@
     ]
   },
   "/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/": {
-    "baslik": "Sigortalıyı Bildirme Yükümlülüğü.",
+    "baslik": "Sigortalıyı zamanında bildirin.",
     "etiket": "Sigortalıyı Bildirme Yükümlülüğü",
     "giris": "Sosyal güvenlik mevzuatı uyarınca, işverenin sigortalıyı bildirme yükümlülüğü vardır. Kayıt dışı işçi çalıştırdığı tespit edilen işverenlere, verilmesi gereken belgelere göre çeşitli idari para cezaları uygulanır.",
     "bolumler": [

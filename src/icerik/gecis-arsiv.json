@@ -1,6 +1,6 @@
 {
   "/portfolio_category/banner/": {
-    "title": "Banner",
+    "title": "Tanıtım kartları",
     "items": [
       {
         "title": "AB Otomatik Kimlik Bildirimi",
@@ -13,7 +13,7 @@
         }
       },
       {
-        "title": "AB Türkiye Lideri",
+        "title": "Segika’nın işlem hacmi",
         "href": "/portfolio-items/ab-turkiye-lideri/",
         "image": {
           "path": "/wp-content/uploads/2025/08/sgk-lider.svg",
@@ -36,7 +36,7 @@
     "sayfalar": []
   },
   "/portfolio_skills/anasayfa-banner/": {
-    "title": "Anasayfa Banner",
+    "title": "Ana sayfa tanıtım kartları",
     "items": [
       {
         "title": "AB Otomatik Kimlik Bildirimi",
@@ -49,7 +49,7 @@
         }
       },
       {
-        "title": "AB Türkiye Lideri",
+        "title": "Segika’nın işlem hacmi",
         "href": "/portfolio-items/ab-turkiye-lideri/",
         "image": {
           "path": "/wp-content/uploads/2025/08/sgk-lider.svg",
@@ -72,7 +72,7 @@
     "sayfalar": []
   },
   "/portfolio_skills/banner/": {
-    "title": "Banner",
+    "title": "Segika tanıtım kartları",
     "items": [
       {
         "title": "AB Otomatik Kimlik Bildirimi",
@@ -85,7 +85,7 @@
         }
       },
       {
-        "title": "AB Türkiye Lideri",
+        "title": "Segika’nın işlem hacmi",
         "href": "/portfolio-items/ab-turkiye-lideri/",
         "image": {
           "path": "/wp-content/uploads/2025/08/sgk-lider.svg",
@@ -108,7 +108,7 @@
     "sayfalar": []
   },
   "/kategori/program-ozellikleri/": {
-    "title": "Program Özellikleri",
+    "title": "Segika’nın program özellikleri",
     "items": [
       {
         "title": "MYK Analizi ve Takibi",
@@ -632,7 +632,7 @@
     "sayfalar": []
   },
   "/author/admin/": {
-    "title": "admin",
+    "title": "Segika ekibinin yazıları",
     "items": [
       {
         "title": "MYK Analizi ve Takibi",
@@ -1338,11 +1338,11 @@
     "sayfalar": []
   },
   "/author/ahmet-seker/": {
-    "title": "ahmet.seker",
+    "title": "Ahmet Şeker",
     "items": []
   },
   "/duyurular/": {
-    "title": "Duyurular.",
+    "title": "Segika duyuruları.",
     "items": [
       {
         "title": "MYK Analizi ve Takibi",
@@ -1576,7 +1576,7 @@
     ]
   },
   "/duyurular/page/2/": {
-    "title": "Duyurular.",
+    "title": "Segika duyuruları, 2. sayfa.",
     "items": [
       {
         "title": "2828 SGK Teşvik",
@@ -1831,7 +1831,7 @@
     ]
   },
   "/duyurular/page/3/": {
-    "title": "Duyurular.",
+    "title": "Segika duyuruları, 3. sayfa.",
     "items": [
       {
         "title": "Alt İşverenle Çalışmak",
@@ -2086,7 +2086,7 @@
     ]
   },
   "/duyurular/page/4/": {
-    "title": "Duyurular.",
+    "title": "Segika duyuruları, 4. sayfa.",
     "items": [
       {
         "title": "Çalışan Tazminat Hesaplama",
@@ -2341,7 +2341,7 @@
     ]
   },
   "/duyurular/page/5/": {
-    "title": "Duyurular.",
+    "title": "Segika duyuruları, 5. sayfa.",
     "items": [
       {
         "title": "SGK Potansiyel Teşvik Sorgulama",
@@ -2417,11 +2417,11 @@
     ]
   },
   "/kategori/duyurular/": {
-    "title": "Duyurular",
+    "title": "Duyurular kategorisi",
     "items": []
   },
   "/kategori/danismanlik/": {
-    "title": "Danışmanlık",
+    "title": "Danışmanlık hizmetleri",
     "items": [
       {
         "title": "Personel Bulma ve İşe Alım",
@@ -2478,7 +2478,7 @@
     "sayfalar": []
   },
   "/kategori/kurallar/": {
-    "title": "Kurallar",
+    "title": "Kullanım kuralları ve politikalar",
     "items": [
       {
         "title": "Kullanım Koşulları",
@@ -2517,7 +2517,7 @@
     "sayfalar": []
   },
   "/kategori/uncategorized/": {
-    "title": "Uncategorized",
+    "title": "Kategorisiz yazılar",
     "items": []
   },
   "/konu/insan-kaynaklari-araclari/": {
@@ -2613,7 +2613,7 @@
     ]
   },
   "/konu/iskur-araclari/": {
-    "title": "İşkur Araçları",
+    "title": "İŞKUR Araçları",
     "items": [
       {
         "title": "İşkur İşgücü Çizelgesi Otomatik Bildirimi",
@@ -2680,7 +2680,7 @@
     ]
   },
   "/konu/raporlar/": {
-    "title": "Raporlar",
+    "title": "SGK ve İK Raporları",
     "items": [
       {
         "title": "SGK Entegrasyonu",

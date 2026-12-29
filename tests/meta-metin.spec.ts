@@ -26,10 +26,10 @@ async function ortakBaslik(page: Page, beklenen: RegExp) {
 
 test('gizlilik, kullanım koşulları ve iletişim kendi konularını açıklar', async ({ page }) => {
   const hedefler = [
-    ['kurallar/gizlilik-politikasi/', /kişisel verileri.*KVKK/],
-    ['kurallar/kullanim-kosullari/', /kullanım kurallarını.*yükümlülükleri/],
-    ['gizlilik/', /kişisel verileri nasıl topladığını.*koruduğunu/],
-    ['iletisim/', /telefonla ulaşın.*iletişim formunu/],
+    ['kurallar/gizlilik-politikasi/', /kişisel verilerinizi.*KVKK/],
+    ['kurallar/kullanim-kosullari/', /kullanma kurallarını.*yükümlülüklerinizi/],
+    ['gizlilik/', /kişisel verilerinizi nasıl toplar.*korur/],
+    ['iletisim/', /telefonla ya da WhatsApp ile ulaşın.*Formu doldurun/],
   ] as const;
 
   for (const [yol, konu] of hedefler) {
@@ -40,9 +40,9 @@ test('gizlilik, kullanım koşulları ve iletişim kendi konularını açıklar'
 
 test('ortaklık yollarının açıklamaları tam ve role özgü cümlelerdir', async ({ page }) => {
   const hedefler = [
-    ['arkadasini-getir', /tavsiye programı.*başvuru adımlarını öğrenin\./],
-    ['cozum-ortagi', /çözüm ortaklığının.*müşteri desteği kapsamını inceleyin\./],
-    ['marka-elcisi', /içerik üreticileri.*marka elçiliği başvurusunu inceleyin\./],
+    ['arkadasini-getir', /ücretsiz kullanım kazanırsınız.*Başvuru adımlarını öğrenin\./],
+    ['cozum-ortagi', /çözüm ortaklığı.*Başvuru adımlarını inceleyin\./],
+    ['marka-elcisi', /içeriği mi üretiyorsunuz.*Marka elçiliği başvurusunu inceleyin\./],
   ] as const;
 
   for (const [yol, konu] of hedefler) {
@@ -54,16 +54,16 @@ test('ortaklık yollarının açıklamaları tam ve role özgü cümlelerdir', a
 
 test('duyuru sayfaları ve portföy arşivleri özgün başlıklarla paylaşılır', async ({ page }) => {
   await page.goto('duyurular/');
-  await ortakBaslik(page, /^Duyurular \| Segika$/);
+  await ortakBaslik(page, /^Segika Duyuruları \| /);
   for (const sayfa of [2, 3, 4, 5]) {
     await page.goto(`duyurular/page/${sayfa}/`);
-    await ortakBaslik(page, new RegExp(`^Duyurular, Sayfa ${sayfa} `));
+    await ortakBaslik(page, new RegExp(`^Segika Duyuruları, Sayfa ${sayfa}$`));
   }
 
   const arsivler = [
-    ['portfolio_category/banner/', /^Tanıtım Kartları Kategorisi/, /tanıtım kartları kategorisinde/],
-    ['portfolio_skills/banner/', /^Tanıtım Kartı Etiketi/, /Tanıtım kartı etiketiyle/],
-    ['portfolio_skills/anasayfa-banner/', /^Ana Sayfa Tanıtım Kartları/, /ana sayfası için hazırlanan/],
+    ['portfolio_category/banner/', /^Segika Tanıtım Kartları/, /tanıtım kartlarını inceleyin/],
+    ['portfolio_skills/banner/', /^Tanıtım Kartları Etiketi/, /tanıtım kartı görsellerini/],
+    ['portfolio_skills/anasayfa-banner/', /^Ana Sayfa Tanıtım Kartları/, /Ana sayfadaki tanıtım kartları/],
   ] as const;
   for (const [yol, baslik, aciklama] of arsivler) {
     await page.goto(yol);
@@ -72,14 +72,14 @@ test('duyuru sayfaları ve portföy arşivleri özgün başlıklarla paylaşıl�
   }
 
   await page.goto('portfolio-items/ab-turkiye-lideri/');
-  await ortakAciklama(page, /işlem hacmi tanıtımını.*program özelliklerini/);
+  await ortakAciklama(page, /işlerin hacmini görün.*Segika’nın kendi kayıtlarıdır/);
 });
 
 test('ana sayfa ve yazar arşivleri doğal Türkçe başlıklarla paylaşılır', async ({ page }) => {
   await page.goto('./');
-  await ortakBaslik(page, /^SGK Teşvik ve Otomasyon Programı \| Segika$/);
+  await ortakBaslik(page, /^SGK Teşvik ve Otomasyon Programı: Teşvik Kaçmasın \| Segika$/);
   await page.goto('author/admin/');
-  await ortakBaslik(page, /^Segika Yönetici Hesabının Yazıları$/);
+  await ortakBaslik(page, /^Segika Ekibinin SGK ve İK Yazıları$/);
   await page.goto('author/ahmet-seker/');
   await ortakBaslik(page, /^Ahmet Şeker Yazı Arşivi/);
   await page.goto('kategori/uncategorized/');

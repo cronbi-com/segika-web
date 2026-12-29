@@ -89,7 +89,7 @@ yaz('sitemap_index.xml', `${XML_BASLIK}\n<sitemapindex xmlns="${XML_NS}">\n  <si
 const eskiHaritalar = [
   ['sitemap-misc', 'Genel sayfalar'],
   ['page-sitemap', 'Segika sayfaları'],
-  ['post-sitemap', 'Program özellikleri ve yazılar'],
+  ['post-sitemap', 'Program özellikleri ve SGK yazıları'],
 ];
 const ekHaritalar = [
   ['avada_portfolio-sitemap', '/portfolio-items/'],
