@@ -28,13 +28,13 @@ const formAdresi = import.meta.env.PUBLIC_SEGIKA_CRM_FORM_URL ?? '';
       <p class="bf__hata" id={`${id}-tel-hata`} data-hata-icin="telefon"></p>
     </div>
     <div class="bf__alan">
-      <label for={`${id}-eposta`}>İş e-posta adresiniz</label>
+      <label for={`${id}-eposta`}>İş e-posta adresiniz (isteğe bağlı)</label>
       <input id={`${id}-eposta`} name="eposta" type="email" autocomplete="email" maxlength="140" placeholder="adiniz@firma.com" aria-describedby={`${id}-eposta-hata`} />
       <p class="bf__hata" id={`${id}-eposta-hata`} data-hata-icin="eposta"></p>
     </div>
   </div>
   <div class="bf__alan">
-    <label for={`${id}-firma`}>Firma adı</label>
+    <label for={`${id}-firma`}>Firma adınız (isteğe bağlı)</label>
     <input id={`${id}-firma`} name="firma" type="text" autocomplete="organization" maxlength="140" />
   </div>
 

@@ -36,7 +36,7 @@ const arsivGorselleri = import.meta.glob<{ default: ImageMetadata }>('../../publ
 ---
 <Taban baslik={baslik} aciklama={sunum?.giris ?? `${title} arşivi.`}>
   <SayfaBasi baslik={baslik} giris={yol === '/portfolio-items/' ? sunum?.giris : undefined} etiket={etiket} yollar={sayfa && sayfa > 1 ? [{ ad: etiket ?? title, yol: duyuruYollari[0] }] : []} />
-  <section class="bolum arsiv-bolumu" aria-label={`${title} arşivi`}>
+  <section class="bolum arsiv-bolumu" aria-label={title}>
     <div class="kap">
       {items.length ? (
         <ul class:list={['arsiv', { 'arsiv--tanitim': banner, 'arsiv--yazar': yazarArsivi, 'arsiv--duyuru': duyuruArsivi }]}>

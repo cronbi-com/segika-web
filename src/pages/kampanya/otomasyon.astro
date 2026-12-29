@@ -5,10 +5,10 @@ const v = urunler.find((u) => u.kod === 'vizite')!;
 ---
 <Karsilama
   kod="otomasyon"
-  baslik="SGK otomasyonu | Segika"
+  baslik="SGK Otomasyon Programı: Bildirim Kaçmasın | Segika"
   ust="SGK otomasyon programı"
-  vurgu="Bildirimler |kendiliğinden| gider."
-  giris="İş kazası SGK’ya 3 iş günü içinde bildirilir. Geciken bildirim idari para cezasına yol açabilir. Segika yeni kaydı fark eder ve size haber verir."
+  vurgu="Hiçbir bildirim süresi |kaçmasın|."
+  giris="İş kazası SGK’ya 3 iş günü içinde bildirilir. Geç kalan bildirim idari para cezası getirebilir. Segika yeni kaydı görünce size e-posta gönderir."
   maddeler={['Sağlık raporu otomatik onayı', 'Emniyet ve Jandarma kimlik bildirimi', 'İŞKUR işgücü çizelgesi ve bildirimi', 'İş kazası kaydı çıkınca e-posta uyarısı']}
   panelBaslik={v.panel.baslik}
   satirlar={v.panel.satirlar}

@@ -316,7 +316,7 @@ export const urunler: UrunGrubu[] = [
     ad: 'İnsan Kaynakları Araçları',
     yol: '/insan-kaynaklari-araclari/',
     slogan: 'Deneme süresi dolmadan haber alın.',
-    ozet: 'Segika İK ekibinin her ay yaptığı hesapları hazırlar.',
+    ozet: 'Maaş, tazminat ve deneme süresi hesabını Segika yapar. Elle hesap ekibinizin gününü almaz.',
     maddeler: ['Deneme ve iş güvencesi takibi', 'Tazminat hesaplama', 'Maaş hesaplama', 'İK raporları'],
     gorsel: 'sgk-tazminat-hesaplama-1000x782-1.jpg',
     paket: 'otomasyon',

@@ -16,7 +16,7 @@ const terimler = wikiMaddeleri.filter((w) => !w.kod);
 const harfler = harfListesi(terimler);
 const kisaAd = (terim: string) => terim.replace(/^[^:]*:\s*/, '');
 ---
-<Taban baslik="Wiki: SGK, bordro ve iş hukuku sözlüğü" aciklama={`SGK işten çıkış kodları, eksik gün kodları, belge türleri ve İK terimleri. ${wikiMaddeleri.length} madde, sade tanımlar.`}>
+<Taban baslik="SGK, bordro ve iş hukuku sözlüğü" aciklama={`SGK işten çıkış kodları, eksik gün kodları, belge türleri ve İK terimleri. ${wikiMaddeleri.length} madde, sade tanımlar.`}>
   <section class="wh">
     <div class="kap">
       <nav class="wh__yol" aria-label="Sayfa yolu"><ol><li><a href={y('/')}>Ana sayfa</a></li><li aria-current="page">Wiki</li></ol></nav>

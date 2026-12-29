@@ -3,12 +3,12 @@ import Taban from '../layouts/Taban.astro';
 import CizgiSekil from '../components/CizgiSekil.astro';
 import { y } from '../lib/yol';
 ---
-<Taban baslik="Sayfa bulunamadı" aciklama="Aradığınız sayfa bulunamadı." dizine={false} kanonikGoster={false}>
+<Taban baslik="Sayfa bulunamadı" aciklama="Aradığınız sayfa bulunamadı. Ana sayfadan ya da ürünlerden devam edin." dizine={false} kanonikGoster={false}>
   <section class="bolum">
     <div class="kap yok">
       <CizgiSekil tur="kare" boyut={120} />
-      <h1>Bu sayfa bulunamadı.</h1>
-      <p>Adres değişmiş olabilir. Ana sayfadan devam edin ya da aradığınızı bize sorun.</p>
+      <h1>Aradığınız sayfa bulunamadı.</h1>
+      <p>Sayfanın adresi değişmiş olabilir. Ana sayfadan devam edin. Aradığınızı bulamazsanız bize sorun.</p>
       <div class="dugme-sira">
         <a class="dugme dugme--ana" href={y('/')}>Ana sayfaya dönün</a>
         <a class="dugme dugme--ikincil" href={y('/iletisim/')}>Bize sorun</a>

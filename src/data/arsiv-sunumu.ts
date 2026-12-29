@@ -21,7 +21,7 @@ export const arsivSunumu: Record<string, ArsivSunumu | undefined> = {
     baglantilar: [tumDuyurular, blog],
   },
   '/author/ahmet-seker/': {
-    giris: 'ahmet.seker hesabının yazı arşivi.',
+    giris: 'Ahmet Şeker’in yazı arşivi.',
     baglantilar: [yazarArsivi, tumDuyurular],
   },
   '/kategori/duyurular/': {
@@ -30,9 +30,9 @@ export const arsivSunumu: Record<string, ArsivSunumu | undefined> = {
   },
   '/kategori/danismanlik/': {
     giris: 'İnsan kaynakları yönetimi, işe alım ve iş hukuku danışmanlığı hakkında Segika’nın hizmetlerini inceleyin.',
-    baglantilar: [{ ad: 'Danışmanlık hizmetleri', yol: '/danismanlik-hizmetleri/' }],
+    baglantilar: [{ ad: 'Danışmanlık görüşmesi isteyin', yol: '/danismanlik-hizmetleri/' }],
   },
-  '/kategori/kurallar/': { giris: 'Segika’nın kullanım koşulları, gizlilik politikası ve çerez ayarlarına buradan ulaşabilirsiniz.' },
+  '/kategori/kurallar/': { giris: 'Segika’nın kullanım koşulları, gizlilik politikası ve çerez bilgisine buradan ulaşabilirsiniz.' },
   '/kategori/uncategorized/': {
     giris: 'Kategori atanmamış Segika yazılarının arşivi.',
     baglantilar: [blog, tumDuyurular],

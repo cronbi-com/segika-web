@@ -8,10 +8,10 @@ const v = urunler.find((u) => u.kod === 'vizite')!;
 <Karsilama
   kod="saglik-raporu"
   urun="otomasyon"
-  baslik="Sağlık raporu otomatik onayı | Segika"
+  baslik="Sağlık Raporu Otomatik Onayı: SMS Beklemeyin | Segika"
   ust="Sağlık raporu otomatik onayı"
   vurgu="Yöneticinizin SMS kodunu |beklemeyin|."
-  giris="Elle onayda SMS kodu yöneticinin telefonuna gider. Kod gelmeden rapor onaylanmaz. Segika raporu sizin kuralınıza göre kendiliğinden onaylar."
+  giris="Elle onayda SMS kodu yöneticinin telefonuna gider. Kod gelmezse rapor bekler. Segika raporu kuralınıza göre gece de kendiliğinden onaylar."
   maddeler={['SMS kodu gerekmez', 'Onay gece de yapılır', 'Her onay kayıt altına alınır', 'İsterseniz raporu elle onaylarsınız']}
   panelBaslik={v.panel.baslik}
   satirlar={v.panel.satirlar}

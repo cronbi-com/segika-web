@@ -1,7 +1,10 @@
 ---
+import { yolAdlari } from '../data/yol-adlari';
 import { y } from '../lib/yol';
 interface Props { baslik: string; giris?: string; yollar?: { ad: string; yol: string }[]; etiket?: string; gece?: boolean; gorsel?: { src: string; alt: string; width: number; height: number } }
 const { baslik, giris, yollar = [], etiket, gece = false, gorsel } = Astro.props;
+const yol = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length);
+const yolAdi = yolAdlari[yol] ?? baslik;
 ---
 <section class:list={['sb', { 'bolum--gece': gece }]}>
   <div class="kap">
@@ -9,7 +12,7 @@ const { baslik, giris, yollar = [], etiket, gece = false, gorsel } = Astro.props
       <ol>
         <li><a href={y('/')}>Ana sayfa</a></li>
         {yollar.map((p) => <li><a href={y(p.yol)}>{p.ad}</a></li>)}
-        <li aria-current="page">{baslik}</li>
+        <li aria-current="page">{yolAdi}</li>
       </ol>
     </nav>
     <div class:list={{ 'sb__duzen': gorsel }}>

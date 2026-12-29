@@ -5,7 +5,7 @@ import Listeleme from '../../components/Listeleme.astro';
 import { wikiMaddeleri } from '../../lib/icerik';
 import { wikiKarti, wikiKategoriListesi, harfListesi } from '../../lib/kartlar';
 ---
-<Taban baslik="Bütün wiki maddeleri" aciklama={`SGK, bordro, iş hukuku ve İSG kavramları. ${wikiMaddeleri.length} madde. Kategoriye ve baş harfe göre süzün.`}>
+<Taban baslik="SGK ve İK sözlüğünün bütün maddeleri" aciklama={`SGK, bordro, iş hukuku ve İSG kavramları. ${wikiMaddeleri.length} madde. Kategoriye ve baş harfe göre süzün.`}>
   <SayfaBasi baslik="Bütün wiki maddeleri" yollar={[{ ad: 'Wiki', yol: '/wiki/' }]} giris="Kategoriyi ya da baş harfi seçin. Ya da aradığınız terimi yazın." />
   <section class="bolum bolum--ince">
     <div class="kap">
