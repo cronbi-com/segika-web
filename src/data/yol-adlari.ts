@@ -51,4 +51,10 @@ export const yolAdlari: Record<string, string | undefined> = {
   '/sgk-tesvikleri/5746-sgk-tesvik/': '5746 SGK Teşvik',
   '/sgk-tesvikleri/6111-sgk-tesvik/': '6111 SGK Teşvik',
   '/sgk-tesvikleri/6322-sgk-tesvik/': '6322 SGK Teşvik',
+  '/sgk-isveren-rehberi/sigortaliyi-bildirme-yukumlulugu/': 'Sigortalıyı Bildirme Yükümlülüğü',
+  '/duyurular/': 'Duyurular',
+  '/duyurular/page/2/': '2. sayfa',
+  '/duyurular/page/3/': '3. sayfa',
+  '/duyurular/page/4/': '4. sayfa',
+  '/duyurular/page/5/': '5. sayfa',
 };

@@ -32,7 +32,7 @@ export const arsivSunumu: Record<string, ArsivSunumu | undefined> = {
     giris: 'İnsan kaynakları yönetimi, işe alım ve iş hukuku danışmanlığı hakkında Segika’nın hizmetlerini inceleyin.',
     baglantilar: [{ ad: 'Danışmanlık görüşmesi isteyin', yol: '/danismanlik-hizmetleri/' }],
   },
-  '/kategori/kurallar/': { giris: 'Segika’nın kullanım koşulları, gizlilik politikası ve çerez ayarlarına buradan ulaşabilirsiniz.' },
+  '/kategori/kurallar/': { giris: 'Segika’nın kullanım koşulları, gizlilik politikası ve çerez bilgisine buradan ulaşabilirsiniz.' },
   '/kategori/uncategorized/': {
     giris: 'Kategori atanmamış Segika yazılarının arşivi.',
     baglantilar: [blog, tumDuyurular],

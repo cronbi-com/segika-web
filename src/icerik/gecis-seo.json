@@ -250,7 +250,7 @@
   },
   "/kategori/kurallar/": {
     "title": "Kurallar: Koşullar, Gizlilik ve Çerezler | Segika",
-    "description": "Segika’nın kullanım koşullarını, gizlilik politikasını ve çerez ayarlarını tek yerde bulun.",
+    "description": "Segika’nın kullanım koşullarını, gizlilik politikasını ve çerez bilgisini tek yerde bulun.",
     "ogType": "website",
     "ogTitle": "Kurallar: Koşullar, Gizlilik ve Çerezler | Segika",
     "ogImage": "/wp-content/uploads/2025/12/cropped-segika-logo-512b.png",
@@ -681,7 +681,7 @@
   },
   "/program-ozellikleri/sgk-is-kazasi-takibi/": {
     "title": "SGK İş Kazası Takibi: 3 İş Günü Kaçmasın | Segika",
-    "description": "İş kazası SGK’ya en geç 3 iş günü içinde bildirilmelidir. Segika yeni kaydı bulur ve yetkiliye hemen e-posta gönderir.",
+    "description": "İş kazası SGK’ya en geç 3 iş günü içinde bildirilmelidir. Segika sicilleri düzenli tarar. Yeni kaydı bulunca yetkiliye e-posta gönderir.",
     "ogType": "website",
     "ogImage": "/wp-content/uploads/2025/07/sgk-is-kazasi-takibi-800.jpg",
     "ogImageSecure": true,

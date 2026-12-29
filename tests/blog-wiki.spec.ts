@@ -8,7 +8,7 @@ const paneliAc = async (page: Page) => {
 
 test('blog ana sayfası kategorileri ve okur kapılarını gösterir', async ({ page }) => {
   await page.goto('blog/');
-  await expect(page.locator('h1')).toHaveText('Blog.');
+  await expect(page.locator('h1')).toHaveText('SGK ve İK işinizi kolaylaştıran rehberler.');
   await expect(page.locator('.bh__kategoriler li')).not.toHaveCount(0);
   await page.locator('.bh__kapilar a').first().click();
   await expect(page).toHaveURL(/tum-yazilar\/\?kitle=/);
